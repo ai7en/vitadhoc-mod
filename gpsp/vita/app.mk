@@ -74,7 +74,7 @@ APP_SRCS      += look_glue.cpp
 APP_SRCS      += ahead_glue.cpp
 # what the game list knows about a cartridge (names, blurbs) and its box art
 # fetched by itself (gamedb.h, artfetch.h)
-APP_SRCS      += gamedb.c artfetch.c cover_custom.c
+APP_SRCS      += gamedb.c artfetch.c cover_custom.c ss_client.c
 # the GBA's picture drawn on another core (render_thread.h)
 APP_SRCS      += render_thread.c
 # the CPU speed setting (500 MHz, PSVshell profile)

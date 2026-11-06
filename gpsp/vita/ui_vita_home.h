@@ -2548,9 +2548,9 @@ static void home_empty(const char *rom_dir, int n_scan)
 }
 
 /* The picker's share of the pad and the finger, before home_remap turns the
- * directions sideways.  Closed: TRIANGLE (or a tap on the pill) opens it on
- * the console in use -- that press moves nothing.  Open: TRIANGLE / DOWN
- * step on, UP steps back (wrapping), a tap on a row picks it and closes,
+ * directions sideways.  Closed: L / R open it one console back / on, a tap on
+ * the pill opens it on the console in use (TRIANGLE is ScreenScraper's).
+ * Open: R / DOWN step on, L / UP step back (wrapping), a tap on a row picks it and closes,
  * CIRCLE cancels (closes and shows the console that was in use when the list
  * opened again), and any other button, or a tap beside the list, closes it,
  * keeps the console the highlight is on and is spent on that.  Every step
@@ -2569,15 +2569,16 @@ static void hm_pick_pad(unsigned *e)
    {
       if (!can)
          return;
-      if (in & PSP_CTRL_TRIANGLE)
-         want_open = 1;
+      int lr = (in & PSP_CTRL_RTRIGGER) ? 1 : (in & PSP_CTRL_LTRIGGER) ? -1 : 0;
+      if (lr)
+         want_open = 1;           /* L / R: the previous / next console */
       if (in & BROWSER_CON_BUTTON)
       {
          /* only the pill is a region of this button while closed */
          want_open = 1;
          tch_reset();
       }
-      *e = in & ~(PSP_CTRL_TRIANGLE | BROWSER_CON_BUTTON);
+      *e = in & ~(PSP_CTRL_LTRIGGER | PSP_CTRL_RTRIGGER | BROWSER_CON_BUTTON);
       if (want_open)
       {
          g_pick_on = 1;
@@ -2588,6 +2589,13 @@ static void hm_pick_pad(unsigned *e)
          g_pick_drag = 0.0f;
          g_pick_touch = (in & BROWSER_CON_BUTTON) != 0;
          fe_evt("ui_picker open console=%d", g_pcfg.console);
+         if (lr)
+         {
+            g_pick_sel = (g_pick_sel + hm_con_n() + lr) % hm_con_n();
+            if (hm_con_at(g_pick_sel) != g_pcfg.console)
+               g_con_pick = hm_con_at(g_pick_sel);
+            g_pick_touch = 0;
+         }
       }
       return;
    }
@@ -2619,13 +2627,13 @@ static void hm_pick_pad(unsigned *e)
       close = 1;
       in = 0;
    }
-   else if (in & (PSP_CTRL_TRIANGLE | PSP_CTRL_DOWN))
+   else if (in & (PSP_CTRL_RTRIGGER | PSP_CTRL_DOWN))
    {
       g_pick_sel = (g_pick_sel + 1) % hm_con_n();
       step = 1;
       in = 0;
    }
-   else if (in & PSP_CTRL_UP)
+   else if (in & (PSP_CTRL_LTRIGGER | PSP_CTRL_UP))
    {
       g_pick_sel = (g_pick_sel + hm_con_n() - 1) % hm_con_n();
       step = 1;

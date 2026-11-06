@@ -136,6 +136,7 @@
 #include "update_check.h"
 #include "clip_export.h"
 #include "online_vita.h"    /* ONLINE_APP_VERSION: the app's version */
+#include "ss_client.h"
 #include "ra_vita.h"
 #include "net_vita.h"
 #include "../wide.h"
@@ -2654,6 +2655,15 @@ static void read_switches(void)
    if (!fe_ini_get(ini, "update_url", g_sw.update_url, sizeof(g_sw.update_url)))
       g_sw.update_url[0] = '\0';
    g_sw.update_timeout  = (int)fe_ini_get_int(ini, "update_timeout", 0);
+   {
+      /* ScreenScraper (ss_client.h): developer login, then the user's own */
+      char di[48] = "", dp[48] = "", us[48] = "", pw[48] = "";
+      fe_ini_get(ini, "ss_devid", di, sizeof(di));
+      fe_ini_get(ini, "ss_devpass", dp, sizeof(dp));
+      fe_ini_get(ini, "ss_user", us, sizeof(us));
+      fe_ini_get(ini, "ss_pass", pw, sizeof(pw));
+      ss_config(di, dp, us, pw);
+   }
    g_sw.overlays = (int)fe_ini_get_int(ini, "overlays", 1) ? 1 : 0;
    g_sync_ra = (int)fe_ini_get_int(ini, "sync_ra_saves", 1) ? 1 : 0;
    save_sync_init(g_app_root);

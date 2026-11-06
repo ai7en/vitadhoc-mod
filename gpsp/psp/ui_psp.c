@@ -100,6 +100,9 @@ static inline void *memalign(size_t al, size_t n)
 #ifdef VITA
 #include "artfetch.h"        /* Settings > Covers */
 static void art_dir_cache_invalidate(void);
+#ifdef VITA
+#include "ss_client.h"       /* TRIANGLE: scrape the highlighted game */
+#endif
 #endif
 #ifdef GPSP_CHEATS
 #include "fe_cheats.h"
@@ -14954,6 +14957,49 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
        * at once, no flare -- a list that is walked row by row must not
        * flash bands at every step.  Every other layout keeps TRIANGLE as
        * the next console, as a flare. */
+#ifdef VITA
+      /* TRIANGLE: scrape the highlighted game from ScreenScraper (cover,
+       * title screen, video).  The consoles switch with L / R. */
+      {
+         static char last[160];
+         char m[160];
+         int got = 0, r;
+         if (ss_busy())
+         {
+            r = ss_pump(m, sizeof(m), &got);
+            if (r != SS_IDLE && (r != SS_WORKING || strcmp(m, last)))
+            {
+               osd_toast("%s", m);
+               snprintf(last, sizeof(last), "%s", m);
+            }
+            if (r == SS_DONE || r == SS_FAILED)
+            {
+               fe_evt("ss_scrape result=%d got=%d msg=%s", r, got, m);
+               last[0] = '\0';
+               if (got)
+               {
+                  artfetch_retry();       /* tile thumbnails are made again */
+                  artfetch_invalidate();  /* and every cached cover dropped */
+               }
+            }
+         }
+         else if ((edges & PSP_CTRL_TRIANGLE) && n > 0 &&
+                  !g_browser_state_open && !g_sw.active)
+         {
+            char full[512];
+            if (!ss_configured())
+               osd_toast("Set ss_devid and ss_devpass in vita.ini first");
+            else if (psp_rom_path_join(full, sizeof(full), rom_dir,
+                                       g_roms[rom].name) != 0 ||
+                     ss_start(PSPCOMPAT_ROOT_VITA, full, g_roms[rom].base,
+                              g_pcfg.console) != 0)
+               osd_toast("ScreenScraper: could not start");
+            else
+               osd_toast("Looking the game up...");
+            edges &= ~PSP_CTRL_TRIANGLE;
+         }
+      }
+#endif
 #ifdef VITA
       if (g_ui_home && g_con_pick >= 0 && !g_browser_state_open)
       {
