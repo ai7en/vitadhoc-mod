@@ -1,6 +1,28 @@
 # What's New
 
 ## Retro Adhoc (on VitAdhoc 2.0.2)
+## Unreleased
+
+- Video previews: a game's scraped video (`videos/<game>.mp4`) plays on its card in the game list
+  where the clip of the last play would (the clip is still used for games without a video).
+  The system's SceAvPlayer decodes it; the sound is not played. `video_uv_swap` and `video_stride`
+  in vita.ini fix wrong colours or a sheared picture.
+- The CRT shader looks no longer cut the picture's corners round.
+- The speed guard lets the LCD / CRT shader looks take up to 14 ms of GPU time a frame (the CRT
+  measures 12.2 ms on a Vita); `gpu_fx_limit_us` in vita.ini changes the limit.
+- The ScreenScraper chooser follows the d-pad of the home layout (up / down move, X no longer also
+  starts the game), and the CRT bakes its scan rows, mask, vignette and border into a texture that
+  is redrawn only when the picture's size or the filter changes.
+- Fixed: after TRIANGLE the ScreenScraper chooser ignored every key (O and X included) and the
+  game list stayed frozen.
+- CRT shaders run in two passes: the dither merge, ghost and colour are drawn once at the picture's
+  size, and the screen-size pass reads that picture once for the grid and mask. The speed guard
+  now judges LCD and CRT separately, so switching CRT off no longer disables the LCD looks.
+
+- ScreenScraper chooser: TRIANGLE asks how to scrape, by the file (automatic) or by a name you type,
+  then lists the games found so you can pick the right one.
+- LCD / CRT shaders are specialised on their preset (U2..U4 become constants in the shader), and a
+  filter switched off for being slow logs the yardstick (`gpu_fx_base`) of the same frames without it.
 
 Retro Adhoc is VitAdhoc 2.0.2 under its own bubble (`RADH00001`) and data folder
 (`ux0:data/RetroAdhoc`), so it installs beside VitAdhoc and shares nothing with it.

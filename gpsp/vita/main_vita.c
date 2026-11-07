@@ -127,6 +127,7 @@
 #include "rewind_vita.h"
 #include "clip_vita.h"
 #include "preview_vita.h"
+#include "avclip_vita.h"
 #include "menu_diag.h"
 #include "gamedb.h"
 #include "artfetch.h"
@@ -294,9 +295,11 @@ static struct
                                * update check's answer, on the twin only
                                * (it asks nobody without it) */
    int      update_timeout;   /* update_timeout = ms: the twin's tests */
+   int      video_uv_swap;    /* video_uv_swap, video_stride: the scraped video previews (avclip_vita.h) */
+   int      video_stride;
 } g_sw = { PACE_VSYNC, 1, 0, 0, 1, 1, 0, -1, -1, 0, 0, 0, 0, 1, 2, 0, 1, 1,
            "", 0, 2, 1, 0, 0, 3, 2, 1, 1, 1, 1, 1, -1, -1, -1,
-           "", "", 0, "", 0 };
+           "", "", 0, "", 0, 0, 8 };
 
 /* The A/B keys of 1.4's layers, so the owner can run a "1.3 baseline"
  * profile (docs/TECHNICAL.md, "A/B keys"): vita.ini
@@ -2643,6 +2646,8 @@ static void read_switches(void)
    g_sw.render_thread   = (int)fe_ini_get_int(ini, "render_thread", 1);
    if (g_sw.render_thread < 0 || g_sw.render_thread > 2)
       g_sw.render_thread = 1;
+   g_sw.video_uv_swap   = (int)fe_ini_get_int(ini, "video_uv_swap", 0) ? 1 : 0;
+   g_sw.video_stride    = (int)fe_ini_get_int(ini, "video_stride", 8);
    g_sw.gpu_time        = (int)fe_ini_get_int(ini, "gpu_time", 0) ? 1 : 0;
    g_sw.core_phase      = (int)fe_ini_get_int(ini, "core_phase", 0);
    if (g_sw.core_phase < 0 || g_sw.core_phase > 3)
@@ -8018,6 +8023,7 @@ int main(int argc, char **argv)
    if (g_sw.up_slide != 2)
       upscale_slide_mode(g_sw.up_slide);
    vid_set_tex_mem(g_sw.tex_mem);
+   av_set_options(g_sw.video_uv_swap, g_sw.video_stride);
    vid_set_gpu_time(g_sw.gpu_time);
    upscale_fade_drop(g_sw.fade_drop);
    /* The fourth CPU core (docs/FOURTH-CORE.md): probed once, here, before
