@@ -2646,7 +2646,7 @@ static void read_switches(void)
    g_sw.render_thread   = (int)fe_ini_get_int(ini, "render_thread", 1);
    if (g_sw.render_thread < 0 || g_sw.render_thread > 2)
       g_sw.render_thread = 1;
-   g_sw.video_uv_swap   = (int)fe_ini_get_int(ini, "video_uv_swap", 0) ? 1 : 0;
+   g_sw.video_uv_swap   = (int)fe_ini_get_int(ini, "video_uv_swap", 1) ? 1 : 0;
    g_sw.video_stride    = (int)fe_ini_get_int(ini, "video_stride", 8);
    g_sw.gpu_time        = (int)fe_ini_get_int(ini, "gpu_time", 0) ? 1 : 0;
    g_sw.core_phase      = (int)fe_ini_get_int(ini, "core_phase", 0);
