@@ -2571,6 +2571,7 @@ enum { SET_HDR_WL, SET_NAME, SET_CONN, SET_ROOM, SET_LINKMODE, SET_DELAY,
        SET_SGB,
        SET_COLOR, SET_BLEND, SET_WIDE, SET_WFILL, SET_GRID, SET_LCDGRID,
        SET_CRT,      /* 2.0: CRT mask 0..10, beside Scanlines and LCD grid */
+       SET_GPULOOK,  /* GPU look Off / LCD / CRT: the GPU draws it (ui_host_gpu_look) */
        SET_OVERLAY,
        SET_WSBLEND,  /* 1.4: WonderSwan profile only (set_row_shown) */
        SET_NESWIDE,  /* 1.4: NES profile only */
@@ -2734,6 +2735,7 @@ static const struct { unsigned char header; const char *label; } set_rows[SET_CO
    { 0, TR_KEY("settings.scanlines") },          /* 0..10, like the players' */
    { 0, TR_KEY("settings.lcd_grid") },           /* 0..10 */
    { 0, TR_KEY("settings.crt_mask") },           /* 0..10 */
+   { 0, TR_KEY("settings.gpu_look") },
    { 0, TR_KEY("settings.screen_overlay") },
    { 0, TR_KEY("settings.smooth_75_hz_motion") },
    { 0, TR_KEY("settings.wide_view") },
@@ -3964,6 +3966,9 @@ static void settings_adjust(int id, int dir)
       pcfg_display_commit();
       ui_host_look_changed();
       break;
+   case SET_GPULOOK:
+      ui_host_gpu_look_set((ui_host_gpu_look() + 3 + (dir < 0 ? -1 : 1)) % 3);
+      break;
    case SET_CRT:
       g_pcfg.crt = (g_pcfg.crt + 11 + (dir < 0 ? -1 : 1)) % 11;
       pcfg_display_commit();
@@ -4348,6 +4353,9 @@ static const char *set_help(int id)
 ;
    case SET_LCDGRID:  return tr("settings.help.a_faint_pixel_grid_like_a")
 ;
+   case SET_GPULOOK:  return ui_host_gpu_look() == 1 ? tr("settings.help.gpu_look_lcd")
+                           : ui_host_gpu_look() == 2 ? tr("settings.help.gpu_look_crt")
+                                                     : tr("settings.help.gpu_look_off");
    case SET_CRT:      return tr("settings.help.coloured_stripes_like_a_crt_tube")
 ;
    case SET_SCREEN:   return tr("settings.help.which_vita_screen_this_is_oled")
@@ -5276,6 +5284,12 @@ static ui_action screen_settings_page(unsigned edges)
       case SET_CONTRAST:
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
                   g_pcfg.contrast ? tr("settings.value.on") : tr("settings.value.off"));
+         break;
+      case SET_GPULOOK:
+         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+                  ui_host_gpu_look() == 1 ? tr("settings.value.gpu_lcd")
+                  : ui_host_gpu_look() == 2 ? tr("settings.value.gpu_crt")
+                                            : tr("settings.value.off"));
          break;
       case SET_BLEND:
       case SET_GRID:

@@ -3813,11 +3813,12 @@ def t_settings_order(S):
 
 
 def t_quality(S):
-    """Native, 2x and 3x processing share fitted output; manual quality uses its CPU factor."""
+    """Native, 2x and 3x processing share fitted output; manual quality avoids GPU setup."""
     for quality in [1, 2, 3]:
         r = S.run("quality_%d" % quality, "120:shot=game.png\n+20:quit\n",
                   autoboot="gbadhoc-test.gba",
-                  config={"scale_gba": 1, "filter_gba": 4, "quality_gba": quality})
+                  config={"scale_gba": 1, "filter_gba": 4, "quality_gba": quality},
+                  vita_ini={"gpu_look": 1})
         S.clean(r)
         S.check(r.has(r"display_quality console=GBA quality=%d" % quality),
                 "the active GBA profile applies quality %d" % quality)
@@ -3825,6 +3826,7 @@ def t_quality(S):
         S.check((not textures) if quality == 1 else
                 bool(textures and all(d.get("f") == str(quality) for d in textures)),
                 "quality %d uses its selected CPU intermediate factor, not output zoom" % quality)
+        S.check(not r.evt("gpu_look"), "manual quality does not initialize the GPU shader path")
         S.picture(r, "game.png")
 
 
@@ -5199,20 +5201,37 @@ def t_upfade(S):
                 "sharp one's)" % (k, worst))
 
 
-def t_gpu_xbrz(S):
-    """The GPU xBRZ experiment is gone (2.0: speed and licensing).  An old
-    vita.ini with gpu_xbrz = 1 is ignored: xBRZ is the CPU's, as chosen in
-    the menu, and the log has no gpu_xbrz lines."""
-    conf = {"scale_gba": 1, "filter_gba": 4}
-    r = S.run("gpux_gone", "150:shot=a.png\n+10:quit\n",
-              config=conf, autoboot="gbadhoc-test.gba",
-              vita_ini={"gpu_xbrz": 1, "gpu_xbrz_view": 1, "gpu_probe": 1})
+def t_gpu_look(S):
+    """The GPU looks (LCD, CRT) through the twin's per-pixel program runner:
+    drawn, with the CPU upscalers idle; a slow GPU switches the look off."""
+    if S.arch != "x86":
+        S.note("gpu_look: x86 only")
+        return
+    rom = os.path.join(HERE, "testrom", "gbadhoc-top.gba")
+    if not os.path.exists(rom):
+        S.note("no testrom/gbadhoc-top.gba: skipped")
+        return
+    extra = {"roms/gbadhoc-top.gba": open(rom, "rb").read()}
+    conf = {"scale_gba": 1, "filter_gba": 1, "quality_gba": 0,
+            "last_rom": "gbadhoc-top.gba"}
+    for name, mode in (("lcd", 1), ("crt", 2)):
+        r = S.run("gpulook_" + name, "150:shot=%s.png\n+10:quit\n" % name,
+                  extra=extra, config=conf, autoboot="gbadhoc-top.gba",
+                  args=("--gpu-progs",), vita_ini={"gpu_look": mode})
+        S.clean(r)
+        on = r.evt("gpu_look")
+        S.check(on and on[0].get("on") == "1" and on[0].get("mode") == str(mode),
+                "%s: the GPU program is made (%s)" % (name, [e["_"] for e in on][:1]))
+        S.check(not r.evt("up_tex"), "%s: no CPU upscaler texture" % name)
+        S.picture(r, name + ".png")
+    r = S.run("gpulook_slow", "100:right:200\n+10:shot=s.png\n+10:quit\n",
+              extra=extra, config=conf, autoboot="gbadhoc-top.gba",
+              args=("--gpu-progs", "--gpu-us", "15000"), vita_ini={"gpu_look": 1})
     S.clean(r)
-    S.check(not r.evt("gpu_xbrz") and not r.evt("gpu_probe") and
-            not r.evt("gpu_rt"), "no GPU xBRZ, probe or pass-readback lines")
-    S.check(len(r.evt("up_tex")) >= 1,
-            "xBRZ is the CPU's (%d up_tex)" % len(r.evt("up_tex")))
-    S.picture(r, "a.png")
+    off = [e for e in r.evt("gpu_look") if e["_"].startswith("EVT gpu_look off")]
+    S.check(len(off) == 1 and off[0].get("reason") == "slow",
+            "a slow GPU: timed, then off (%s)" % [e["_"] for e in r.evt("gpu_look")])
+    S.picture(r, "s.png")
 
 
 def t_render_thread(S):
@@ -10597,7 +10616,7 @@ TESTS = [("list", t_list), ("state_undo_lock", t_state_undo_lock), ("ra_indicato
          ("title_bg", t_title_bg), ("cover_menu", t_cover_menu),
          ("cover_inbox", t_cover_inbox), ("fullspeed", t_fullspeed), ("smooth_gov", t_smooth_gov),
          ("upfade", t_upfade), ("render_thread", t_render_thread),
-         ("render_skips", t_render_skips), ("stall", t_stall), ("core4", t_core4), ("gpu_xbrz", t_gpu_xbrz),
+         ("render_skips", t_render_skips), ("stall", t_stall), ("core4", t_core4), ("gpu_look", t_gpu_look),
          ("session", t_session),
          ("ff", t_ff),
          ("suspend", t_suspend), ("controls", t_controls), ("turbo", t_turbo),

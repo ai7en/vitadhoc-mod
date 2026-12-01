@@ -185,10 +185,16 @@ void vid_upscale_stats(upscale_stats_t *out);
 /* One line for the in-game menu when smoothing has stepped down to keep up
  * (Keep full speed), else NULL. */
 const char *vid_smooth_note(void);
+/* A look drawn by the GPU when it can (video_vita.c, "the GPU looks"):
+ * mode 0 off, 1 LCD, 2 CRT.  vid_gpu_look: is it the GPU's now, and the
+ * pictures it has drawn so far. */
+void vid_set_gpu_look(int mode);
+int  vid_gpu_look(unsigned *frames);
 /* on = 1: every present waits for the GPU and is timed (measuring only);
  * vid_gpu_time_stats: timed samples so far, the GPU's time over a frame
  * last measured, the slowest since the last call. */
 void vid_set_gpu_time(int on);
+void vid_gpu_probe(void);
 void vid_gpu_time_stats(unsigned *samples, unsigned *avg_us, unsigned *max_us);
 
 /* The slowest of each part of vid_draw_frame since the last call (and the

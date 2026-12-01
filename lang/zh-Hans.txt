@@ -272,6 +272,7 @@ home.checking	正在检查...
 home.checking_covers_of	正在检查封面：%d / %d
 home.choose_another_console	选择其他主机
 home.clear	清除
+home.console	主机
 home.continue	继续
 home.copy_your_files_into_this_folder	请把 .%s 文件复制到记忆卡的此文件夹中：
 home.cover	封面
@@ -325,6 +326,7 @@ home.save_states	%d 个即时存档
 home.save_states_2	即时存档
 home.save_states_of	即时存档   %d-%d / %d
 home.saved	已保存
+home.scrape	获取资料
 home.september	9月
 home.settings	设置
 home.slot	存档位 %d
@@ -876,6 +878,7 @@ settings.game_names	游戏名称
 settings.game_order	游戏排序
 settings.game_previews	游戏预览
 settings.gameplay	游戏
+settings.gpu_look	GPU 效果
 settings.hardcore	硬核
 settings.help.a_faint_pixel_grid_like_a	淡淡的像素网格，像掌机屏幕。1 为淡，10 为浓。
 settings.help.a_game_boy_s_picture_has	Game Boy 的画面没有更多内容可显示。
@@ -933,6 +936,9 @@ settings.help.follows_the_vita_s_own_enter	跟随 Vita 自身的确认键。按�
 settings.help.for_a_strong_connection_slightly_faster	适用于良好的连接：联机稍快。
 settings.help.for_rom_hacks_takes_effect_at	适用于 ROM 魔改版。下次启动时生效。
 settings.help.gbc_auto_the_colours_a_game	GBC 自动：Game Boy Color 为此游戏提供的配色。
+settings.help.gpu_look_crt	由 GPU 绘制扫描线、柔和光束和 RGB 荫罩。画质必须为关；GPU 过慢时会自动停止。
+settings.help.gpu_look_lcd	由 GPU 把每个像素绘制成带深色网格的发光格。画质必须为关；GPU 过慢时会自动停止。
+settings.help.gpu_look_off	只绘制上面的效果。此处选 LCD 或 CRT 则由 GPU 绘制。
 settings.help.hold_or_the_right_stick_left	按住 %s 或将右摇杆向左拨动即可后退。
 settings.help.hold_the_button_to_fast_forward	按住按键快进，或按一下切换。
 settings.help.hold_the_right_stick_left_to	将右摇杆向左拨动即可回到过去。
@@ -958,6 +964,8 @@ settings.help.no_states_rewind_or_cheats_from	不可用即时存档、倒带和�
 settings.help.off_games_find_no_printer	关：游戏找不到打印机。
 settings.help.off_the_app_stays_on_the	关：应用只使用分配给它的三个核心。
 settings.help.off_try_this_if_the_picture	关：如果画面出现异常，请试试这个。
+settings.help.offline_off	成就会立即发送到服务器。
+settings.help.offline_on	成就在主机上获得，每天向服务器发送一次。
 settings.help.only_start_select_or_l_r	只有 Start + Select（或 L + R + Start）可打开菜单。
 settings.help.pictures_a_game_prints_are_saved	游戏打印的图片保存在 prints/。联机时关闭。
 settings.help.play_this_game_with_a_friend	与好友一起玩此游戏：一人创建，另一人加入。双方需要同一个游戏。
@@ -1050,6 +1058,7 @@ settings.link_mode	联机模式
 settings.link_setup	联机设置
 settings.motion_controls	体感操作
 settings.motion_strength	体感强度
+settings.offline_mode	离线模式
 settings.pal_games_speed	PAL 游戏速度
 settings.palette	调色板
 settings.player_name	玩家名称
@@ -1113,6 +1122,8 @@ settings.value.game_title	游戏标题
 settings.value.gb_gbc_only	仅 GB / GBC
 settings.value.gb_only	仅 GB
 settings.value.gba_link_cable_only	仅 GBA 连接线
+settings.value.gpu_crt	CRT
+settings.value.gpu_lcd	LCD
 settings.value.greyscale	灰阶
 settings.value.hidden	隐藏
 settings.value.home	主屏幕
@@ -1143,6 +1154,7 @@ settings.value.on	开
 settings.value.on_2	开 - %.48s
 settings.value.on_from_the_next_game	开（下个游戏生效）
 settings.value.on_l_r_select	开 (L + R + Select)
+settings.value.on_n_waiting	开（%d 个待发送）
 settings.value.on_none_in_overlays	开 - overlays/ 中没有
 settings.value.only_roms	仅 roms/
 settings.value.plain_sav	普通 .sav

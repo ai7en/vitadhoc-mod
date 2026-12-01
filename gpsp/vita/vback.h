@@ -167,6 +167,26 @@ void vb_tquads_mul(vb_tex *t, const vb_tquad *q, int n, int filter);
  * 0xAABBGGRR words.  Closes the frame.  0 = ok. */
 int  vb_readback(uint32_t *dst);
 
+/* GPU programs: picture looks the GPU draws per output pixel (shaders in
+ * gpsp/vita/shaders/, written once for both backends, original to Retro
+ * Adhoc).  Two, with the same inputs:
+ *
+ *   VB_PROG_LCD     lit cells with a dark grid between them
+ *   VB_PROG_CRT     scanlines, softening and an aperture mask
+ *
+ * unit 0 = the picture; uniforms [0] its width, height, 1/width, 1/height;
+ * [1] xy output pixels per picture pixel, z the strength (0..1).  Drawn at
+ * the output's size, the picture's rows sy0 .. sy0+sh as v.
+ *
+  * vb_prog_get makes a program on first use and keeps it; NULL when this
+ * backend cannot (the console without the system's shader compiler,
+ * ur0:data/libshacccg.suprx; the twin unless --gpu-progs) -- and
+ * vb_prog_status says why, or how it was made, for the log.
+ *
+ * vb_pquads: n rectangles through program p, as vb_tquads draws them (u, v
+ * in texels of t0; the scissor applies in the frame), except that the
+ * program's colour is written as it is: no tint, no blending.  Every
+ * texture is point sampled, its edges clamped. */
 /* How long the GPU takes over a frame: vb_gpu_time(n) times the next n
  * presents (-1: every present until vb_gpu_time(0)) -- each waits until
  * the GPU has finished everything queued and counts the wait, so it costs
@@ -177,6 +197,17 @@ int  vb_readback(uint32_t *dst);
 void vb_gpu_time(int frames);
 int  vb_gpu_timing(void);
 void vb_gpu_stats(unsigned *frames, unsigned *avg_us, unsigned *max_us);
+
+enum { VB_PROG_LCD = 0, VB_PROG_CRT = 1, VB_PROGS };
+enum { VB_PROG_UNIFORMS = 4 };
+typedef struct vb_prog vb_prog;
+vb_prog    *vb_prog_get(int which);
+const char *vb_prog_status(int which);
+/* Diagnostics: compile test program n (0, 1, ...) and describe the result
+ * in `out`; 0 = no such test.  Nothing is kept. */
+int         vb_prog_probe(int n, char *out, size_t outlen);
+void        vb_pquads(vb_prog *p, vb_tex *t0, vb_tex *t1, const vb_tquad *q,
+                      int n, const float uni[VB_PROG_UNIFORMS][4]);
 
 #ifdef __cplusplus
 }

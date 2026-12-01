@@ -84,6 +84,11 @@ void osd_session_chip_refresh(void);
  * Weak default: the renderer's part. */
 void ui_host_look_changed(void);
 
+/* Settings > Video > GPU look: 0 off, 1 LCD, 2 CRT, drawn by the GPU
+ * (video_vita.c "the GPU looks"); kept in gpu-look.txt.  Weak default: off. */
+int  ui_host_gpu_look(void);
+void ui_host_gpu_look_set(int mode);
+
 /* Settings > THIS GAME > Level (a tilt-sensor game): the way the Vita is
  * held now becomes the game's level (g_pgame.level_*).  0 = done, -1 = no
  * motion reading (a PS TV, or the right stick is the sensor).  Weak

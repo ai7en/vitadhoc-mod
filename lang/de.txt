@@ -272,6 +272,7 @@ home.checking	Prüfe...
 home.checking_covers_of	Prüfe Cover: %d von %d
 home.choose_another_console	Andere Konsole wählen
 home.clear	Leeren
+home.console	Konsole
 home.continue	Weiter
 home.copy_your_files_into_this_folder	Kopiere deine .%s-Dateien auf der Speicherkarte in diesen Ordner:
 home.cover	Cover
@@ -325,6 +326,7 @@ home.save_states	%d Savestates
 home.save_states_2	Savestates
 home.save_states_of	Savestates   %d-%d von %d
 home.saved	Gespeichert
+home.scrape	Abrufen
 home.september	September
 home.settings	Optionen
 home.slot	Slot %d
@@ -876,6 +878,7 @@ settings.game_names	Spielnamen
 settings.game_order	Spielreihenfolge
 settings.game_previews	Spielvorschauen
 settings.gameplay	SPIELEN
+settings.gpu_look	GPU-Look
 settings.hardcore	Hardcore
 settings.help.a_faint_pixel_grid_like_a	Ein dezentes Pixelraster wie bei einem Handheld. 1 ist schwach, 10 stark.
 settings.help.a_game_boy_s_picture_has	Das Bild eines Game Boy hat nicht mehr zu zeigen.
@@ -933,6 +936,9 @@ settings.help.follows_the_vita_s_own_enter	Folgt der Bestätigungstaste der Vita
 settings.help.for_a_strong_connection_slightly_faster	Für starke Verbindungen: etwas schnelleres Verbindungsspiel.
 settings.help.for_rom_hacks_takes_effect_at	Für ROM-Hacks. Gilt ab dem nächsten Start.
 settings.help.gbc_auto_the_colours_a_game	GBC Auto: die Farben, die ein Game Boy Color diesem Spiel gab.
+settings.help.gpu_look_crt	Die GPU zeichnet Scanlines, einen weichen Strahl und eine RGB-Maske. Bildqualität muss Aus sein; schaltet sich bei zu langsamer GPU selbst ab.
+settings.help.gpu_look_lcd	Die GPU zeichnet jedes Pixel als leuchtende Zelle mit dunklem Gitter. Bildqualität muss Aus sein; schaltet sich bei zu langsamer GPU selbst ab.
+settings.help.gpu_look_off	Nur die obigen Looks werden gezeichnet. LCD oder CRT hier zeichnet stattdessen die GPU.
 settings.help.hold_or_the_right_stick_left	Halte %s oder den rechten Stick links, um zurückzugehen.
 settings.help.hold_the_button_to_fast_forward	Halte die Taste zum Vorspulen oder drücke sie zum Umschalten.
 settings.help.hold_the_right_stick_left_to	Halte den rechten Stick links, um in der Zeit zurückzugehen.
@@ -958,6 +964,8 @@ settings.help.no_states_rewind_or_cheats_from	Keine Savestates, Rückspulen oder
 settings.help.off_games_find_no_printer	Aus: Spiele finden keinen Drucker.
 settings.help.off_the_app_stays_on_the	Aus: Die App bleibt bei den drei zugeteilten Kernen.
 settings.help.off_try_this_if_the_picture	Aus: Probiere das, falls das Bild je Probleme macht.
+settings.help.offline_off	Erfolge werden sofort an den Server gesendet.
+settings.help.offline_on	Erfolge werden auf der Konsole verdient und einmal am Tag an den Server gesendet.
 settings.help.only_start_select_or_l_r	Nur START + SELECT (oder L + R + START) öffnet das Menü.
 settings.help.pictures_a_game_prints_are_saved	Von Spielen gedruckte Bilder landen in prints/. Aus während einer Verbindung.
 settings.help.play_this_game_with_a_friend	Spiele dieses Spiel mit einem Freund: Einer hostet, der andere tritt bei. Beide brauchen dasselbe Spiel.
@@ -1050,6 +1058,7 @@ settings.link_mode	Verbindungsmodus
 settings.link_setup	VERBINDUNG
 settings.motion_controls	Bewegungssteuerung
 settings.motion_strength	Bewegungsstärke
+settings.offline_mode	Offline-Modus
 settings.pal_games_speed	PAL-Spieltempo
 settings.palette	Palette
 settings.player_name	Spielername
@@ -1113,6 +1122,8 @@ settings.value.game_title	Spieltitel
 settings.value.gb_gbc_only	nur GB / GBC
 settings.value.gb_only	nur GB
 settings.value.gba_link_cable_only	nur GBA-Link-Kabel
+settings.value.gpu_crt	CRT
+settings.value.gpu_lcd	LCD
 settings.value.greyscale	Graustufen
 settings.value.hidden	Versteckt
 settings.value.home	Start
@@ -1143,6 +1154,7 @@ settings.value.on	An
 settings.value.on_2	an - %.48s
 settings.value.on_from_the_next_game	an (ab nächstem Spiel)
 settings.value.on_l_r_select	an (L + R + SELECT)
+settings.value.on_n_waiting	An (%d warten)
 settings.value.on_none_in_overlays	an - keins in overlays/
 settings.value.only_roms	nur roms/
 settings.value.plain_sav	Einfache .sav

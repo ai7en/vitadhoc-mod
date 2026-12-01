@@ -398,6 +398,11 @@ Send back `ux0:data/RetroAdhoc/log/` (the newest file). Useful switches, in
   also `render_us` the other core's time, `copy_us`/`pages` the hand-over, `wait_us` how long
   the frame waited for the picture)
 - `fade_drop = 1` — smooth a fade's pictures at 3x instead of 2x; `0` — at 4x, as before
+- `gpu_look = 1` / `2` — the LCD / CRT look drawn by the GPU (Settings > Video > GPU look; the Settings
+  choice is kept in `gpu-look.txt` and wins over this key). One pass at the output's size; needs
+  Image quality Off and the system's shader compiler (`ur0:data/libshacccg.suprx`). The guard times the
+  GPU after 60 pictures and again every 1800; two samples over 10 ms switch the look off for the session
+  (`gpu_look off reason=slow`). The log's `gpu_look on=` line says whether the program was made and why not.
 - `gpu_time = 1` — time the GPU on every frame (each present waits for it; for measuring)
 - `core_phase = 2` — the core's split of each frame in the log (`core_phase` lines: `cpu` the
   game's code, `vid` the picture, `blt` handing it over, ...); `3` also the wide view's parts

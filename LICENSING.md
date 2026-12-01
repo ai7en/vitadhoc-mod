@@ -46,6 +46,10 @@ so what it may be distributed under is what every part linked into it allows.
   combination. It was **removed from the main app in 2.0** (code, shader text,
   its notice file and the shader-compiler link), so that conflict no longer
   exists. The tree and the package contain no GPL-3-only code in the main app.
+- **Retro Adhoc's GPU looks** (`gpsp/vita/shaders/fx_*.inc`, Settings > Video >
+  GPU look) are shaders written for this app and share no code with any other
+  shader; they carry the main app's own licence. The run-time shader compiler
+  (`libshacccg.suprx`, the console's own, from `ur0:data/`) is not shipped.
 
 Every component of the main app and how it fits GPL-2.0 (the combined work):
 

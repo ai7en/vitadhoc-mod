@@ -272,6 +272,7 @@ home.checking	確認中...
 home.checking_covers_of	カバーを確認中: %d / %d
 home.choose_another_console	別の機種を選ぶ
 home.clear	クリア
+home.console	機種
 home.continue	続ける
 home.copy_your_files_into_this_folder	.%sファイルをメモリーカードのこのフォルダーにコピーしてください:
 home.cover	カバー
@@ -325,6 +326,7 @@ home.save_states	ステート%d件
 home.save_states_2	ステート
 home.save_states_of	ステート   %d-%d / %d
 home.saved	保存済み
+home.scrape	情報取得
 home.september	9月
 home.settings	設定
 home.slot	スロット%d
@@ -876,6 +878,7 @@ settings.game_names	ゲーム名
 settings.game_order	ゲームの順序
 settings.game_previews	ゲームプレビュー
 settings.gameplay	ゲームプレイ
+settings.gpu_look	GPUルック
 settings.hardcore	ハードコア
 settings.help.a_faint_pixel_grid_like_a	携帯機の画面のような薄い格子。1が薄く、10が濃い。
 settings.help.a_game_boy_s_picture_has	Game Boyの映像にはこれ以上表示するものがありません。
@@ -933,6 +936,9 @@ settings.help.follows_the_vita_s_own_enter	Vita本体の決定ボタンに従い
 settings.help.for_a_strong_connection_slightly_faster	回線が強い場合に、通信プレイを少し高速化。
 settings.help.for_rom_hacks_takes_effect_at	ROMハック用。次回の起動で反映されます。
 settings.help.gbc_auto_the_colours_a_game	GBC自動: Game Boy Colorがこのゲームに付けた色。
+settings.help.gpu_look_crt	GPUが走査線、柔らかいビーム、RGBマスクを描きます。画質はオフにしてください。遅すぎると自動で止まります。
+settings.help.gpu_look_lcd	GPUが各ピクセルを暗いグリッド付きの発光セルとして描きます。画質はオフにしてください。遅すぎると自動で止まります。
+settings.help.gpu_look_off	上のルックだけが描かれます。ここでLCDかCRTを選ぶとGPUが描きます。
 settings.help.hold_or_the_right_stick_left	%sを押し続けるか右スティックを左に倒すと戻ります。
 settings.help.hold_the_button_to_fast_forward	ボタンを押し続けると早送り、押すと切り替えます。
 settings.help.hold_the_right_stick_left_to	右スティックを左に倒し続けると時間を戻せます。
@@ -958,6 +964,8 @@ settings.help.no_states_rewind_or_cheats_from	ステート、巻き戻し、チ�
 settings.help.off_games_find_no_printer	オフ: ゲームはプリンターを見つけられません。
 settings.help.off_the_app_stays_on_the	オフ: アプリは割り当てられた3つのコアのまま動きます。
 settings.help.off_try_this_if_the_picture	オフ: 映像に不具合が出たときに試してください。
+settings.help.offline_off	実績はすぐにサーバーへ送られます。
+settings.help.offline_on	実績は本体で獲得され、1日に1回サーバーへ送られます。
 settings.help.only_start_select_or_l_r	START + SELECT (またはL + R + START) のみで開きます。
 settings.help.pictures_a_game_prints_are_saved	ゲームの印刷画像はprints/に保存。通信中はオフ。
 settings.help.play_this_game_with_a_friend	フレンドとこのゲームを遊びます。1人がホスト、1人が参加。
@@ -1050,6 +1058,7 @@ settings.link_mode	通信モード
 settings.link_setup	通信設定
 settings.motion_controls	モーション操作
 settings.motion_strength	モーションの強さ
+settings.offline_mode	オフラインモード
 settings.pal_games_speed	PALゲームの速度
 settings.palette	パレット
 settings.player_name	プレイヤー名
@@ -1113,6 +1122,8 @@ settings.value.game_title	ゲームタイトル
 settings.value.gb_gbc_only	GB / GBCのみ
 settings.value.gb_only	GBのみ
 settings.value.gba_link_cable_only	GBA通信ケーブルのみ
+settings.value.gpu_crt	CRT
+settings.value.gpu_lcd	LCD
 settings.value.greyscale	グレースケール
 settings.value.hidden	非表示
 settings.value.home	ホーム
@@ -1143,6 +1154,7 @@ settings.value.on	オン
 settings.value.on_2	オン - %.48s
 settings.value.on_from_the_next_game	オン (次のゲームから)
 settings.value.on_l_r_select	オン (L + R + SELECT)
+settings.value.on_n_waiting	オン（%d件待機）
 settings.value.on_none_in_overlays	オン - overlays/に何もありません
 settings.value.only_roms	roms/のみ
 settings.value.plain_sav	普通の.sav

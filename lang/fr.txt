@@ -272,6 +272,7 @@ home.checking	Vérification...
 home.checking_covers_of	Vérification des jaquettes : %d sur %d
 home.choose_another_console	Choisir une autre console
 home.clear	Effacer
+home.console	Console
 home.continue	Continuer
 home.copy_your_files_into_this_folder	Copie tes fichiers .%s dans ce dossier de la carte mémoire :
 home.cover	Jaquette
@@ -325,6 +326,7 @@ home.save_states	%d états
 home.save_states_2	États
 home.save_states_of	États   %d-%d sur %d
 home.saved	Enregistré
+home.scrape	Récupérer
 home.september	septembre
 home.settings	Réglages
 home.slot	Empl. %d
@@ -876,6 +878,7 @@ settings.game_names	Noms des jeux
 settings.game_order	Ordre des jeux
 settings.game_previews	Aperçus des jeux
 settings.gameplay	JEU
+settings.gpu_look	Rendu GPU
 settings.hardcore	Hardcore
 settings.help.a_faint_pixel_grid_like_a	Une grille de pixels discrète, comme un écran portable. 1 : faible, 10 : forte.
 settings.help.a_game_boy_s_picture_has	L'image d'une Game Boy n'a rien de plus à montrer.
@@ -933,6 +936,9 @@ settings.help.follows_the_vita_s_own_enter	Suit le bouton Valider de la Vita. Ap
 settings.help.for_a_strong_connection_slightly_faster	Pour une bonne connexion : liaison un peu plus rapide.
 settings.help.for_rom_hacks_takes_effect_at	Pour les ROM hacks. Effet au prochain démarrage.
 settings.help.gbc_auto_the_colours_a_game	GBC auto : les couleurs que la Game Boy Color donnait à ce jeu.
+settings.help.gpu_look_crt	Le GPU dessine des lignes de balayage, un faisceau doux et un masque RVB. La qualité d’image doit être sur Non ; il s’arrête seul s’il est trop lent.
+settings.help.gpu_look_lcd	Le GPU dessine chaque pixel comme une cellule allumée avec une grille sombre. La qualité d’image doit être sur Non ; il s’arrête seul s’il est trop lent.
+settings.help.gpu_look_off	Seuls les rendus ci-dessus sont dessinés. LCD ou CRT ici est dessiné par le GPU.
 settings.help.hold_or_the_right_stick_left	Maintiens %s ou le stick droit à gauche pour reculer.
 settings.help.hold_the_button_to_fast_forward	Maintiens le bouton pour avancer vite, ou appuie pour basculer.
 settings.help.hold_the_right_stick_left_to	Maintiens le stick droit à gauche pour remonter le temps.
@@ -958,6 +964,8 @@ settings.help.no_states_rewind_or_cheats_from	Pas d'états, de retour arrière n
 settings.help.off_games_find_no_printer	Désactivé : les jeux ne trouvent pas d'imprimante.
 settings.help.off_the_app_stays_on_the	Désactivé : l'app reste sur les trois cœurs qui lui sont donnés.
 settings.help.off_try_this_if_the_picture	Désactivé : essaie si l'image se comporte mal.
+settings.help.offline_off	Les succès sont envoyés au serveur aussitôt.
+settings.help.offline_on	Les succès sont gagnés sur la console et envoyés au serveur une fois par jour.
 settings.help.only_start_select_or_l_r	Seuls Start + Select (ou L + R + Start) ouvrent le menu.
 settings.help.pictures_a_game_prints_are_saved	Les images imprimées par un jeu vont dans prints/. Coupé pendant une liaison.
 settings.help.play_this_game_with_a_friend	Joue à ce jeu avec un ami : l'un héberge, l'autre rejoint. Même jeu requis.
@@ -1050,6 +1058,7 @@ settings.link_mode	Mode de liaison
 settings.link_setup	Réglages de liaison
 settings.motion_controls	Commandes gyro
 settings.motion_strength	Force du mouvement
+settings.offline_mode	Mode hors ligne
 settings.pal_games_speed	Vitesse jeux PAL
 settings.palette	Palette
 settings.player_name	Nom du joueur
@@ -1113,6 +1122,8 @@ settings.value.game_title	Titre du jeu
 settings.value.gb_gbc_only	GB / GBC seul.
 settings.value.gb_only	GB seulement
 settings.value.gba_link_cable_only	Câble GBA seul.
+settings.value.gpu_crt	CRT
+settings.value.gpu_lcd	LCD
 settings.value.greyscale	Gris
 settings.value.hidden	Masqué
 settings.value.home	Accueil
@@ -1143,6 +1154,7 @@ settings.value.on	Activé
 settings.value.on_2	activé - %.48s
 settings.value.on_from_the_next_game	activé (prochain jeu)
 settings.value.on_l_r_select	activé (L + R + Select)
+settings.value.on_n_waiting	Oui (%d en attente)
 settings.value.on_none_in_overlays	activé - aucun
 settings.value.only_roms	roms/ seul.
 settings.value.plain_sav	.sav simple

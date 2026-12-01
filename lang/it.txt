@@ -272,6 +272,7 @@ home.checking	Controllo...
 home.checking_covers_of	Controllo copertine: %d di %d
 home.choose_another_console	Scegli un'altra console
 home.clear	Cancella
+home.console	Console
 home.continue	Continua
 home.copy_your_files_into_this_folder	Copia i file .%s in questa cartella della scheda di memoria:
 home.cover	Copertina
@@ -325,6 +326,7 @@ home.save_states	%d stati salvati
 home.save_states_2	Stati salvati
 home.save_states_of	Stati salvati   %d-%d di %d
 home.saved	Salvato
+home.scrape	Scarica dati
 home.september	settembre
 home.settings	Opzioni
 home.slot	Slot %d
@@ -876,6 +878,7 @@ settings.game_names	Nomi dei giochi
 settings.game_order	Ordine dei giochi
 settings.game_previews	Anteprime dei giochi
 settings.gameplay	GIOCO
+settings.gpu_look	Aspetto GPU
 settings.hardcore	Hardcore
 settings.help.a_faint_pixel_grid_like_a	Una griglia di pixel tenue, come lo schermo di una portatile. 1 tenue, 10 forte.
 settings.help.a_game_boy_s_picture_has	L'immagine di un Game Boy non ha altro da mostrare.
@@ -933,6 +936,9 @@ settings.help.follows_the_vita_s_own_enter	Segue il tasto Invio della Vita. Prem
 settings.help.for_a_strong_connection_slightly_faster	Per una connessione forte: gioco link un po' più rapido.
 settings.help.for_rom_hacks_takes_effect_at	Per le ROM hack. Vale dal prossimo avvio.
 settings.help.gbc_auto_the_colours_a_game	GBC auto: i colori che un Game Boy Color dava a questo gioco.
+settings.help.gpu_look_crt	La GPU disegna scanline, un raggio morbido e una maschera RGB. La qualità immagine deve essere su No; si ferma da sola se è troppo lenta.
+settings.help.gpu_look_lcd	La GPU disegna ogni pixel come una cella accesa con una griglia scura. La qualità immagine deve essere su No; si ferma da sola se è troppo lenta.
+settings.help.gpu_look_off	Si disegnano solo gli aspetti sopra. LCD o CRT qui lo disegna la GPU.
 settings.help.hold_or_the_right_stick_left	Tieni %s o lo stick destro a sinistra per tornare indietro.
 settings.help.hold_the_button_to_fast_forward	Tieni il tasto per l'avanti veloce, o premilo per attivarlo.
 settings.help.hold_the_right_stick_left_to	Tieni lo stick destro a sinistra per tornare indietro nel tempo.
@@ -958,6 +964,8 @@ settings.help.no_states_rewind_or_cheats_from	Niente stati, riavvolgi o trucchi.
 settings.help.off_games_find_no_printer	Off: i giochi non trovano la stampante.
 settings.help.off_the_app_stays_on_the	Off: l'app resta sui tre core che ha.
 settings.help.off_try_this_if_the_picture	Off: prova se l'immagine dà problemi.
+settings.help.offline_off	Gli obiettivi vengono inviati subito al server.
+settings.help.offline_on	Gli obiettivi si ottengono sulla console e vengono inviati al server una volta al giorno.
 settings.help.only_start_select_or_l_r	Solo Start + Select (o L + R + Start) apre il menu.
 settings.help.pictures_a_game_prints_are_saved	Le immagini stampate da un gioco vanno in prints/. Off durante un collegamento.
 settings.help.play_this_game_with_a_friend	Gioca con un amico: uno ospita, l'altro si unisce. Serve lo stesso gioco.
@@ -1050,6 +1058,7 @@ settings.link_mode	Modalità link
 settings.link_setup	CONFIGURA LINK
 settings.motion_controls	Comandi di movimento
 settings.motion_strength	Forza del movimento
+settings.offline_mode	Modalità offline
 settings.pal_games_speed	Velocità giochi PAL
 settings.palette	Palette
 settings.player_name	Nome giocatore
@@ -1113,6 +1122,8 @@ settings.value.game_title	Titolo gioco
 settings.value.gb_gbc_only	Solo GB / GBC
 settings.value.gb_only	Solo GB
 settings.value.gba_link_cable_only	Solo Cavo Link GBA
+settings.value.gpu_crt	CRT
+settings.value.gpu_lcd	LCD
 settings.value.greyscale	Scala di grigi
 settings.value.hidden	Nascosto
 settings.value.home	Home
@@ -1143,6 +1154,7 @@ settings.value.on	On
 settings.value.on_2	on - %.48s
 settings.value.on_from_the_next_game	on (dal prossimo gioco)
 settings.value.on_l_r_select	on (L + R + Select)
+settings.value.on_n_waiting	Sì (%d in attesa)
 settings.value.on_none_in_overlays	on - nessuno in overlays/
 settings.value.only_roms	solo roms/
 settings.value.plain_sav	.sav semplice

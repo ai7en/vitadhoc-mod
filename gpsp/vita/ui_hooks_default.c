@@ -30,6 +30,9 @@ UI_WEAK int ui_host_sensor_level(void)
    return -1;
 }
 
+UI_WEAK int  ui_host_gpu_look(void) { return 0; }
+UI_WEAK void ui_host_gpu_look_set(int mode) { (void)mode; }
+
 /* ---- section 2: the look ------------------------------------------------- */
 UI_WEAK void ui_host_look_changed(void)
 {

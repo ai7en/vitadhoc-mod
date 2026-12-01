@@ -258,9 +258,16 @@ static struct
                                * line by line / jit / sound), `EVT
                                * core_phase` every ten seconds (main.h has
                                * what each level costs); 0 = off        */
+   int      gpu_look;         /* gpu_look = 1 LCD / 2 CRT: that look drawn by
+                               * the GPU (video_vita.c, "the GPU looks");
+                               * 0 = off, the default (also a Settings
+                               * row)                                    */
    int      gpu_time;         /* gpu_time = 1: each present waits for the
                                * GPU to finish, and the log's vita_gpu
                                * line says how long (measuring only)     */
+   int      gpu_probe;        /* gpu_probe = 1: at start, compile test
+                               * programs and log what the shader
+                               * compiler says (`gpu_probe` lines)     */
    /* FASTER LINK PLAY (GBAdhoc 4.0; the PSP's PLAY_* defaults): the GBA
     * Link Cable's fast path with the lean hooks (gba_link_fast = 0..3; 0 =
     * every bus walk, as up to build 19) and a network session's partner
@@ -298,7 +305,7 @@ static struct
    int      video_uv_swap;    /* video_uv_swap, video_stride: the scraped video previews (avclip_vita.h) */
    int      video_stride;
 } g_sw = { PACE_VSYNC, 1, 0, 0, 1, 1, 0, -1, -1, 0, 0, 0, 0, 1, 2, 0, 1, 1,
-           "", 0, 2, 1, 0, 0, 3, 2, 1, 1, 1, 1, 1, -1, -1, -1,
+           "", 0, 2, 1, 0, 0, 0, 0, 3, 2, 1, 1, 1, 1, 1, -1, -1, -1,
            "", "", 0, "", 0, 0, 8 };
 
 /* The A/B keys of 1.4's layers, so the owner can run a "1.3 baseline"
@@ -2646,9 +2653,13 @@ static void read_switches(void)
    g_sw.render_thread   = (int)fe_ini_get_int(ini, "render_thread", 1);
    if (g_sw.render_thread < 0 || g_sw.render_thread > 2)
       g_sw.render_thread = 1;
+   g_sw.gpu_look        = (int)fe_ini_get_int(ini, "gpu_look", 0);
+   if (g_sw.gpu_look < 0 || g_sw.gpu_look > 2)
+      g_sw.gpu_look = 0;
    g_sw.video_uv_swap   = (int)fe_ini_get_int(ini, "video_uv_swap", 1) ? 1 : 0;
    g_sw.video_stride    = (int)fe_ini_get_int(ini, "video_stride", 8);
    g_sw.gpu_time        = (int)fe_ini_get_int(ini, "gpu_time", 0) ? 1 : 0;
+   g_sw.gpu_probe       = (int)fe_ini_get_int(ini, "gpu_probe", 0);
    g_sw.core_phase      = (int)fe_ini_get_int(ini, "core_phase", 0);
    if (g_sw.core_phase < 0 || g_sw.core_phase > 3)
       g_sw.core_phase = 0;
@@ -4891,6 +4902,46 @@ static unsigned app_look_user_rows(void)
 /* upscale_vita.c: the governor's own reading of the upscalers' job time */
 unsigned upscale_second_avg_us(void);
 
+/* Settings > Video > GPU look: 0 off, 1 LCD, 2 CRT, kept in a file of its own
+ * (gpu-look.txt: no key in a shared file); vita.ini gpu_look is the default
+ * until the Settings row has been used. */
+int ui_host_gpu_look(void)
+{
+   return g_sw.gpu_look;
+}
+
+void ui_host_gpu_look_set(int mode)
+{
+   char path[APP_PATH_CAP];
+   FILE *f;
+   g_sw.gpu_look = mode == 1 || mode == 2 ? mode : 0;
+   vid_set_gpu_look(g_sw.gpu_look);
+   if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
+      return;
+   f = fopen(path, "wb");
+   if (f)
+   {
+      fprintf(f, "gpu_look=%d\n", g_sw.gpu_look);
+      fclose(f);
+   }
+}
+
+static void gpu_look_load(void)
+{
+   char path[APP_PATH_CAP], line[64];
+   FILE *f;
+   int v;
+   if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
+      return;
+   f = fopen(path, "rb");
+   if (!f)
+      return;
+   if (fgets(line, sizeof(line), f) && sscanf(line, "gpu_look=%d", &v) == 1 &&
+       v >= 0 && v <= 2)
+      g_sw.gpu_look = v;
+   fclose(f);
+}
+
 void ui_host_look_changed(void)
 {
    int c = pcfg_display_console();
@@ -5513,12 +5564,18 @@ static void window_begin(void)
                    rs.wait_avg_us, rs.wait_max_us, rs.checked,
                    rs.bad_frames, rs.bad_px, rs.log_entries, rs.log_overflows);
       }
-      /* The GPU's time over a frame as last measured (gpu_time = 1). */
+      /* A look drawn by the GPU this window (pictures), and the GPU's time
+       * over a frame as last measured (its guard's samples, or every frame
+       * with gpu_time = 1). */
       {
-         unsigned gn, gavg, gmax;
+         static unsigned gx_last;
+         unsigned gx, gn, gavg, gmax;
+         int gon = vid_gpu_look(&gx);
          vid_gpu_time_stats(&gn, &gavg, &gmax);
-         if (gn)
-            fe_evt("vita_gpu samples=%u gpu_us=%u/%u", gn, gavg, gmax);
+         if (gon || gx != gx_last || gn)
+            fe_evt("vita_gpu look=%d pictures=%u samples=%u gpu_us=%u/%u",
+                   gon, gx - gx_last, gn, gavg, gmax);
+         gx_last = gx;
       }
       /* The slowest of each part of drawing the picture this window
        * (video_vita.h vid_draw_parts): what makes a frame's `blt` long. */
@@ -8024,6 +8081,8 @@ int main(int argc, char **argv)
       upscale_slide_mode(g_sw.up_slide);
    vid_set_tex_mem(g_sw.tex_mem);
    av_set_options(g_sw.video_uv_swap, g_sw.video_stride);
+   gpu_look_load();
+   vid_set_gpu_look(g_sw.gpu_look);
    vid_set_gpu_time(g_sw.gpu_time);
    upscale_fade_drop(g_sw.fade_drop);
    /* The fourth CPU core (docs/FOURTH-CORE.md): probed once, here, before
@@ -8049,13 +8108,15 @@ int main(int argc, char **argv)
    app_wide_apply();
    fe_evt("switches2 up_bench=%d xbrz_dist=%d wide=%d vm_probe=%d pad_trace=%d "
           "keys_script=%d up_slide=%d main_cpu=%d tex_mem=%d drain=%d "
-          "core_phase=%d fade_drop=%d render_thread=%d "
+          "core_phase=%d fade_drop=%d render_thread=%d gpu_look=%d "
           "gpu_time=%d mhz=%u mhz_measured=%u",
           g_sw.up_bench, g_sw.xbrz_dist, g_sw.wide, g_sw.vm_probe,
           g_sw.pad_trace, g_sw.keys_script, g_sw.up_slide, g_sw.main_cpu,
           g_sw.tex_mem, g_sw.drain, g_sw.core_phase, g_sw.fade_drop,
-          g_sw.render_thread, g_sw.gpu_time, plat_arm_mhz(),
+          g_sw.render_thread, g_sw.gpu_look, g_sw.gpu_time, plat_arm_mhz(),
           plat_arm_mhz_measured());
+   if (g_sw.gpu_probe == 1)
+      vid_gpu_probe();
    if (g_sw.vm_probe > 0)
    {
       static char path[APP_PATH_CAP];

@@ -1471,11 +1471,39 @@ static void lcd_overlay_draw(unsigned w, const vid_geo *g)
    crt_overlay_draw(w, g);
 }
 
-/* ---- GPU timing (vita.ini gpu_time = 1) ---------------------------------
- * Measuring only: every present waits for the GPU to finish and is timed
- * (vb_gpu_time); vid_gpu_time_stats reads what was measured. */
+/* ---- the GPU looks ---------------------------------------------------------
+ * The LCD and CRT looks drawn by the GPU (vback.h VB_PROG_LCD / VB_PROG_CRT;
+ * the shaders are gpsp/vita/shaders/fx_*.inc, original to Retro Adhoc) in
+ * one pass over the picture at its final size: the cells and the grid, or
+ * the beam and the mask, are worked out per output pixel, so they stay
+ * sharp at any scale.  Off unless Settings (vita.ini gpu_look = 1 LCD, 2 CRT)
+ * asks; the CPU upscalers do not run while it draws (quality Off only).  It
+ * needs the system's shader compiler (ur0:data/libshacccg.suprx); the first
+ * compile takes seconds and the programs are kept on the card afterwards.
+ * Not for the two pictures of a pair, which keep the CPU's. */
+/* THE GUARD.  Whether the GPU keeps up is measured, not assumed: after the
+ * first GX_FIRST pictures, then every GX_EVERY, the next GX_SAMPLE presents
+ * wait for the GPU and time it (vb_gpu_time).  Over GX_SLOW_US of GPU time
+ * a frame, it is measured again GX_FIRST pictures later; two slow samples
+ * in a row and the look goes off for the rest of the
+ * session (`gpu_look off reason=slow`). */
+#define GX_FIRST   60
+#define GX_EVERY   1800
+#define GX_SAMPLE  8
+#define GX_SLOW_US 10000      /* the drain serialises CPU and GPU: 16.7 ms less
+                                * the frame's ~3-5 ms of CPU, with margin */
+static int     g_gx_on = 0;    /* vid_set_gpu_look: 0 off, 1 LCD, 2 CRT     */
+static int     g_gx_state;     /* 0 untried, 1 ready, -1 not available,
+                                * -2 too slow (the guard)                   */
+static unsigned g_gx_frames;   /* pictures drawn this way (vid_gpu_look)   */
 static int      g_gx_always;   /* vid_set_gpu_time: every present timed    */
-static unsigned g_gx_samples, g_gx_avg, g_gx_max;
+static int      g_gx_sampling, g_gx_slow;
+static unsigned g_gx_mark, g_gx_samples, g_gx_avg, g_gx_max;
+
+void vid_set_gpu_look(int mode)
+{
+   g_gx_on = mode == 1 || mode == 2 ? mode : 0;
+}
 
 void vid_set_gpu_time(int on)
 {
@@ -1488,16 +1516,60 @@ void vid_set_gpu_time(int on)
 static void gx_guard(void)
 {
    unsigned n, avg, mx;
-   if (!g_gx_always)
-      return;
-   vb_gpu_stats(&n, &avg, &mx);
-   if (n)
+   if (g_gx_always)
    {
-      g_gx_avg = avg;
-      if (mx > g_gx_max)
-         g_gx_max = mx;
-      g_gx_samples++;
+      vb_gpu_stats(&n, &avg, &mx);
+      if (n)
+      {
+         g_gx_avg = avg;
+         if (mx > g_gx_max)
+            g_gx_max = mx;
+         g_gx_samples++;
+      }
+      return;
    }
+   if (g_gx_state <= 0)
+      return;
+   if (g_gx_sampling)
+   {
+      if (vb_gpu_timing() > 0)
+         return;
+      vb_gpu_stats(&n, &avg, &mx);
+      g_gx_sampling = 0;
+      g_gx_mark = g_gx_frames;
+      if (!n)
+         return;
+      g_gx_samples++;
+      g_gx_avg = avg;
+      g_gx_max = mx;
+      fe_evt("gpu_look_time frames=%u gpu_us=%u/%u", n, avg, mx);
+      g_gx_slow = avg > GX_SLOW_US ? g_gx_slow + 1 : 0;
+      if (g_gx_slow >= 2)
+      {
+         g_gx_state = -2;
+         fe_evt("gpu_look off reason=slow gpu_us=%u", avg);
+      }
+      return;
+   }
+   /* (a slow sample is checked again soon, not in half a minute) */
+   if (g_gx_frames - g_gx_mark >= (g_gx_samples && !g_gx_slow ? GX_EVERY
+                                                               : GX_FIRST))
+   {
+      vb_gpu_time(GX_SAMPLE);
+      g_gx_sampling = 1;
+   }
+}
+
+/* vita.ini gpu_probe: what the shader compiler says to test programs
+ * (vback.h vb_prog_probe), one `gpu_probe` line each. */
+void vid_gpu_probe(void)
+{
+   char line[512];
+   int n;
+   if (!g_inited)
+      vid_init();
+   for (n = 0; vb_prog_probe(n, line, sizeof(line)); n++)
+      fe_evt("gpu_probe %s", line);
 }
 
 /* The GPU's time over a frame, last measured (0 = never), and the slowest
@@ -1510,6 +1582,58 @@ void vid_gpu_time_stats(unsigned *samples, unsigned *avg_us, unsigned *max_us)
    g_gx_max = 0;
 }
 
+static int gx_ready(void)
+{
+   if (!g_gx_on || g_quality != 0)
+      return 0;
+   if (!g_gx_state)
+   {
+      /* (the first time on a console: the compiler runs, a hitch of the
+       * size `us` says, once -- afterwards the programs come from the
+       * card) */
+      const unsigned t0 = pspcompat_time_us();
+      vb_prog *p = vb_prog_get(g_gx_on == 2 ? VB_PROG_CRT : VB_PROG_LCD);
+      g_gx_state = p ? 1 : -1;
+      fe_evt("gpu_look on=%d mode=%d status=%s us=%u", g_gx_state > 0, g_gx_on,
+             vb_prog_status(g_gx_on == 2 ? VB_PROG_CRT : VB_PROG_LCD),
+             pspcompat_time_us() - t0);
+   }
+   return g_gx_state > 0;
+}
+
+/* Is the GPU drawing a look (for the log), and how many pictures so far. */
+int vid_gpu_look(unsigned *frames)
+{
+   if (frames)
+      *frames = g_gx_frames;
+   return g_gx_state > 0 && g_gx_on && g_quality == 0;
+}
+
+/* The w x h texture `t`, rows sy0 .. sy0+sh of it, onto g's rect, through
+ * the look's program: one pass at the output's size. */
+static int gx_draw(vb_tex *t, unsigned w, unsigned h, const vid_geo *g)
+{
+   float u[VB_PROG_UNIFORMS][4];
+   vb_tquad q;
+   vb_prog *p = vb_prog_get(g_gx_on == 2 ? VB_PROG_CRT : VB_PROG_LCD);
+   if (!p || !w || !h || g->sh <= 0)
+      return 0;
+   memset(u, 0, sizeof(u));
+   u[0][0] = (float)w; u[0][1] = (float)h;
+   u[0][2] = 1.0f / (float)w; u[0][3] = 1.0f / (float)h;
+   u[1][0] = (float)g->dw / (float)w;
+   u[1][1] = (float)g->dh / (float)g->sh;
+   u[1][2] = 1.0f;
+   backdrop_draw(geo_covers(g));
+   q.x0 = (float)g->ox; q.y0 = (float)g->oy;
+   q.x1 = (float)(g->ox + g->dw); q.y1 = (float)(g->oy + g->dh);
+   q.u0 = 0; q.v0 = (float)g->sy0;
+   q.u1 = (float)w; q.v1 = (float)(g->sy0 + g->sh);
+   vb_pquads(p, t, NULL, &q, 1, u);
+   g_gx_frames++;
+   return 1;
+}
+
 /* A whole frame: the backdrop, then the w-wide source texture `t` at g. */
 static void picture_draw(vb_tex *t, unsigned w, const vid_geo *g)
 {
@@ -1519,6 +1643,11 @@ static void picture_draw(vb_tex *t, unsigned w, const vid_geo *g)
    if (!t)
    {
       backdrop_draw(0);
+      return;
+   }
+   if (gx_ready() && gx_draw(t, w, (unsigned)vb_tex_h(t), g))
+   {
+      lcd_overlay_draw(w, g);
       return;
    }
    mode = picture_mode(w, g, &kx, &ky);
@@ -2328,7 +2457,15 @@ void vid_draw_frame(const uint16_t *pix, unsigned w, unsigned h,
    t0 = pspcompat_time_us();
    pix = look_frame(0, pix, w, h, &pitch_bytes);
    DP_MAX(VID_DP_LOOK, pspcompat_time_us() - t0);
-   tu = up_stage(0, pix, w, h, pitch_bytes, g.dw, &f);
+   if (gx_ready())
+   {
+      /* a look on the GPU (picture_draw): the CPU upscalers' textures go */
+      if (g_upt[0].t[0] || g_upt[0].t[1])
+         up_drop(0);
+      tu = NULL;
+   }
+   else
+      tu = up_stage(0, pix, w, h, pitch_bytes, g.dw, &f);
    if (tu)
    {
       t1 = pspcompat_time_us();

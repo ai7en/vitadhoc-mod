@@ -546,6 +546,8 @@ home.checking_covers_of	Comprobando portadas: %d de %d
 home.choose_another_console	Elegir otra consola
 # context: ui_vita_home.h, hm_home_hints
 home.clear	Borrar
+# context: added with Retro Adhoc
+home.console	Consola
 # context: hm_button in ui_vita_home.h, hm_focus
 home.continue	Continuar
 # context: snprintf in ui_vita_home.h, home_empty
@@ -652,6 +654,8 @@ home.save_states_2	Estados guardados
 home.save_states_of	Estados guardados   %d-%d de %d
 # context: ui_vita_home.h, hm_cards
 home.saved	Guardado
+# context: added with Retro Adhoc
+home.scrape	Buscar datos
 # context: month name for home.in_month
 home.september	septiembre
 # context: vs_text_w in ui_vita_home.h, hm_home_hints
@@ -1752,6 +1756,8 @@ settings.game_order	Orden de juegos
 settings.game_previews	Vistas previas
 # context: ui_psp.c, ff_step_now
 settings.gameplay	JUGABILIDAD
+# context: added with Retro Adhoc
+settings.gpu_look	Aspecto GPU
 # context: ui_psp.c, ff_step_now
 settings.hardcore	Hardcore
 # context: ui_psp.c, set_help
@@ -1866,6 +1872,12 @@ settings.help.for_a_strong_connection_slightly_faster	Para buena conexión: jueg
 settings.help.for_rom_hacks_takes_effect_at	Para hacks de ROM. Surte efecto al próximo inicio.
 # context: ui_psp.c, set_help
 settings.help.gbc_auto_the_colours_a_game	GBC auto: los colores que una Game Boy Color daba a este juego.
+# context: added with Retro Adhoc
+settings.help.gpu_look_crt	La GPU dibuja líneas de barrido, un haz suave y una máscara RGB. La calidad de imagen debe estar en No; se detiene sola si va lenta.
+# context: added with Retro Adhoc
+settings.help.gpu_look_lcd	La GPU dibuja cada píxel como una celda iluminada con una rejilla oscura. La calidad de imagen debe estar en No; se detiene sola si va lenta.
+# context: added with Retro Adhoc
+settings.help.gpu_look_off	Solo se dibujan los aspectos de arriba. LCD o CRT aquí lo dibuja la GPU.
 # context: snprintf in ui_psp.c, set_help
 settings.help.hold_or_the_right_stick_left	Mantén %s o la palanca derecha a la izquierda para retroceder.
 # context: ui_psp.c, set_help
@@ -1916,6 +1928,10 @@ settings.help.off_games_find_no_printer	Desactivado: los juegos no encuentran im
 settings.help.off_the_app_stays_on_the	Desactivado: la app se queda en los tres núcleos que le dan.
 # context: ui_psp.c, set_help
 settings.help.off_try_this_if_the_picture	Desactivado: prueba esto si la imagen falla alguna vez.
+# context: added with Retro Adhoc
+settings.help.offline_off	Los logros se envían al servidor de inmediato.
+# context: added with Retro Adhoc
+settings.help.offline_on	Los logros se ganan en la consola y se envían al servidor una vez al día.
 # context: ui_psp.c, set_help
 settings.help.only_start_select_or_l_r	Solo Start + Select (o L + R + Start) abre el menú.
 # context: ui_psp.c, set_help
@@ -2100,6 +2116,8 @@ settings.link_setup	AJUSTE DE CONEXIÓN
 settings.motion_controls	Controles de movimiento
 # context: ui_psp.c, ff_step_now
 settings.motion_strength	Intensidad de movimiento
+# context: added with Retro Adhoc
+settings.offline_mode	Modo sin conexión
 # context: ui_psp.c, ff_step_now
 settings.pal_games_speed	Velocidad juegos PAL
 # context: ui_psp.c, ff_step_now
@@ -2226,6 +2244,10 @@ settings.value.gb_gbc_only	solo GB / GBC
 settings.value.gb_only	solo GB
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.gba_link_cable_only	solo Cable Link GBA
+# context: added with Retro Adhoc
+settings.value.gpu_crt	CRT
+# context: added with Retro Adhoc
+settings.value.gpu_lcd	LCD
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.greyscale	Grises
 # context: value of the link status row: not drawn
@@ -2286,6 +2308,8 @@ settings.value.on_2	activado - %.48s
 settings.value.on_from_the_next_game	activado (próx. juego)
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.on_l_r_select	act. (L+R+Select)
+# context: added with Retro Adhoc
+settings.value.on_n_waiting	Sí (%d en espera)
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.on_none_in_overlays	act. - nada en overlays/
 # context: snprintf in ui_psp.c, screen_settings_page

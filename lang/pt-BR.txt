@@ -272,6 +272,7 @@ home.checking	Verificando...
 home.checking_covers_of	Verificando capas: %d de %d
 home.choose_another_console	Escolher outro console
 home.clear	Limpar
+home.console	Console
 home.continue	Continuar
 home.copy_your_files_into_this_folder	Copie seus arquivos .%s para esta pasta no cartão de memória:
 home.cover	Capa
@@ -325,6 +326,7 @@ home.save_states	%d estados salvos
 home.save_states_2	Estados salvos
 home.save_states_of	Estados salvos   %d-%d de %d
 home.saved	Salvo
+home.scrape	Buscar dados
 home.september	setembro
 home.settings	Config.
 home.slot	Slot %d
@@ -876,6 +878,7 @@ settings.game_names	Nomes dos jogos
 settings.game_order	Ordem dos jogos
 settings.game_previews	Prévias dos jogos
 settings.gameplay	JOGABILIDADE
+settings.gpu_look	Visual GPU
 settings.hardcore	Hardcore
 settings.help.a_faint_pixel_grid_like_a	Uma grade de pixels discreta, como na tela de um portátil. 1 é leve, 10 é forte.
 settings.help.a_game_boy_s_picture_has	A imagem de um Game Boy não tem mais o que mostrar.
@@ -933,6 +936,9 @@ settings.help.follows_the_vita_s_own_enter	Segue o botão Enter do próprio Vita
 settings.help.for_a_strong_connection_slightly_faster	Para conexão forte: jogo por link um pouco mais rápido.
 settings.help.for_rom_hacks_takes_effect_at	Para ROM hacks. Vale a partir da próxima inicialização.
 settings.help.gbc_auto_the_colours_a_game	GBC auto: as cores que um Game Boy Color deu a este jogo.
+settings.help.gpu_look_crt	A GPU desenha linhas de varredura, um feixe suave e uma máscara RGB. A qualidade da imagem deve estar em Não; para sozinha se for lenta.
+settings.help.gpu_look_lcd	A GPU desenha cada pixel como uma célula acesa com uma grade escura. A qualidade da imagem deve estar em Não; para sozinha se for lenta.
+settings.help.gpu_look_off	Só os visuais acima são desenhados. LCD ou CRT aqui é desenhado pela GPU.
 settings.help.hold_or_the_right_stick_left	Segure %s ou o analógico direito para a esquerda para voltar.
 settings.help.hold_the_button_to_fast_forward	Segure o botão para avançar rápido, ou pressione para alternar.
 settings.help.hold_the_right_stick_left_to	Segure o analógico direito para a esquerda para voltar no tempo.
@@ -958,6 +964,8 @@ settings.help.no_states_rewind_or_cheats_from	Sem estados, voltar no tempo ou ch
 settings.help.off_games_find_no_printer	Desligado: os jogos não acham impressora.
 settings.help.off_the_app_stays_on_the	Desligado: o app fica nos três núcleos que recebe.
 settings.help.off_try_this_if_the_picture	Desligado: tente se a imagem tiver problemas.
+settings.help.offline_off	As conquistas são enviadas ao servidor na hora.
+settings.help.offline_on	As conquistas são ganhas no console e enviadas ao servidor uma vez por dia.
 settings.help.only_start_select_or_l_r	Só Start + Select (ou L + R + Start) abre o menu.
 settings.help.pictures_a_game_prints_are_saved	As imagens que um jogo imprime são salvas em prints/. Desligado durante um link.
 settings.help.play_this_game_with_a_friend	Jogue este jogo com um amigo: um cria, o outro entra. Os dois precisam do mesmo jogo.
@@ -1050,6 +1058,7 @@ settings.link_mode	Modo de link
 settings.link_setup	CONFIGURAR LINK
 settings.motion_controls	Controles de movimento
 settings.motion_strength	Força do movimento
+settings.offline_mode	Modo offline
 settings.pal_games_speed	Velocidade jogos PAL
 settings.palette	Paleta
 settings.player_name	Nome do jogador
@@ -1113,6 +1122,8 @@ settings.value.game_title	Título do jogo
 settings.value.gb_gbc_only	Só GB / GBC
 settings.value.gb_only	Só GB
 settings.value.gba_link_cable_only	Só Cabo Link GBA
+settings.value.gpu_crt	CRT
+settings.value.gpu_lcd	LCD
 settings.value.greyscale	Tons de cinza
 settings.value.hidden	Oculto
 settings.value.home	Início
@@ -1143,6 +1154,7 @@ settings.value.on	Ligado
 settings.value.on_2	ligado - %.48s
 settings.value.on_from_the_next_game	ligado (do próximo jogo)
 settings.value.on_l_r_select	ligado (L + R + Select)
+settings.value.on_n_waiting	Sim (%d aguardando)
 settings.value.on_none_in_overlays	ligado - nenhum em overlays/
 settings.value.only_roms	só roms/
 settings.value.plain_sav	.sav simples
