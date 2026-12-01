@@ -10,7 +10,7 @@ static LaunchRequest linked()
 {
 	LaunchRequest r;
 	r.console = "snes";
-	r.game_path = "ux0:data/GBAdhoc/roms/snes/Game.sfc";
+	r.game_path = "ux0:data/RetroAdhoc/roms/snes/Game.sfc";
 	r.link.role = "guest";
 	r.link.mode = "relay";
 	r.link.local_port = 19019;

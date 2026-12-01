@@ -131,7 +131,7 @@ link.the_other_vita_ended_the_link	The other Vita ended the link.
 # context: on-screen text
 link.the_other_vita_plays_a_different	The other Vita plays a different game.
 # context: on-screen text
-link.the_other_vita_runs_a_different	The other Vita runs a different version of VitAdhoc.
+link.the_other_vita_runs_a_different	The other Vita runs a different version of Retro Adhoc.
 # context: on-screen text
 link.the_other_vita_s_game_did	The other Vita's game did not match.
 # context: on-screen text
@@ -239,13 +239,13 @@ md.ram_cartridge	RAM cartridge
 # context: on-screen text
 md.region	Region
 # context: error screen: keep the file names and the folder as they are
-md.sega_cd_bios_missing	Sega CD game: put your own Sega CD BIOS (for example us_scd1_9210.bin, eu_mcd1_9210.bin or jp_mcd1_9112.bin) in ux0:data/GBAdhoc/bios or next to the game
+md.sega_cd_bios_missing	Sega CD game: put your own Sega CD BIOS (for example us_scd1_9210.bin, eu_mcd1_9210.bin or jp_mcd1_9112.bin) in ux0:data/RetroAdhoc/bios or next to the game
 # context: notice kept for the app (session report): keep the folder as it is
-md.sega_cd_bios_missing_notice	A Sega CD game needs its BIOS: put it in ux0:data/GBAdhoc/bios
+md.sega_cd_bios_missing_notice	A Sega CD game needs its BIOS: put it in ux0:data/RetroAdhoc/bios
 # context: error screen; the first %s is the core's own message (English), the second the BIOS regions found
 md.sega_cd_load_failed	%s. Sega CD: check the disc image (.cue with its .bin files, .chd or .iso). BIOS found: %s.
 # context: on-screen text
-md.start_sega_games_from_vitadhoc	Start Sega games from VitAdhoc.
+md.start_sega_games_from_vitadhoc	Start Sega games from Retro Adhoc.
 # context: on-screen text
 md.that_code_is_already_in_the	That code is already in the list
 # context: on-screen text
@@ -393,7 +393,7 @@ menu.every_button_stick_and_turbo_setting	Every button, stick and turbo setting 
 # context: card label on the control centre and button of the exit question
 menu.exit	Exit
 # context: help line of the Exit card on the control centre
-menu.exit_help	Close VitAdhoc
+menu.exit_help	Close Retro Adhoc
 # context: row label
 menu.fast_forward	Fast-forward
 # context: help line under a row
@@ -505,7 +505,7 @@ menu.modal.cheat_delete_body	The cheat is removed from the list. This cannot be 
 # context: question box body; %s is the cheat name
 menu.modal.cheat_delete_body_named	"%s" is removed from the list. This cannot be undone.
 # context: question box title
-menu.modal.exit_title	Close VitAdhoc?
+menu.modal.exit_title	Close Retro Adhoc?
 # context: question box title built from a host text
 menu.modal.exit_title_named	%s?
 # context: help line under a row
@@ -897,7 +897,7 @@ player.patch_failed_notice	The patch could not be applied: %s
 # context: on-screen text
 player.quick_response	Quick response
 # context: on-screen text
-player.returning_to_vitadhoc	Returning to VitAdhoc...
+player.returning_to_vitadhoc	Returning to Retro Adhoc...
 # context: help line under a row
 player.rewind_length	Rewind length
 # context: toast; %s is the reason
@@ -1067,7 +1067,7 @@ snes.pixel_perfect_only_the_console_s	Pixel perfect only: the console's slightly
 # context: on-screen text
 snes.pixel_shape	Pixel shape
 # context: on-screen text
-snes.start_snes_games_from_vitadhoc	Start SNES games from VitAdhoc.
+snes.start_snes_games_from_vitadhoc	Start SNES games from Retro Adhoc.
 # context: on-screen text
 snes.that_code_points_at_address_0	That code points at address 0, which cannot be changed
 # context: on-screen text

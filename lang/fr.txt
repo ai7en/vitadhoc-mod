@@ -180,7 +180,7 @@ cover.now_automatic	Maintenant : automatique
 cover.now_your_own_picture	Maintenant : ton image
 cover.of	%d sur %d
 cover.shot	%.*s%d.shot
-cover.take_a_screenshot_or_copy_a	Fais une capture, ou copie un PNG ou JPG dans ux0:data/GBAdhoc/covers/ depuis un ordinateur.
+cover.take_a_screenshot_or_copy_a	Fais une capture, ou copie un PNG ou JPG dans ux0:data/RetroAdhoc/covers/ depuis un ordinateur.
 cover.that_did_not_work	Ça n'a pas marché.
 cover.that_game_has_no_name_to	Ce jeu n'a pas de nom sous lequel garder une image.
 cover.that_game_s_name_is_too	Le nom de ce jeu est trop long.
@@ -961,7 +961,7 @@ settings.help.off_try_this_if_the_picture	Désactivé : essaie si l'image se com
 settings.help.only_start_select_or_l_r	Seuls Start + Select (ou L + R + Start) ouvrent le menu.
 settings.help.pictures_a_game_prints_are_saved	Les images imprimées par un jeu vont dans prints/. Coupé pendant une liaison.
 settings.help.play_this_game_with_a_friend	Joue à ce jeu avec un ami : l'un héberge, l'autre rejoint. Même jeu requis.
-settings.help.put_a_png_in_ux0_data	Mets un PNG dans ux0:data/GBAdhoc/overlays/ pour encadrer le jeu.
+settings.help.put_a_png_in_ux0_data	Mets un PNG dans ux0:data/RetroAdhoc/overlays/ pour encadrer le jeu.
 settings.help.redraws_curves_and_diagonals_smoothly_the	Redessine courbes et diagonales en douceur. Le plus lourd.
 settings.help.rest_on_a_game_in_the	Arrête-toi sur un jeu dans l'accueil et tes dix dernières secondes de jeu passent derrière.
 settings.help.restart_the_app_to_apply	. Redémarre l'appli pour l'appliquer

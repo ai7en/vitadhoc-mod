@@ -75,7 +75,7 @@ unsigned int sceUserMainThreadStackSize = 1024 * 1024;
 unsigned int _newlib_heap_size_user = 56 * 1024 * 1024;     /* 40 MB before rewind: its 12 MB ring is on top */
 }
 
-#define APP_ROOT "ux0:data/GBAdhoc"
+#define APP_ROOT "ux0:data/RetroAdhoc"
 #define SCREEN_W 960
 #define SCREEN_H 544
 
@@ -132,7 +132,7 @@ static void wide_core_apply(void)
 }
 #define logf_(...) g_pl->logf(__VA_ARGS__)
 static FILE *g_log;
-static std::string g_data_root;       /* ux0:data/GBAdhoc/<console>, known once the launch file is read */
+static std::string g_data_root;       /* ux0:data/RetroAdhoc/<console>, known once the launch file is read */
 
 /* ---- audio ------------------------------------------------------------- */
 /* The pacing itself (ring, resampler, rate control, underrun handling) is frontend/audio_pace.cpp, shared with the Linux twin's simulation.

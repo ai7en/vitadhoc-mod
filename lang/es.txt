@@ -363,7 +363,7 @@ cover.of	%d de %d
 # context: snprintf in cover_custom.c, cover_game_picture
 cover.shot	%.*s%d.shot
 # context: vw_wrap in ui_vita_cover.h, cv_screen
-cover.take_a_screenshot_or_copy_a	Haz una captura o copia un PNG o JPG en ux0:data/GBAdhoc/covers/ desde un ordenador.
+cover.take_a_screenshot_or_copy_a	Haz una captura o copia un PNG o JPG en ux0:data/RetroAdhoc/covers/ desde un ordenador.
 # context: snprintf in ui_vita_cover.h, cv_automatic
 cover.that_did_not_work	Eso no ha funcionado.
 # context: snprintf in cover_custom.c, set_from
@@ -1923,7 +1923,7 @@ settings.help.pictures_a_game_prints_are_saved	Las imágenes impresas se guardan
 # context: ui_psp.c, set_help
 settings.help.play_this_game_with_a_friend	Juega con un amigo: uno crea la partida y el otro se une. Ambos necesitan el mismo juego.
 # context: ui_psp.c, set_help
-settings.help.put_a_png_in_ux0_data	Pon un PNG en ux0:data/GBAdhoc/overlays/ para enmarcar el juego.
+settings.help.put_a_png_in_ux0_data	Pon un PNG en ux0:data/RetroAdhoc/overlays/ para enmarcar el juego.
 # context: ui_psp.c, set_help
 settings.help.redraws_curves_and_diagonals_smoothly_the	Redibuja curvas y diagonales con suavidad. El más pesado.
 # context: ui_psp.c, set_help

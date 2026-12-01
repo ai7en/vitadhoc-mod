@@ -105,7 +105,7 @@ public:
 	~SnesPlayer();
 
 	/* ---- start-up ----
-	 * `root`: the app's data folder ("ux0:data/GBAdhoc"). `system_enter_cross`: the console's own
+	 * `root`: the app's data folder ("ux0:data/RetroAdhoc"). `system_enter_cross`: the console's own
 	 * Enter button, used when there is no launch file. Reads launch/snes.ini (or the arguments), moves
 	 * old states, brings in a RetroArch save, applies a patch, loads the game, reads cheats, controls and
 	 * picture settings. */

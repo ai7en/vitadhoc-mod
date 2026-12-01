@@ -1,7 +1,7 @@
 # playerkit file formats
 
 Everything playerkit writes lives under the app's data folder, `<root>`
-(`ux0:data/GBAdhoc` on the console). The save-state side deliberately uses the
+(`ux0:data/RetroAdhoc` on the console). The save-state side deliberately uses the
 same folders, names and picture formats as the Game Boy Advance player, so
 the home screen's shelf can read SNES and NES states with no special cases.
 This file describes the formats as they are on disk. All numbers are
@@ -180,10 +180,10 @@ See `INTEGRATION.md` for how the app and a player use them.
 version=1
 session_id=s-1760000000-1     # echoed back in session.txt
 console=snes
-game=ux0:data/GBAdhoc/roms/snes/Super Example World (USA).sfc
+game=ux0:data/RetroAdhoc/roms/snes/Super Example World (USA).sfc
 game_name=Super Example World
-save=ux0:data/GBAdhoc/saves/snes/Super Example World (USA).srm
-root=ux0:data/GBAdhoc
+save=ux0:data/RetroAdhoc/saves/snes/Super Example World (USA).srm
+root=ux0:data/RetroAdhoc
 shape=original               # original | fit | zoom | full | pixel
 quality=sharp                # sharp | smooth
 cpu_mhz=0                    # 0 = the player's default, else 444 or 500

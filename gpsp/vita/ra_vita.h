@@ -67,6 +67,13 @@ void ra_hardcore_set(int on);
 int  ra_indicators_pref(void);
 void ra_indicators_set(int on);
 
+/* Offline mode (default on): the server's answers are kept 24 hours, unlocks
+ * are queued on the card and sent once a day (ra_offline.h).  Off: the server
+ * answers at once, as before. */
+int  ra_offline_pref(void);
+void ra_offline_set(int on);
+int  ra_offline_waiting(void);       /* unlocks not yet sent */
+
 /* ---- a game ------------------------------------------------------------ */
 /* `boot_path` is the file the core runs (a patched copy when patched). */
 void ra_game_begin(const char *boot_path, fe_console_t console);

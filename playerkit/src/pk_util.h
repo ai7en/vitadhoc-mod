@@ -64,7 +64,7 @@ FsOps default_fs_ops();      /* stdio */
 bool file_read(const std::string &path, std::vector<uint8_t> &out, size_t max_bytes = 64u << 20);
 bool file_exists(const std::string &path, uint64_t *size = 0, int64_t *mtime = 0);
 bool file_remove(const std::string &path);
-/* creates every folder of the path ("ux0:data/GBAdhoc/states/snes") */
+/* creates every folder of the path ("ux0:data/RetroAdhoc/states/snes") */
 bool make_dirs(const std::string &path);
 
 /* Why a write failed, in words a player can act on (Notice text). */

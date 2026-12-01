@@ -117,8 +117,8 @@ md.no_sprite_flicker	Kein Sprite-Flackern
 md.pad_type	Pad-Typ
 md.ram_cartridge	RAM-Modul
 md.region	Region
-md.sega_cd_bios_missing	Sega-CD-Spiel: Lege dein eigenes Sega-CD-BIOS (z. B. us_scd1_9210.bin, eu_mcd1_9210.bin oder jp_mcd1_9112.bin) in ux0:data/GBAdhoc/bios oder neben das Spiel
-md.sega_cd_bios_missing_notice	Ein Sega-CD-Spiel braucht sein BIOS: Lege es in ux0:data/GBAdhoc/bios
+md.sega_cd_bios_missing	Sega-CD-Spiel: Lege dein eigenes Sega-CD-BIOS (z. B. us_scd1_9210.bin, eu_mcd1_9210.bin oder jp_mcd1_9112.bin) in ux0:data/RetroAdhoc/bios oder neben das Spiel
+md.sega_cd_bios_missing_notice	Ein Sega-CD-Spiel braucht sein BIOS: Lege es in ux0:data/RetroAdhoc/bios
 md.sega_cd_load_failed	%s. Sega CD: Prüfe das Disc-Image (.cue mit .bin-Dateien, .chd oder .iso). BIOS gefunden: %s.
 md.start_sega_games_from_vitadhoc	Starte Sega-Spiele aus VitAdhoc.
 md.that_code_is_already_in_the	Der Code ist schon in der Liste

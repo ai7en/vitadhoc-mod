@@ -438,22 +438,22 @@ int boot_guard_take_notice(char *title, size_t tc, char *l1, size_t c1,
    g_notice = 0;
    if (g_notice_name[0])
    {
-      snprintf(title, tc, "VitAdhoc closed unexpectedly twice");
+      snprintf(title, tc, "Retro Adhoc closed unexpectedly twice");
       snprintf(l1, c1, "with %s; it now starts with safe picture settings.",
                g_notice_name);
       snprintf(l2, c2, "Settings > This game to change them.");
       if (full)
-         snprintf(full, cf, "VitAdhoc closed unexpectedly twice with %s; it now "
+         snprintf(full, cf, "Retro Adhoc closed unexpectedly twice with %s; it now "
                   "starts with safe picture settings. Settings > This game to "
                   "change them.", g_notice_name);
    }
    else
    {
-      snprintf(title, tc, "VitAdhoc closed unexpectedly twice");
+      snprintf(title, tc, "Retro Adhoc closed unexpectedly twice");
       snprintf(l1, c1, "before the game list; it now starts with safe picture settings.");
       snprintf(l2, c2, "Settings > Display and Gameplay to change them.");
       if (full)
-         snprintf(full, cf, "VitAdhoc closed unexpectedly twice before the game "
+         snprintf(full, cf, "Retro Adhoc closed unexpectedly twice before the game "
                   "list; it now starts with safe picture settings. Settings > "
                   "Display and Gameplay to change them.");
    }

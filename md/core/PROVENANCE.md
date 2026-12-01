@@ -56,7 +56,7 @@ Edits to the vendored files: `static INLINE` became `static inline` in libchdr (
 fixed tables at run time). The CHD, Ogg and WAV readers are exercised on the Linux twins by synthetic discs (`md/twin/tools/mkscd.py`).
 
 The BIOS (a Sega CD / Mega CD boot ROM, 128 KB) is the player's own file: `us_scd1_9210.bin`, `eu_mcd1_9210.bin`, `jp_mcd1_9112.bin` or another dump,
-found in `ux0:data/GBAdhoc/bios` or beside the game and recognised by its content (`host.c`: a structure check and a table of known dump CRCs),
+found in `ux0:data/RetroAdhoc/bios` or beside the game and recognised by its content (`host.c`: a structure check and a table of known dump CRCs),
 never by name alone. No BIOS, fake or real, is in the package or the source. The test suite uses a stand-in written for it
 (`mkscd.py standin`, a few hundred bytes of 68000 code, marked "NOT A BIOS", refused as a BIOS unless a test forces it).
 

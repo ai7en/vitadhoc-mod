@@ -1,5 +1,5 @@
 # context: snprintf in main_vita.c, update_say
-app.a_newer_vitadhoc_is_out	A newer VitAdhoc is out
+app.a_newer_vitadhoc_is_out	A newer Retro Adhoc is out
 # context: main_vita.c, patch_prepare
 app.a_path_too_long	a path too long
 # context: snprintf in main_vita.c, save_import
@@ -77,9 +77,9 @@ app.too_large	too large
 # context: ui_loading_update in main_vita.c, zip_unpack
 app.unpacking_game	Unpacking game
 # context: snprintf in update_check.c, upd_notice_text
-app.vitadhoc_is_out_get_it_with	VitAdhoc %s is out: get it with the CBOC Vita Installer or from GitHub
+app.vitadhoc_is_out_get_it_with	Retro Adhoc %s is out: get it with the CBOC Vita Installer or from GitHub
 # context: snprintf in main_vita.c, update_say
-app.vitadhoc_is_up_to_date	VitAdhoc is up to date
+app.vitadhoc_is_up_to_date	Retro Adhoc is up to date
 # context: snprintf in main_vita.c, rom_from_launch
 app.was_not_found	%.180s was not found.
 # context: snprintf in ui_vita_browser.h, vita_extra_note
@@ -363,7 +363,7 @@ cover.of	%d of %d
 # context: snprintf in cover_custom.c, cover_game_picture
 cover.shot	%.*s%d.shot
 # context: vw_wrap in ui_vita_cover.h, cv_screen
-cover.take_a_screenshot_or_copy_a	Take a screenshot, or copy a PNG or JPG into ux0:data/GBAdhoc/covers/ from a computer.
+cover.take_a_screenshot_or_copy_a	Take a screenshot, or copy a PNG or JPG into ux0:data/RetroAdhoc/covers/ from a computer.
 # context: snprintf in ui_vita_cover.h, cv_automatic
 cover.that_did_not_work	That did not work.
 # context: snprintf in cover_custom.c, set_from
@@ -921,7 +921,7 @@ menu.cheats_2	Cheats: %s
 # context: snprintf in ui_vita_menu.h, cc_says
 menu.cheats_are_off_while_linked	Cheats are off while linked
 # context: snprintf in ui_vita_menu.h, cc_says
-menu.close_vitadhoc	Close VitAdhoc
+menu.close_vitadhoc	Close Retro Adhoc
 # context: ui_vita_menu.h
 menu.exit	Exit
 # context: ui_vita_menu.h
@@ -1037,7 +1037,7 @@ online.ask_your_friend_to_host_again	Ask your friend to host again.
 # context: ui_vita_online.h, online_host_page
 online.asking_for_a_code	Asking for a code...
 # context: ui_vita_online.h, ui_online_fail_text
-online.both_run_the_same_vitadhoc_but	Both run the same VitAdhoc, but the Game Boy Advance setup differs.
+online.both_run_the_same_vitadhoc_but	Both run the same Retro Adhoc, but the Game Boy Advance setup differs.
 # context: ui_vita_online.h, ui_online_fail_text
 online.check_this_vita_s_internet_connection	Check this Vita's internet connection and try again.
 # context: ui_vita_online.h, online_host_page
@@ -1101,7 +1101,7 @@ online.the_online_service_could_not_be	The online service could not be reached.
 # context: ui_vita_online.h, ui_online_fail_text
 online.the_online_service_must_be_updated	The online service must be updated. Use Same Wi-Fi for now.
 # context: ui_vita_online.h, ui_online_fail_text
-online.this_version_of_vitadhoc_is_too	This version of VitAdhoc is too old for online play.
+online.this_version_of_vitadhoc_is_too	This version of Retro Adhoc is too old for online play.
 # context: ui_vita_online.h, ui_online_fail_text
 online.this_vita_s_date_is_wrong	This Vita's date is wrong.
 # context: ui_vita_online.h, ui_online_fail_text
@@ -1131,9 +1131,9 @@ online.your_friend	your friend
 # context: ui_vita_online.h, ui_online_fail_text
 online.your_friend_closed_the_room	Your friend closed the room.
 # context: snprintf in ui_vita_online.h, ui_online_fail_text
-online.your_friend_has_a_newer_vitadhoc	Your friend has a newer VitAdhoc (%s).
+online.your_friend_has_a_newer_vitadhoc	Your friend has a newer Retro Adhoc (%s).
 # context: snprintf in ui_vita_online.h, ui_online_fail_text
-online.your_friend_has_an_older_vitadhoc	Your friend has an older VitAdhoc (%s).
+online.your_friend_has_an_older_vitadhoc	Your friend has an older Retro Adhoc (%s).
 # context: vid_text_center in ui_vita_online.h, online_host_page
 online.your_friend_is_joining	Your friend is joining...
 # context: ui_vita_online.h, ui_online_fail_text
@@ -1447,7 +1447,7 @@ play.restart_the_game_to_link	restart the game to link
 # context: vw_row in ui_vita_play.h, screen_play_page
 play.rooms_on_this_wi_fi	rooms on this Wi-Fi
 # context: JOIN_NO in ui_vita_play.h, join_decide
-play.runs_a_different_version_of_vitadhoc	%s runs a different version of VitAdhoc.
+play.runs_a_different_version_of_vitadhoc	%s runs a different version of Retro Adhoc.
 # context: vw_row in ui_vita_play.h, screen_local
 play.same_game_only	same game only
 # context: ui_vita_play.h, screen_help
@@ -1537,7 +1537,7 @@ play.the_other_chooses_play_together_join	The other chooses Play together > Join
 # context: ui_vita_play.h, ui_link_fail_text
 play.the_other_player_s_game_did	The other player's game did not arrive.
 # context: ui_vita_play.h, ui_link_fail_text
-play.the_other_vita_runs_a_different	The other Vita runs a different version of VitAdhoc.
+play.the_other_vita_runs_a_different	The other Vita runs a different version of Retro Adhoc.
 # context: ui_vita_play.h, ui_link_fail_text
 play.the_port_may_be_in_use	The port may be in use. Try again in a moment.
 # context: snprintf in ui_vita_play.h, screen_join
@@ -1919,13 +1919,17 @@ settings.help.off_the_app_stays_on_the	Off: the app stays on the three cores it 
 # context: ui_psp.c, set_help
 settings.help.off_try_this_if_the_picture	Off: try this if the picture ever misbehaves.
 # context: ui_psp.c, set_help
+settings.help.offline_off	Achievements are sent to the server at once.
+# context: ui_psp.c, set_help
+settings.help.offline_on	Achievements are earned on the console and sent to the server once a day.
+# context: ui_psp.c, set_help
 settings.help.only_start_select_or_l_r	Only Start + Select (or L + R + Start) opens the menu.
 # context: ui_psp.c, set_help
 settings.help.pictures_a_game_prints_are_saved	Pictures a game prints are saved in prints/. Off during a link.
 # context: ui_psp.c, set_help
 settings.help.play_this_game_with_a_friend	Play this game with a friend: one hosts, the other joins. Both need the same game.
 # context: ui_psp.c, set_help
-settings.help.put_a_png_in_ux0_data	Put a PNG in ux0:data/GBAdhoc/overlays/ to frame the game.
+settings.help.put_a_png_in_ux0_data	Put a PNG in ux0:data/RetroAdhoc/overlays/ to frame the game.
 # context: ui_psp.c, set_help
 settings.help.redraws_curves_and_diagonals_smoothly_the	Redraws curves and diagonals smoothly. The heaviest.
 # context: ui_psp.c, set_help
@@ -2059,9 +2063,9 @@ settings.help.x_add_a_folder_ux0_roms	{x}: add a folder (ux0:ROMS/GBA), or pick 
 # context: ui_psp.c, set_help
 settings.help.x_check_now_off_no_check	{x}: check now. Off: no check unless you ask.
 # context: ui_psp.c, set_help
-settings.help.x_check_now_once_a_day	{x}: check now. Once a day it asks GitHub if a newer VitAdhoc is out.
+settings.help.x_check_now_once_a_day	{x}: check now. Once a day it asks GitHub if a newer Retro Adhoc is out.
 # context: ui_psp.c, set_help
-settings.help.x_type_a_folder_ux0_pictures	{x}: type a folder (ux0:pictures/VitAdhoc). Empty: screenshots/.
+settings.help.x_type_a_folder_ux0_pictures	{x}: type a folder (ux0:pictures/RetroAdhoc). Empty: screenshots/.
 # context: help line of Overlay when it is on; overlays/ is a folder name
 settings.help.your_picture_from_overlays_over_the	Your picture from overlays/ over the game (gba.png, gb.png, gbc.png or its name).
 # context: ui_psp.c, set_help
@@ -2102,6 +2106,8 @@ settings.link_setup	LINK SETUP
 settings.motion_controls	Motion controls
 # context: ui_psp.c, ff_step_now
 settings.motion_strength	Motion strength
+# context: ui_psp.c, set_rows
+settings.offline_mode	Offline mode
 # context: ui_psp.c, ff_step_now
 settings.pal_games_speed	PAL games speed
 # context: ui_psp.c, ff_step_now
@@ -2288,6 +2294,8 @@ settings.value.on_2	on - %.48s
 settings.value.on_from_the_next_game	on (from the next game)
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.on_l_r_select	on (L + R + Select)
+# context: ui_psp.c, settings value
+settings.value.on_n_waiting	on (%d waiting)
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.on_none_in_overlays	on - none in overlays/
 # context: snprintf in ui_psp.c, screen_settings_page
@@ -2575,7 +2583,7 @@ share.tri_console	{tri} console
 # context: sh_notice in ui_share.inc, shj_connect_notice
 share.try_again_when_it_has_left	Try again when it has left.
 # context: snprintf in ui_share.inc, shj_connect_notice
-share.update_vitadhoc_on_both_vitas_theirs	Update VitAdhoc on both Vitas (theirs: %.24s).
+share.update_vitadhoc_on_both_vitas_theirs	Update Retro Adhoc on both Vitas (theirs: %.24s).
 # context: snprintf in ui_share.inc, sh_online_wait
 share.waiting_for_your_friend	Waiting for your friend...  %d:%02d
 # context: ui_share.inc, sh_net_error
@@ -2661,7 +2669,7 @@ snes.room_ms	Room %d  -  %d ms
 # context: ui_vita_snes.h, s2_frame
 snes.rooms_on_this_wi_fi	rooms on this Wi-Fi
 # context: snprintf in ui_vita_snes.h, s2_frame
-snes.runs_a_different_version_of_vitadhoc	%s runs a different version of VitAdhoc.
+snes.runs_a_different_version_of_vitadhoc	%s runs a different version of Retro Adhoc.
 # context: ui_vita_snes.h, s2_frame
 snes.same_wi_fi	Same Wi-Fi
 # context: snprintf in ui_vita_snes.h, s2_frame
@@ -3053,7 +3061,7 @@ ui.cheats_2	Cheats
 # context: ov_plate in ui_psp.c, screen_cheats
 ui.cheats_are_off_during_link_play	Cheats are off during link play. They come back when it ends.
 # context: snprintf in ui_psp.c, cht_empty
-ui.cheats_in_the_gbadhoc_folder	cheats/ in the GBAdhoc folder
+ui.cheats_in_the_gbadhoc_folder	cheats/ in the Retro Adhoc folder
 # context: snprintf in ui_psp.c, screen_cheats
 ui.choose_a_format_gs1_ar3_gs1raw	Choose a format: GS1:, AR3:, GS1RAW: or AR3RAW:
 # context: vid_text_center in ui_psp.c, scan_ui_frame
@@ -3083,7 +3091,7 @@ ui.each_of_the_four_has_its	Each of the four has its own button, rate and mode.
 # context: snprintf in ui_psp.c, screen_controls
 ui.every_control_is_back_to_its	Every control is back to its default
 # context: ui_psp.c, screen_menu
-ui.exit_vitadhoc	Exit VitAdhoc
+ui.exit_vitadhoc	Exit Retro Adhoc
 # context: ui_psp.c, ov_stamp
 ui.feb	Feb
 # context: ui_text_open in ui_psp.c, ui_browser
@@ -3408,7 +3416,7 @@ ui.the_others_are_still_on_the	The others are still on the card: nothing
 # context: snprintf in ui_psp.c, ui_browser
 ui.this_build_lists_at_a_time	This build lists %d at a time.
 # context: snprintf in ui_psp.c, screen_cheats
-ui.this_code_is_not_one_gbadhoc	This code is not one GBAdhoc can read
+ui.this_code_is_not_one_gbadhoc	This code is not one Retro Adhoc can read
 # context: snprintf in ui_psp.c, screen_menu
 ui.this_ends_the_link_for_both	This ends the link for both players.
 # context: snprintf in ui_psp.c, wl_line_name

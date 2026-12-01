@@ -111,7 +111,7 @@ static void art_dir_cache_invalidate(void);
 #ifdef VITA
 #define UI_DEV        "Vita"
 #define UI_DEVS       "Vitas"
-#define UI_APP        "VitAdhoc"
+#define UI_APP        "Retro Adhoc"
 #define UI_SHELL_NAME "the LiveArea"
 #define UI_RADIO_OFF  "Wi-Fi is off"
 #define UI_DUMP_EXT   ".png"
@@ -158,7 +158,7 @@ static void art_dir_cache_invalidate(void);
 #endif
 #ifdef VITA
 #include "ui_vita_style.h"           /* VitAdhoc's look (vstyle.h) */
-#define UI_APP_NAME "VitAdhoc"
+#define UI_APP_NAME "Retro Adhoc"
 #else
 #define UI_APP_NAME "GBAdhoc"
 #endif
@@ -2595,7 +2595,7 @@ enum { SET_HDR_WL, SET_NAME, SET_CONN, SET_ROOM, SET_LINKMODE, SET_DELAY,
        /* The account and Hardcore in the browser; a running game's list
         * in game, when it has achievements (ra_vita.h). */
        SET_HDR_RA, SET_RA_ACCOUNT, SET_RA_HARDCORE, SET_RA_LIST,
-       SET_RA_INDIC,      /* 2.0: challenge / progress / leaderboard indicators */
+       SET_RA_INDIC, SET_RA_OFFLINE,      /* 2.0: challenge / progress / leaderboard indicators */
        SET_HDR_LIB, SET_NAMES, SET_COVERPIC, SET_SYNCRA, SET_FOLDERS, SET_SORT,
        SET_HDR_THIS, SET_SAVETYPE, SET_CLOCK, SET_OWN_LOOK, SET_MOTION, SET_SENS,
        SET_REVERSE, SET_LEVEL, SET_SUN,
@@ -2783,6 +2783,7 @@ static const struct { unsigned char header; const char *label; } set_rows[SET_CO
    { 0, TR_KEY("settings.hardcore") },
    { 0, TR_KEY("settings.achievements") },
    { 0, TR_KEY("settings.achievement_indicators") },
+   { 0, TR_KEY("settings.offline_mode") },
    { 1, TR_KEY("settings.library") },
    /* 1.4: Game title / File name (GitHub #16).  First under the header, so
     * the walkers that wrap up from the top to Cover picture, Game folders
@@ -2885,6 +2886,8 @@ static int set_row_shown(int idx)
        idx == SET_SYNCRA || idx == SET_COVERPIC || idx == SET_NAMES)
       return g_ov_browse;
    if (idx == SET_RA_ACCOUNT || idx == SET_RA_HARDCORE)
+      return g_ov_browse;
+   if (idx == SET_RA_OFFLINE)
       return g_ov_browse;
    if (idx == SET_RA_INDIC)
       return g_ov_browse || ra_summary(NULL, NULL, NULL, NULL, NULL);
@@ -3787,6 +3790,9 @@ static void settings_adjust(int id, int dir)
    case SET_RA_INDIC:
       ra_indicators_set(!ra_indicators_pref());
       break;
+   case SET_RA_OFFLINE:
+      ra_offline_set(!ra_offline_pref());
+      break;
    case SET_RA_ACCOUNT:
    case SET_RA_LIST:
       /* not values: X acts (screen_settings) */
@@ -4534,6 +4540,9 @@ static const char *set_help(int id)
                              ? tr("settings.help.no_states_rewind_or_cheats_from")
 
                              : tr("settings.help.states_rewind_and_cheats_allowed");
+   case SET_RA_OFFLINE: return ra_offline_pref()
+                             ? tr("settings.help.offline_on")
+                             : tr("settings.help.offline_off");
    case SET_RA_LIST:  return tr("settings.help.this_game_s_achievements_and_what");
    case SET_RA_INDIC: return ra_indicators_pref()
                              ? tr("settings.help.small_marks_for_a_challenge_progress")
@@ -5469,6 +5478,18 @@ static ui_action screen_settings_page(unsigned edges)
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
                   ra_hardcore_pref() ? tr("settings.value.on_from_the_next_game") : tr("settings.value.off"));
          break;
+      case SET_RA_OFFLINE:
+      {
+         char v[48];
+         if (ra_offline_pref() && ra_offline_waiting())
+            snprintf(v, sizeof(v), tr("settings.value.on_n_waiting"),
+                     ra_offline_waiting());
+         else
+            snprintf(v, sizeof(v), "%s", ra_offline_pref()
+                     ? tr("settings.value.on") : tr("settings.value.off"));
+         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+         break;
+      }
       case SET_RA_INDIC:
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
                   ra_indicators_pref() ? tr("settings.value.on") : tr("settings.value.off"));

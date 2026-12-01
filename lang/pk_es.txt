@@ -237,9 +237,9 @@ md.ram_cartridge	Cartucho RAM
 # context: on-screen text
 md.region	Región
 # context: error screen: keep the file names and the folder as they are
-md.sega_cd_bios_missing	Juego de Sega CD: pon tu propia BIOS de Sega CD (por ejemplo us_scd1_9210.bin, eu_mcd1_9210.bin o jp_mcd1_9112.bin) en ux0:data/GBAdhoc/bios o junto al juego
+md.sega_cd_bios_missing	Juego de Sega CD: pon tu propia BIOS de Sega CD (por ejemplo us_scd1_9210.bin, eu_mcd1_9210.bin o jp_mcd1_9112.bin) en ux0:data/RetroAdhoc/bios o junto al juego
 # context: notice kept for the app (session report): keep the folder as it is
-md.sega_cd_bios_missing_notice	Un juego de Sega CD necesita su BIOS: ponla en ux0:data/GBAdhoc/bios
+md.sega_cd_bios_missing_notice	Un juego de Sega CD necesita su BIOS: ponla en ux0:data/RetroAdhoc/bios
 # context: error screen; the first %s is the core's own message (English), the second the BIOS regions found
 md.sega_cd_load_failed	%s. Sega CD: revisa la imagen de disco (.cue con sus .bin, .chd o .iso). BIOS encontrada: %s.
 # context: on-screen text

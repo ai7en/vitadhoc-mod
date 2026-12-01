@@ -343,12 +343,12 @@ static void test_lpl(void)
    {
       const char *lib[] = {
          "ux0:data/retroarch/roms/GBA/Emerald (USA).gba",      /* 0: by path (case, slash)   */
-         "ux0:data/GBAdhoc/roms/Metroid Fusion.GBA",           /* 1: by file name            */
-         "ux0:data/GBAdhoc/roms/Inner Game.gbc",               /* 2: by name inside a zip    */
-         "ux0:data/GBAdhoc/roms/Totally Different Name (Europe).gba", /* 3: by checksum     */
-         "ux0:data/GBAdhoc/roms/Unrelated.gba",                /* 4: not in it               */
-         "ux0:data/GBAdhoc/roms/sub/Emerald (USA).gba",        /* 5: same name elsewhere     */
-         "ux0:data/GBAdhoc/roms/\xc3\xa9t\xc3\xa9/caf\xc3\xa9.gba", /* 6: escapes, by path tail name */
+         "ux0:data/RetroAdhoc/roms/Metroid Fusion.GBA",           /* 1: by file name            */
+         "ux0:data/RetroAdhoc/roms/Inner Game.gbc",               /* 2: by name inside a zip    */
+         "ux0:data/RetroAdhoc/roms/Totally Different Name (Europe).gba", /* 3: by checksum     */
+         "ux0:data/RetroAdhoc/roms/Unrelated.gba",                /* 4: not in it               */
+         "ux0:data/RetroAdhoc/roms/sub/Emerald (USA).gba",        /* 5: same name elsewhere     */
+         "ux0:data/RetroAdhoc/roms/\xc3\xa9t\xc3\xa9/caf\xc3\xa9.gba", /* 6: escapes, by path tail name */
       };
       fe_lpl_rom r[7];
       unsigned short out[16];
@@ -502,10 +502,10 @@ static void test_lpl_bad(void)
          "{\"items\":[{\"path\":\"/other/place/Game #1.gba\"},"
          "{\"path\":\"/other/Pack.7z#dir/In #2.gbc\"}]}";
       const char *lib[] = {
-         "ux0:data/GBAdhoc/roms/Game #1.gba",
-         "ux0:data/GBAdhoc/roms/Other #1.gba",
-         "ux0:data/GBAdhoc/roms/In #2.gbc",
-         "ux0:data/GBAdhoc/roms/Out #2.gbc",
+         "ux0:data/RetroAdhoc/roms/Game #1.gba",
+         "ux0:data/RetroAdhoc/roms/Other #1.gba",
+         "ux0:data/RetroAdhoc/roms/In #2.gbc",
+         "ux0:data/RetroAdhoc/roms/Out #2.gbc",
       };
       fe_lpl_rom r[4];
       unsigned short out[4];

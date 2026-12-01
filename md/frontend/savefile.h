@@ -15,7 +15,7 @@
 
 namespace mdp {
 
-/* "ux0:data/GBAdhoc/roms/Game.bin" -> ".../roms/Game.srm" (the extension replaced; none: ".srm" appended) */
+/* "ux0:data/RetroAdhoc/roms/Game.bin" -> ".../roms/Game.srm" (the extension replaced; none: ".srm" appended) */
 std::string srm_for(const std::string &rom);
 
 class SafeFile {

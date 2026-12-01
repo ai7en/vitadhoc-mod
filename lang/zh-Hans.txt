@@ -180,7 +180,7 @@ cover.now_automatic	当前：自动
 cover.now_your_own_picture	当前：你自己的图片
 cover.of	%d / %d
 cover.shot	%.*s%d.shot
-cover.take_a_screenshot_or_copy_a	请截图，或从电脑把 PNG 或 JPG 复制到 ux0:data/GBAdhoc/covers/。
+cover.take_a_screenshot_or_copy_a	请截图，或从电脑把 PNG 或 JPG 复制到 ux0:data/RetroAdhoc/covers/。
 cover.that_did_not_work	没有成功。
 cover.that_game_has_no_name_to	该游戏没有名称，无法保存图片。
 cover.that_game_s_name_is_too	该游戏的名称过长。
@@ -961,7 +961,7 @@ settings.help.off_try_this_if_the_picture	关：如果画面出现异常，请�
 settings.help.only_start_select_or_l_r	只有 Start + Select（或 L + R + Start）可打开菜单。
 settings.help.pictures_a_game_prints_are_saved	游戏打印的图片保存在 prints/。联机时关闭。
 settings.help.play_this_game_with_a_friend	与好友一起玩此游戏：一人创建，另一人加入。双方需要同一个游戏。
-settings.help.put_a_png_in_ux0_data	把 PNG 放进 ux0:data/GBAdhoc/overlays/ 即可给游戏加边框。
+settings.help.put_a_png_in_ux0_data	把 PNG 放进 ux0:data/RetroAdhoc/overlays/ 即可给游戏加边框。
 settings.help.redraws_curves_and_diagonals_smoothly_the	平滑地重绘曲线和斜线。负担最重。
 settings.help.rest_on_a_game_in_the	在主屏幕停在某个游戏上，它最近玩过的十秒会在背景中播放。
 settings.help.restart_the_app_to_apply	。重启应用后生效

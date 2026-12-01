@@ -10,16 +10,16 @@ static LaunchRequest sample()
 	LaunchRequest r;
 	r.session_id = "s-1700000000-1";
 	r.console = "snes";
-	r.game_path = "ux0:data/GBAdhoc/roms/snes/Super Example World (USA).sfc";
+	r.game_path = "ux0:data/RetroAdhoc/roms/snes/Super Example World (USA).sfc";
 	r.game_name = "Super Example World";
-	r.save_path = "ux0:data/GBAdhoc/saves/snes/Super Example World (USA).srm";
+	r.save_path = "ux0:data/RetroAdhoc/saves/snes/Super Example World (USA).srm";
 	r.shape = SHAPE_PIXEL;
 	r.quality = QUALITY_SMOOTH;
 	r.cpu_mhz = 444;
 	r.enter_is_cross = false;
 	r.language = "de";
 	r.start = START_SLOT; r.slot = 4;
-	r.patch_path = "ux0:data/GBAdhoc/patches/snes/hack.bps";
+	r.patch_path = "ux0:data/RetroAdhoc/patches/snes/hack.bps";
 	r.retroarch_save = "ux0:data/retroarch/saves/Super Example World (USA).srm";
 	r.patch_key = "hack-v2";
 	r.wide_supported = true;
@@ -68,7 +68,7 @@ TEST(launch_tolerant_of_missing_and_bad_values)
 	CHECK(!r.warnings.empty());
 	CHECK(r.enter_is_cross);                      /* default */
 	CHECK(r.tap_menu);                            /* a tap opens the menu unless the app says not */
-	CHECK_STR(r.root, "ux0:data/GBAdhoc");
+	CHECK_STR(r.root, "ux0:data/RetroAdhoc");
 	LaunchRequest e = launch_parse("");
 	CHECK(e.console.empty());
 	CHECK_EQ(e.version, LAUNCH_VERSION);

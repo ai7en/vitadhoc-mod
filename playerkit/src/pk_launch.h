@@ -71,7 +71,7 @@ struct LaunchRequest {
 	std::string game_path;         /* the ROM to run (the unpatched file; the player applies `patch`) */
 	std::string game_name;         /* title for the menu; the file name without extension when empty */
 	std::string save_path;         /* battery save */
-	std::string root = "ux0:data/GBAdhoc";   /* the app's data folder (states, launch, overlays, ...) */
+	std::string root = "ux0:data/RetroAdhoc";   /* the app's data folder (states, launch, overlays, ...) */
 	/* the chosen settings */
 	PictureShape shape = SHAPE_ORIGINAL;
 	ImageQuality quality = QUALITY_SHARP;

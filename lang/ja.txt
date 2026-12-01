@@ -180,7 +180,7 @@ cover.now_automatic	現在: 自動
 cover.now_your_own_picture	現在: 自分の画像
 cover.of	%d / %d
 cover.shot	%.*s%d.shot
-cover.take_a_screenshot_or_copy_a	スクリーンショットを撮るか、パソコンからPNGやJPGをux0:data/GBAdhoc/covers/にコピーしてください。
+cover.take_a_screenshot_or_copy_a	スクリーンショットを撮るか、パソコンからPNGやJPGをux0:data/RetroAdhoc/covers/にコピーしてください。
 cover.that_did_not_work	うまくいきませんでした。
 cover.that_game_has_no_name_to	そのゲームには画像を保存するための名前がありません。
 cover.that_game_s_name_is_too	そのゲームの名前が長すぎます。
@@ -961,7 +961,7 @@ settings.help.off_try_this_if_the_picture	オフ: 映像に不具合が出たと
 settings.help.only_start_select_or_l_r	START + SELECT (またはL + R + START) のみで開きます。
 settings.help.pictures_a_game_prints_are_saved	ゲームの印刷画像はprints/に保存。通信中はオフ。
 settings.help.play_this_game_with_a_friend	フレンドとこのゲームを遊びます。1人がホスト、1人が参加。
-settings.help.put_a_png_in_ux0_data	ux0:data/GBAdhoc/overlays/のPNGでゲームに枠を付けます。
+settings.help.put_a_png_in_ux0_data	ux0:data/RetroAdhoc/overlays/のPNGでゲームに枠を付けます。
 settings.help.redraws_curves_and_diagonals_smoothly_the	曲線と斜線をなめらかに描き直します。最も負荷が高いです。
 settings.help.rest_on_a_game_in_the	ホームで選んだままにすると、直前10秒のプレイが流れます。
 settings.help.restart_the_app_to_apply	。アプリを再起動すると反映されます

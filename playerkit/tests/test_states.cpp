@@ -26,14 +26,14 @@ static std::vector<uint8_t> blob(int seed, size_t n = 30000)
 
 TEST(states_layout_names)
 {
-	StateLayout l = layout("ux0:data/GBAdhoc");
+	StateLayout l = layout("ux0:data/RetroAdhoc");
 	/* the bucket: crc32("Super Example World (USA)") = f3a54da3 */
-	CHECK_STR(l.flat_dir(), "ux0:data/GBAdhoc/states/snes");
-	CHECK_STR(l.states_dir(), "ux0:data/GBAdhoc/states/snes/f3");
-	CHECK_STR(l.slot_path(1), "ux0:data/GBAdhoc/states/snes/f3/Super Example World (USA).st0");
-	CHECK_STR(l.slot_path(10), "ux0:data/GBAdhoc/states/snes/f3/Super Example World (USA).st9");
-	CHECK_STR(l.resume_path(), "ux0:data/GBAdhoc/states/snes/f3/Super Example World (USA).rsm");
-	CHECK_STR(l.scene_path(), "ux0:data/GBAdhoc/scenes/Super Example World (USA).shot");
+	CHECK_STR(l.flat_dir(), "ux0:data/RetroAdhoc/states/snes");
+	CHECK_STR(l.states_dir(), "ux0:data/RetroAdhoc/states/snes/f3");
+	CHECK_STR(l.slot_path(1), "ux0:data/RetroAdhoc/states/snes/f3/Super Example World (USA).st0");
+	CHECK_STR(l.slot_path(10), "ux0:data/RetroAdhoc/states/snes/f3/Super Example World (USA).st9");
+	CHECK_STR(l.resume_path(), "ux0:data/RetroAdhoc/states/snes/f3/Super Example World (USA).rsm");
+	CHECK_STR(l.scene_path(), "ux0:data/RetroAdhoc/scenes/Super Example World (USA).shot");
 }
 
 /* The flat layout before buckets (1.3): a game's files move into its bucket the first time it is

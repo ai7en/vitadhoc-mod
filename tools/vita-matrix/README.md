@@ -15,7 +15,7 @@ python3 tools/vita-matrix/matrix.py --summarize OUTDIR         # print an old ru
 python3 tools/vita-matrix/matrix.py --restore OUTDIR           # only if the tool itself was killed
 ```
 
-The games must already be on the Vita under `ux0:data/GBAdhoc/roms/`. Leave the
+The games must already be on the Vita under `ux0:data/RetroAdhoc/roms/`. Leave the
 Vita awake and on the charger; do not touch it during a run.
 
 ## Playlist

@@ -42,7 +42,7 @@ struct Frame {
 };
 
 struct StateLayout {
-	std::string root;       /* "ux0:data/GBAdhoc" */
+	std::string root;       /* "ux0:data/RetroAdhoc" */
 	std::string console;    /* "snes", "nes" (folder under states/) */
 	std::string name;       /* the game's file name without extension */
 	std::string ext_tag;    /* "" ; the GBA side uses ".gb"/".gbc" for Game Boy files */

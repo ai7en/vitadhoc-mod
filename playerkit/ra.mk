@@ -10,7 +10,7 @@
 # PK (the playerkit directory relative to it).
 RA_RC     = $(RA_GP)/third_party/rcheevos
 RA_RCSRC  = $(RA_RC)/src
-RA_SRCS   = $(RA_GP)/ra_http.c $(RA_RCSRC)/rc_client.c $(RA_RCSRC)/rc_compat.c $(RA_RCSRC)/rc_util.c $(RA_RCSRC)/rc_version.c \
+RA_SRCS   = $(RA_GP)/ra_http.c $(RA_GP)/ra_offline.c $(RA_RCSRC)/rc_client.c $(RA_RCSRC)/rc_compat.c $(RA_RCSRC)/rc_util.c $(RA_RCSRC)/rc_version.c \
             $(addprefix $(RA_RCSRC)/rcheevos/,alloc.c condition.c condset.c consoleinfo.c format.c lboard.c memref.c operand.c rc_validate.c \
               richpresence.c runtime.c runtime_progress.c trigger.c value.c) \
             $(addprefix $(RA_RCSRC)/rapi/,rc_api_common.c rc_api_info.c rc_api_runtime.c rc_api_user.c) $(RA_RCSRC)/rhash/md5.c
@@ -19,7 +19,7 @@ RA_OBJS   = $(addprefix $(RA_OBJDIR)/,$(RA_NAMES:.c=.o))
 RA_DEFS   = -DRC_NO_THREADS -DPK_RA_PLAYER
 RA_INC    = -I$(RA_GP) -I$(RA_RC)/include -I$(RA_RCSRC) -I$(PK)/src
 # the files the licence check reads
-RA_MIT_FILES = $(RA_GP)/ra_http.c $(RA_GP)/ra_http.h $(RA_GP)/ra_roots.h $(PK)/src/pk_ra.cpp $(PK)/src/pk_ra.h $(PK)/src/pk_ra_plat.h $(RA_RC)/LICENSE
+RA_MIT_FILES = $(RA_GP)/ra_http.c $(RA_GP)/ra_http.h $(RA_GP)/ra_offline.c $(RA_GP)/ra_offline.h $(RA_GP)/ra_roots.h $(PK)/src/pk_ra.cpp $(PK)/src/pk_ra.h $(PK)/src/pk_ra_plat.h $(RA_RC)/LICENSE
 
 define RA_RULE
 $$(RA_OBJDIR)/$(notdir $(1:.c=.o)): $(1) $(wildcard $(RA_GP)/*.h)

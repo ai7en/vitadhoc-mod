@@ -7655,7 +7655,7 @@ def t_cpu_speed(S):
         made.append(d)
         os.makedirs(os.path.join(d, "tai"))
         open(os.path.join(d, "tai", "PSVshellPlus_Kernel.skprx"), "wb").close()
-        prof = os.path.join(d, "data", "PSVshell", "profiles", "GBAD00001")
+        prof = os.path.join(d, "data", "PSVshell", "profiles", "RADH00001")
         if profile is not None:
             os.makedirs(os.path.dirname(prof))
             open(prof, "wb").write(profile)

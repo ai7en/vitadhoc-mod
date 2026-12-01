@@ -118,7 +118,7 @@ public:
 	void set_extra_caps(uint32_t caps) { extra_caps_ = caps; }
 
 	/* ---- start-up ----
-	 * `root`: the app's data folder ("ux0:data/GBAdhoc"). `system_enter_cross`: the console's own Enter button, used when there is no
+	 * `root`: the app's data folder ("ux0:data/RetroAdhoc"). `system_enter_cross`: the console's own Enter button, used when there is no
 	 * launch file. Reads launch/<console>.ini (md, sms, gg or sg: the one whose game matches the argument, else the newest) or the
 	 * arguments, moves nothing old (there is no earlier Sega player), brings in a RetroArch save, applies a patch, loads the game, reads
 	 * cheats, controls and picture settings. */

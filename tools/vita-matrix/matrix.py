@@ -138,7 +138,7 @@ def slug(s):
 
 # ---------------------------------------------------------------- backends ----
 class Backend:
-    """get/put/delete take paths relative to the data folder (ux0:data/GBAdhoc)."""
+    """get/put/delete take paths relative to the data folder (ux0:data/RetroAdhoc)."""
     name = "?"
     startup_s = 40       # time allowed for the app to come up
 

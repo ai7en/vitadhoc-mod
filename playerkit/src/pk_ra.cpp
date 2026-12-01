@@ -9,6 +9,7 @@
 extern "C" {
 #include "ra_http.h"
 #include "rhash/md5.h"
+#include "ra_offline.h"
 }
 
 #include <stdarg.h>
@@ -28,6 +29,7 @@ const size_t MAX_TOASTS = 8;
 
 struct Call {
 	std::string url, post, type;
+	raoff_plan plan;
 	char api[24];
 	rc_client_server_callback_t cb;
 	void *cb_data;
@@ -55,6 +57,10 @@ struct Ra::Impl {
 };
 
 struct RaCb {
+	static void deliver(Call *c, int status, char *body, size_t len);
+	static void off_log(const char *line);
+	static void off_notice(int sent);
+	static int off_send(void *, const char *url, const char *post, const char *type, rc_client_server_callback_t cb, void *cb_data);
 	static uint32_t RC_CCONV read_memory(uint32_t addr, uint8_t *buf, uint32_t n, rc_client_t *)
 	{
 		return g_ra && g_ra->host_.read ? g_ra->host_.read(g_ra->host_.ud, addr, buf, n) : 0;
@@ -85,6 +91,17 @@ struct RaCb {
 		c->cb = cb;
 		c->cb_data = data;
 		c->next = 0;
+		memset(&c->plan, 0, sizeof c->plan);
+		{
+			raoff_ctx x;
+			const rc_client_user_t *u = r->rc_ ? rc_client_get_user_info(r->rc_) : 0;
+			const rc_client_game_t *g = r->rc_ ? rc_client_get_game_info(r->rc_) : 0;
+			x.user = u ? u->username : r->user_.c_str();
+			x.hash = r->hash_.c_str();
+			x.game_id = g ? g->id : 0;
+			x.online = online_tramp();
+			raoff_plan_call(c->post.empty() ? 0 : c->post.c_str(), &c->plan, &x);
+		}
 		if (r->m_->tail) r->m_->tail->next = c; else r->m_->head = c;
 		r->m_->tail = c;
 	}
@@ -342,6 +359,9 @@ bool Ra::boot(const char *data, const char *server, const char *version, const R
 	m_->path = path;
 	m_->online = host.online;
 	m_->online_ud = host.ud;
+	raoff_set_log(RaCb::off_log);
+	raoff_set_notice(RaCb::off_notice);
+	raoff_init(data ? data : "", server);
 	g_ra = this;
 	rc_ = rc_client_create(RaCb::read_memory, RaCb::server_call);
 	if (!rc_) { g_ra = 0; delete m_; m_ = 0; wipe(token_); return false; }
@@ -379,9 +399,11 @@ void Ra::shutdown()
 		Call *c = m_->head;
 		m_->head = c->next;
 		wipe(c->post);
+		raoff_plan_free(&c->plan);
 		delete c;
 	}
 	m_->tail = 0;
+	raoff_shutdown();
 	ra_http_stop(2000000);
 	delete m_;
 	m_ = 0;
@@ -389,22 +411,70 @@ void Ra::shutdown()
 	if (g_ra == this) g_ra = 0;
 }
 
+void RaCb::deliver(Call *c, int status, char *body, size_t len)
+{
+	rc_api_server_response_t r;
+	char *own = raoff_answer(&c->plan, &status, body, &len);
+	if (own) body = own;
+	r.body = body ? body : "";
+	r.body_length = body ? len : 0;
+	r.http_status_code = status;
+	c->cb(&r, c->cb_data);      /* may queue the next call */
+	free(own);
+}
+
+void RaCb::off_log(const char *line)
+{
+	if (g_ra) g_ra->log("%s", line);
+}
+
+void RaCb::off_notice(int sent)
+{
+	if (g_ra) { char n[64]; snprintf(n, sizeof n, "Achievements sent to the server: %d", sent); g_ra->toast(n); }
+}
+
+int RaCb::off_send(void *, const char *url, const char *post, const char *type, rc_client_server_callback_t cb, void *cb_data)
+{
+	Ra *r = g_ra;
+	if (!r || !r->m_) return -1;
+	Call *c = new (std::nothrow) Call();
+	if (!c) return -1;
+	c->url = url ? url : "";
+	if (post) c->post = post;
+	if (type) c->type = type;
+	memset(&c->plan, 0, sizeof c->plan);
+	snprintf(c->api, sizeof c->api, "sync");
+	c->cb = cb;
+	c->cb_data = cb_data;
+	c->next = 0;
+	if (r->m_->tail) r->m_->tail->next = c; else r->m_->head = c;
+	r->m_->tail = c;
+	return 0;
+}
+
 void Ra::pump()
 {
 	if (!rc_) return;
 	ra_http_res res;
+	/* answered here (offline mode): at this pump, never inside the frame that asked */
+	while (!m_->inflight && m_->head && m_->head->plan.fake) {
+		Call *c = m_->head;
+		m_->head = c->next;
+		if (!m_->head) m_->tail = 0;
+		RaCb::deliver(c, c->plan.fake_status, c->plan.fake, strlen(c->plan.fake));
+		wipe(c->post);
+		raoff_plan_free(&c->plan);
+		delete c;
+	}
 	if (m_->inflight && ra_http_take(&res)) {
 		if (m_->head) {
 			Call *c = m_->head;
-			rc_api_server_response_t r;
 			m_->head = c->next;
 			if (!m_->head) m_->tail = 0;
 			log("ra_http api=%s status=%d len=%u note=%s", c->api, res.status, (unsigned) res.len, res.note);
-			r.body = res.body ? res.body : "";
-			r.body_length = res.len;
-			r.http_status_code = res.status;
-			c->cb(&r, c->cb_data);      /* may queue the next call */
+			RaCb::deliver(c, res.status, res.body, res.len);
 			wipe(c->post);
+			raoff_plan_free(&c->plan);
 			delete c;
 		}
 		free(res.body);
@@ -417,6 +487,7 @@ void Ra::pump()
 		retry_wait_ = RETRY_PUMPS;
 		if (!m_->online || m_->online(m_->online_ud)) token_login();
 	}
+	raoff_sync_tick(rc_, RaCb::online_tramp(), m_->head != 0 || m_->inflight, RaCb::off_send, 0);
 	if (!framed_) rc_client_idle(rc_);
 	framed_ = false;
 }

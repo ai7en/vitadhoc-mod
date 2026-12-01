@@ -1,5 +1,23 @@
 # What's New
 
+## Retro Adhoc (on VitAdhoc 2.0.2)
+
+Retro Adhoc is VitAdhoc 2.0.2 under its own bubble (`RADH00001`) and data folder
+(`ux0:data/RetroAdhoc`), so it installs beside VitAdhoc and shares nothing with it.
+
+- **RetroAchievements offline mode (Settings > RetroAchievements > Offline mode,
+  on by default):** the sign-in, a game's achievement list and the account's
+  unlocks are kept in `ux0:data/RetroAdhoc/ra_cache/` and used for 24 hours, so a
+  game starts without Wi-Fi. An unlock shows at once and is written to
+  `ra_queue.txt`; the queue is sent to retroachievements.org once every 24 hours
+  when Wi-Fi is there (the row shows how many are waiting). The first day starts
+  the first time the app runs with the mode on. With the mode off the server
+  answers everything and a waiting queue is sent as soon as the network is there.
+  The mode and the time of the last send are in `retroachievements-offline.txt`.
+  It applies to the main app and to the SNES and Sega players (`ra_offline.c`).
+  Leaderboard entries are not sent while the mode is on.
+- **Update check** asks `ai7en/vitadhoc-mod` instead of VitAdhoc's releases.
+
 ## Version 2.0.2 — 2026-11-28
 
 Maintenance and performance update verified on a physical PS Vita in both 4-core

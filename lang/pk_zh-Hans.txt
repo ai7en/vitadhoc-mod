@@ -117,8 +117,8 @@ md.no_sprite_flicker	无精灵闪烁
 md.pad_type	手柄类型
 md.ram_cartridge	RAM 卡带
 md.region	地区
-md.sega_cd_bios_missing	Sega CD 游戏：请把你自己的 Sega CD BIOS（例如 us_scd1_9210.bin、eu_mcd1_9210.bin 或 jp_mcd1_9112.bin）放到 ux0:data/GBAdhoc/bios 或游戏旁边
-md.sega_cd_bios_missing_notice	Sega CD 游戏需要 BIOS：请放到 ux0:data/GBAdhoc/bios
+md.sega_cd_bios_missing	Sega CD 游戏：请把你自己的 Sega CD BIOS（例如 us_scd1_9210.bin、eu_mcd1_9210.bin 或 jp_mcd1_9112.bin）放到 ux0:data/RetroAdhoc/bios 或游戏旁边
+md.sega_cd_bios_missing_notice	Sega CD 游戏需要 BIOS：请放到 ux0:data/RetroAdhoc/bios
 md.sega_cd_load_failed	%s。Sega CD：请检查光盘镜像（.cue 及其 .bin 文件、.chd 或 .iso）。找到的 BIOS：%s。
 md.start_sega_games_from_vitadhoc	请从 VitAdhoc 启动 Sega 游戏。
 md.that_code_is_already_in_the	该代码已在列表中

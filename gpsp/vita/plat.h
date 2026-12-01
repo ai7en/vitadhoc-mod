@@ -29,13 +29,13 @@ extern "C" {
 int  plat_init(int argc, char **argv);
 /* Leave the process (sceKernelExitProcess).  Does not return. */
 void plat_exit(int code);
-/* Where the app keeps its files: "ux0:data/GBAdhoc" on a Vita. */
+/* Where the app keeps its files: "ux0:data/RetroAdhoc" on a Vita. */
 const char *plat_data_root(void);
 /* Where the package's own read-only files are: "app0:" on a Vita (the
  * bundled cheat database). */
 const char *plat_app_dir(void);
 /* What a launcher asked this start to play: everything after "param=" in
- * the launch URI (psgm:play?titleid=GBAD00001&param=ux0:...), taken as it
+ * the launch URI (psgm:play?titleid=RADH00001&param=ux0:...), taken as it
  * is -- not decoded, so a name with '%', '&' or '+' arrives unchanged
  * (GitHub issue #3).  0 = there is one, copied into out; -2 = there is one
  * too long for out; -1 = none. */
@@ -99,7 +99,7 @@ int      plat_cpu_set_mhz(int mhz);
  * (the twin: folders under GBADHOC_FAKE_UR0, for the tests). */
 const char *plat_tai_dir(void);            /* ur0:tai                      */
 const char *plat_psvshell_dir(void);       /* ur0:data/PSVshell/profiles   */
-const char *plat_title_id(void);           /* GBAD00001                    */
+const char *plat_title_id(void);           /* RADH00001                    */
 /* Keep the console awake: once per emulated frame (not in the menus, where
  * an idle console should dim and sleep as the owner set it to). */
 void     plat_power_tick(void);

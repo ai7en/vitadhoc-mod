@@ -1,7 +1,7 @@
 # gpsp/vita/Makefile -- GBAdhoc for the PS Vita.
 #
 #   make            build/vita/eboot.bin   (all cores + the app)
-#   make vpk        VitAdhoc.vpk           (installable with VitaShell)
+#   make vpk        RetroAdhoc.vpk          (installable with VitaShell)
 #   make report     sizes, static memory per core, imported modules
 #   make assets     regenerate sce_sys/*.png from the logo (needs Pillow)
 #   make clean
@@ -28,7 +28,7 @@
 #   APP_VER=02.02        PARAM.SFO version (NN.NN), decoupled from VERSION and
 #                        CORE_VERSION so LiveArea/VitaShell/VitaDB show 2.02
 #                        while link compatibility stays intact
-#   TITLE_ID=GBAD00001   the bubble's id (4 letters + 5 digits)
+#   TITLE_ID=RADH00001   the bubble's id (4 letters + 5 digits)
 #   ARM_FAR_STUBS=1      build the core with -DARM_FAR_STUBS (arm/: stubs
 #                        reached through veneers instead of a 24-bit bl)
 #   GBA_LINK=0           single core, no link partner (bisecting only)
@@ -75,8 +75,8 @@ VERSION  ?= 4.1.1
 # The core is GBAdhoc 4.1.1 plus a chosen set of fixes from 4.5.0 (CHANGELOG
 # 1.3, docs/TECHNICAL.md), not 4.1.1 and not 4.5.0.
 CORE_VERSION ?= $(VERSION)+4.5.0fixes
-TITLE    ?= VitAdhoc
-TITLE_ID ?= GBAD00001
+TITLE    ?= Retro Adhoc
+TITLE_ID ?= RADH00001
 VITA_ATTRIBUTE2 ?= 12
 UNSAFE   ?= 0
 
@@ -178,7 +178,7 @@ LIBS     := $(APP_LIBS_VITA) $(VITA_UI_LIBS) $(NET_VITA_LIBS) $(MBEDTLS_LIBS) \
             -lSceMotion_stub -lSceCamera_stub \
             -lSceSysmem_stub -lSceLibKernel_stub -lstdc++ -lm
 # A private build may carry its owner's own GBA BIOS dump, read by the app
-# from app0:gba_bios.bin when ux0:data/GBAdhoc has none (main_vita.c
+# from app0:gba_bios.bin when ux0:data/RetroAdhoc has none (main_vita.c
 # app_bios_dir).  The file is never part of the repository:
 #     make vpk BIOS=/path/to/gba_bios.bin
 ifneq ($(strip $(BIOS)),)
@@ -233,7 +233,7 @@ ELF  := $(B)/gbadhoc.elf
 VELF := $(B)/gbadhoc.velf
 SELF := $(B)/eboot.bin
 SFO  := $(B)/param.sfo
-VPK  := VitAdhoc.vpk
+VPK  := RetroAdhoc.vpk
 LIVEAREA := sce_sys/icon0.png sce_sys/livearea/contents/bg.png \
             sce_sys/livearea/contents/startup.png \
             sce_sys/livearea/contents/template.xml

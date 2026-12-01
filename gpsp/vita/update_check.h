@@ -6,7 +6,7 @@
  * It asks GitHub's public releases API for the latest release of
  * CBOC-Vita-Lab/vitadhoc:
  *
- *    https://api.github.com/repos/CBOC-Vita-Lab/vitadhoc/releases/latest
+ *    https://api.github.com/repos/ai7en/vitadhoc-mod/releases/latest
  *
  * with the app's own HTTPS client (nethttps/, Mbed TLS, its own root
  * certificates: nethttps/np_https_roots.h lists Sectigo's, which GitHub's
@@ -46,7 +46,7 @@ extern "C" {
 #endif
 
 #define UPD_URL_DEFAULT \
-   "https://api.github.com/repos/CBOC-Vita-Lab/vitadhoc/releases/latest"
+   "https://api.github.com/repos/ai7en/vitadhoc-mod/releases/latest"
 #define UPD_DAY_S      86400
 #define UPD_IDLE_FRAMES 120      /* the home screen untouched for ~2 s       */
 #define UPD_RETRY_S    5         /* a check that is due but Wi-Fi is off: look again after this */

@@ -32,6 +32,7 @@ struct Rig {
 	uint64_t t_us = 0;
 	Ra ra;
 	std::string hash;
+	bool settings_set = false;
 
 	static uint32_t rd(void *ud, uint32_t a, uint8_t *o, uint32_t n)
 	{
@@ -65,8 +66,8 @@ struct Rig {
 	{
 		ra.shutdown();
 		srv.stop();
-		unlink(acct.c_str());
-		rmdir(dir.c_str());
+		std::string cmd = "rm -rf '" + dir + "'";
+		if (system(cmd.c_str()) != 0) {}
 	}
 	void write_account(bool hardcore, bool indic = true, const char *tok = "tok-1", const char *user = "ra_tester")
 	{
@@ -85,8 +86,26 @@ struct Rig {
 		fclose(f);
 		return s;
 	}
+	/* Offline mode's file (the tests that are not about it run with it off). */
+	void write_offline(int on, long last_sync)
+	{
+		FILE *f = fopen((dir + "/retroachievements-offline.txt").c_str(), "w");
+		fprintf(f, "offline=%d\nlast_sync=%ld\n", on, last_sync);
+		fclose(f);
+		settings_set = true;
+	}
+	int queue_lines()
+	{
+		FILE *f = fopen((dir + "/ra_queue.txt").c_str(), "r");
+		if (!f) return 0;
+		int n = 0, c;
+		while ((c = fgetc(f)) != EOF) if (c == '\n') n++;
+		fclose(f);
+		return n;
+	}
 	bool boot()
 	{
+		if (!settings_set) write_offline(0, 0);
 		RaHost h;
 		h.read = rd; h.now_us = now; h.online = onl; h.log = lg; h.ud = this;
 		return ra.boot(dir.c_str(), srv.url().c_str(), "2.0-test", h);
@@ -194,6 +213,53 @@ TEST(ra_token_login_game_unlock_and_account_untouched)
 	CHECK_STR(r.account_bytes(), before);
 	CHECK(!r.logs_have("tok-1"));
 	for (size_t i = 0; i < t.size(); i++) CHECK(t[i].find("tok-1") == std::string::npos);
+}
+
+TEST(ra_offline_unlock_is_queued_and_sent_after_a_day)
+{
+	Rig r;
+	r.write_offline(1, 0);
+	r.write_account(false);
+	CHECK(r.boot());
+	CHECK(r.spin([&] { return r.ra.logged_in(); }, false));
+	CHECK(r.game());
+	for (int i = 0; i < 5; i++) r.ra.frame(false);
+	r.mem.b[0] = 1;
+	CHECK(r.spin([&] { return r.ra.unlocked() == 1; }));
+	CHECK(Rig::has(r.toasts(), "Achievement: First Press (5)"));
+	/* nothing went to the server, the unlock waits on the card */
+	for (int i = 0; i < 30; i++) { r.ra.frame(false); r.ra.pump(); usleep(10000); }
+	CHECK_EQ(r.srv.count("awardachievement"), 0);
+	CHECK_EQ(r.queue_lines(), 1);
+	/* a day later (the clock of the last send is old): the queue is sent */
+	r.ra.shutdown();
+	r.write_offline(1, 1);
+	CHECK(r.boot());
+	CHECK(r.spin([&] { return r.srv.count("awardachievement") >= 1; }, false));
+	CHECK(r.spin([&] { return r.queue_lines() == 0; }, false));
+	CHECK_EQ(r.srv.count("awardachievement"), 1);
+}
+
+TEST(ra_offline_cache_serves_the_game_without_the_network)
+{
+	Rig r;
+	r.write_offline(1, 0);
+	r.write_account(false);
+	CHECK(r.boot());
+	CHECK(r.spin([&] { return r.ra.logged_in(); }, false));
+	CHECK(r.game());
+	CHECK_EQ(r.ra.total(), 2);
+	r.ra.shutdown();
+	/* no Wi-Fi: sign-in, the game and its achievements come from the card */
+	r.srv.clear_calls();
+	r.online = false;
+	CHECK(r.boot());
+	CHECK(r.spin([&] { return r.ra.logged_in(); }, false));
+	CHECK(r.game());
+	CHECK_EQ(r.ra.game_state(), 1);
+	CHECK_EQ(r.ra.total(), 2);
+	CHECK_EQ(r.srv.count("login2"), 0);
+	CHECK_EQ(r.srv.count("achievementsets"), 0);
 }
 
 TEST(ra_hardcore_pending_then_active_and_sent_as_hardcore)

@@ -92,7 +92,7 @@ APP_SRCS      += sz_rom.c $(addprefix $(LZMA_DIR)/,7zAlloc.c 7zArcIn.c 7zBuf.c \
 # RetroAchievements (ra_vita.h): the app's side, the web requests, and the
 # runtime every RetroAchievements emulator uses (third_party/rcheevos, MIT;
 # PROVENANCE there).  Built with RC_NO_THREADS: one thread calls it.
-APP_SRCS      += ra_vita.c ra_http.c
+APP_SRCS      += ra_vita.c ra_http.c ra_offline.c
 RC_DIR        := third_party/rcheevos/src
 APP_SRCS      += $(RC_DIR)/rc_client.c $(RC_DIR)/rc_compat.c \
                  $(RC_DIR)/rc_util.c $(RC_DIR)/rc_version.c \

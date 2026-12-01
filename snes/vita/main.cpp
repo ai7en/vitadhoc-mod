@@ -72,7 +72,7 @@ unsigned int sceUserMainThreadStackSize = 1024 * 1024;
 unsigned int _newlib_heap_size_user = 72 * 1024 * 1024;     /* 56 MB before rewind: its 12 MB ring is on top */
 }
 
-#define APP_ROOT "ux0:data/GBAdhoc"
+#define APP_ROOT "ux0:data/RetroAdhoc"
 #define DATA_ROOT APP_ROOT "/snes"
 #define SCREEN_W 960
 #define SCREEN_H 544
@@ -308,9 +308,9 @@ static bool read_whole(const char *path, std::string &out)
 
 static void bezel_load(const std::string &game)
 {
-	std::string path = std::string("ux0:data/GBAdhoc/overlays/") + game + ".png", data;
+	std::string path = std::string("ux0:data/RetroAdhoc/overlays/") + game + ".png", data;
 	if (!read_whole(path.c_str(), data)) {
-		path = "ux0:data/GBAdhoc/overlays/snes.png";
+		path = "ux0:data/RetroAdhoc/overlays/snes.png";
 		if (!read_whole(path.c_str(), data)) return;
 	}
 	int w, h, n;

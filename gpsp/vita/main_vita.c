@@ -42,7 +42,7 @@
  * and runs headless there (x86-64, and armhf under qemu-arm with the ARM
  * dynarec the Vita uses) -- which is where its logic is tested.
  *
- *   ux0:data/GBAdhoc/           (the PSP's layout: a PSP folder copies over)
+ *   ux0:data/RetroAdhoc/           (the PSP's layout: a PSP folder copies over)
  *     roms/         cartridges (.gba .gb .gbc), in folders if you like, and
  *                   BESIDE each one its battery save, named as the PSP
  *                   names it:  Game.sav   Game.gb.sav   Game.gbc.sav
@@ -2975,7 +2975,7 @@ static void rom_roots_init(void)
 }
 
 /* A LAUNCHER'S GAME (GitHub issue #3): a front end such as RetroFlow starts
- * VitAdhoc with psgm:play?titleid=GBAD00001&param=<game>.  The text after
+ * VitAdhoc with psgm:play?titleid=RADH00001&param=<game>.  The text after
  * "param=" is the game's path exactly as written, never URL-decoded (a name
  * with '%', '&' or '+' in it stays itself); a name without a device is one
  * under roms/.  The console comes from the extension.  Read once, at start.

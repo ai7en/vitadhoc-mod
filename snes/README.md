@@ -251,7 +251,7 @@ Reading the table:
 - "fps" is emulation only (no display, no audio device, no profiling), best of 3,
   `g++ -O2`, one thread. It is **not** a Vita figure. A Vita core at 444-500 MHz
   is very roughly 10 to 25 times slower than a desktop core on this kind of code;
-  the real figures come from `ux0:data/GBAdhoc/snes/log.txt` (below).
+  the real figures come from `ux0:data/RetroAdhoc/snes/log.txt` (below).
 - The split comes from a second run with the hooks on. Buckets: **CPU** is the
   65816 plus everything not claimed by another bucket (DMA/HDMA, the scheduler,
   PPU register writes); **APU** is the SPC700, the DSP and sample landing; **PPU**
@@ -357,8 +357,8 @@ port detection and the multitap have not been tried with real controllers.
 
 ### Picture
 
-Settings are in the pause menu under Picture, saved for all SNES games (`ux0:data/GBAdhoc/snes/picture.ini`)
-or, with "Apply to: this game", for one game (`ux0:data/GBAdhoc/snes/games/<game>.ini`).
+Settings are in the pause menu under Picture, saved for all SNES games (`ux0:data/RetroAdhoc/snes/picture.ini`)
+or, with "Apply to: this game", for one game (`ux0:data/RetroAdhoc/snes/games/<game>.ini`).
 
 | Setting | Values |
 |---|---|
@@ -369,7 +369,7 @@ or, with "Apply to: this game", for one game (`ux0:data/GBAdhoc/snes/games/<game
 | Wide view | Auto (default), On or Off. Fills the 16:9 screen with real picture of the game beside the 4:3 frame (the game's own tiles and Mode 7 where its data proves them, soft edges elsewhere); the 256 middle columns stay the normal picture. Hi-res scenes use the normal picture. Auto is off while steady pacing thins frames. See `WIDE-INTEGRATION.md` |
 | Blend hi-res columns | Off (default) or On. For 512-wide pictures: the GPU averages each pair of columns (bilinear sample exactly between two texels, no extra pass), which smooths the dithering/transparency tricks hi-res games use. Opt-in because it softens text |
 | Blend interlace lines | Off (default) or On. The same for 448/478-high interlaced pictures: pairs of lines are averaged, which removes the line flicker |
-| Bezel | not a setting: `ux0:data/GBAdhoc/overlays/<game>.png`, else `overlays/snes.png`, a PNG (transparent window) drawn over the whole screen; it replaces the glow |
+| Bezel | not a setting: `ux0:data/RetroAdhoc/overlays/<game>.png`, else `overlays/snes.png`, a PNG (transparent window) drawn over the whole screen; it replaces the glow |
 
 No shader compiler exists in this build environment (vitasdk has only the runtime `libshacccg.suprx` loaded
 on the console; no offline `psp2cgc`, and vita2d here ships precompiled texture/colour programs only), so no
@@ -386,7 +386,7 @@ thread on core 2 at a more urgent priority than the APU worker, and a low-priori
 RAM, states, the resume point, settings and the log: nothing is written to the card on the game thread while
 playing). `audio_prio`/`main_prio` outside 0x40-0xBF are replaced by the defaults. Priorities: workers 0x60, audio 0x40, main
 thread 0x60 (`audio_prio=` / `main_prio=` in threads.ini, 0 = leave as the system made it). Switches in
-`ux0:data/GBAdhoc/snes/threads.ini` (`apu_thread=1`, `ppu_thread=1`, `spin=300`, `audio_legacy=0`; the threads
+`ux0:data/RetroAdhoc/snes/threads.ini` (`apu_thread=1`, `ppu_thread=1`, `spin=300`, `audio_legacy=0`; the threads
 are on by default). An idle worker polls `spin` times (a few microseconds) and then blocks on a semaphore;
 nothing spins while the game waits. The main loop never waits for the PPU worker: it queues the end-of-frame
 copy and shows the newest finished picture (normally the previous frame, one frame of display latency). The
@@ -511,13 +511,13 @@ Files:
 | File | Where |
 |---|---|
 | Battery RAM | `Game.srm` beside the ROM (RetroArch's name). Written about 2 s after it last changed, at quit and when the console suspends. The previous file is kept as `Game.srm.bak` before the first overwrite of a session. Carts whose RAM has no battery (Super FX work RAM) write nothing. |
-| Save states | `ux0:data/GBAdhoc/states/snes/<game>.st0` to `.st9` (+ `.thumb`, `.shot`, `.meta`), resume point `.rsm` |
-| Picture settings | `ux0:data/GBAdhoc/snes/picture.ini`, `.../games/<game>.ini`; steady pacing in `snes/player.ini` |
-| Controls | `ux0:data/GBAdhoc/controls/snes.ini`, `controls/snes/<game>.ini` |
-| Cheats | `ux0:data/GBAdhoc/cheats/<game>.cht` |
-| Launch / session | `ux0:data/GBAdhoc/launch/snes.ini` (read), `launch/session.txt` (written) |
-| Threads | `ux0:data/GBAdhoc/snes/threads.ini` |
-| Log | `ux0:data/GBAdhoc/snes/log.txt` (appended) |
+| Save states | `ux0:data/RetroAdhoc/states/snes/<game>.st0` to `.st9` (+ `.thumb`, `.shot`, `.meta`), resume point `.rsm` |
+| Picture settings | `ux0:data/RetroAdhoc/snes/picture.ini`, `.../games/<game>.ini`; steady pacing in `snes/player.ini` |
+| Controls | `ux0:data/RetroAdhoc/controls/snes.ini`, `controls/snes/<game>.ini` |
+| Cheats | `ux0:data/RetroAdhoc/cheats/<game>.cht` |
+| Launch / session | `ux0:data/RetroAdhoc/launch/snes.ini` (read), `launch/session.txt` (written) |
+| Threads | `ux0:data/RetroAdhoc/snes/threads.ini` |
+| Log | `ux0:data/RetroAdhoc/snes/log.txt` (appended) |
 
 ### Reading the log
 

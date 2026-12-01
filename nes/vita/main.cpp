@@ -55,7 +55,7 @@ unsigned int _newlib_heap_size_user = 48 * 1024 * 1024;
 extern "C" const unsigned char nes_font_data[];
 extern "C" const unsigned char nes_font_data_end[];
 
-#define DATA_ROOT "ux0:data/GBAdhoc/nes"
+#define DATA_ROOT "ux0:data/RetroAdhoc/nes"
 #define BACKUP_DIR DATA_ROOT "/backups"
 #define SCREEN_W 960
 #define SCREEN_H 544
@@ -94,7 +94,7 @@ static void log_flush(uint64_t now_us, int mode);   /* defined after the battery
 static void mkdirs(void)
 {
 	sceIoMkdir("ux0:data", 0777);
-	sceIoMkdir("ux0:data/GBAdhoc", 0777);
+	sceIoMkdir("ux0:data/RetroAdhoc", 0777);
 	sceIoMkdir(DATA_ROOT, 0777);
 	sceIoMkdir(DATA_ROOT "/states", 0777);
 	sceIoMkdir(DATA_ROOT "/games", 0777);
@@ -260,9 +260,9 @@ static bool read_whole(const char *path, std::string &out)
 
 static void bezel_load(const std::string &game)
 {
-	std::string path = std::string("ux0:data/GBAdhoc/overlays/") + game + ".png", data;
+	std::string path = std::string("ux0:data/RetroAdhoc/overlays/") + game + ".png", data;
 	if (!read_whole(path.c_str(), data)) {
-		path = "ux0:data/GBAdhoc/overlays/nes.png";
+		path = "ux0:data/RetroAdhoc/overlays/nes.png";
 		if (!read_whole(path.c_str(), data)) return;
 	}
 	int w, h, n;

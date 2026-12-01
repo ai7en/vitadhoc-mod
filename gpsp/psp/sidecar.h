@@ -3,7 +3,7 @@
  *
  * The ROM's folder holds the ROM and its battery save (Game.sav, Game.gb.sav,
  * Game.gbc.sav) and nothing else.  The rest sits under the app's data folder
- * (ux0:data/GBAdhoc on the Vita), the way RetroArch keeps it:
+ * (ux0:data/RetroAdhoc on the Vita), the way RetroArch keeps it:
  *
  *   states/<console>/<xx>/<name>.st0 .. .st9    save states
  *   states/<console>/<xx>/<name>.stN.thumb / .shot   their pictures

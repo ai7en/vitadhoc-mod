@@ -159,7 +159,7 @@ class ReleasePackageTests(unittest.TestCase):
             key, _, size, _, offset = struct.unpack_from("<HHIII", data, 20 + 16 * index)
             key = data[keys + key:data.index(b"\0", keys + key)].decode()
             fields[key] = data[values + offset:values + offset + size].rstrip(b"\0")
-        self.assertEqual(fields["TITLE_ID"], b"GBAD00001")
+        self.assertEqual(fields["TITLE_ID"], b"RADH00001")
         self.assertEqual(fields["APP_VER"], b"02.02")
 
 

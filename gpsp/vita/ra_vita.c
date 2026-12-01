@@ -18,6 +18,7 @@
 #include "plat.h"
 #include "pk_utf8.h"         /* titles are UTF-8 (playerkit/src) */
 #include "ra_http.h"
+#include "ra_offline.h"
 
 #define RA_FILE   "retroachievements.txt"
 
@@ -29,6 +30,7 @@ typedef struct ra_call
 {
    char *url, *post, *type;
    char  api[24];                  /* the post's r= (for the log) */
+   raoff_plan plan;                /* offline mode: answered here / kept */
    rc_client_server_callback_t cb;
    void *cb_data;
    int   sent;
@@ -68,6 +70,7 @@ static struct
                                     * way (offline): try again */
    unsigned retry_wait;            /* pumps until the next try */
    int  retry_told;
+   char game_hash[40];
 } R;
 
 #define RETRY_PUMPS (60u * 30u)     /* about half a minute of refreshes */
@@ -131,6 +134,16 @@ static void RC_CCONV server_call(const rc_api_request_t *req,
    api_of(c->post, c->api, sizeof(c->api));
    c->cb = cb;
    c->cb_data = data;
+   {
+      raoff_ctx x;
+      const rc_client_user_t *u = R.rc ? rc_client_get_user_info(R.rc) : NULL;
+      const rc_client_game_t *g = R.rc ? rc_client_get_game_info(R.rc) : NULL;
+      x.user = u ? u->username : R.user;
+      x.hash = R.game_hash;
+      x.game_id = g ? g->id : 0;
+      x.online = !R.online || R.online();
+      raoff_plan_call(c->post, &c->plan, &x);
+   }
    if (R.tail)
       R.tail->next = c;
    else
@@ -140,6 +153,7 @@ static void RC_CCONV server_call(const rc_api_request_t *req,
 
 static void call_free(ra_call *c)
 {
+   raoff_plan_free(&c->plan);
    free(c->url);
    wipe_str(c->post);
    free(c->post);
@@ -456,6 +470,9 @@ static void RC_CCONV login_done(int result, const char *error,
    }
 }
 
+static void off_log(const char *line);
+static void off_notice(int sent);
+
 void ra_boot(const char *data, const char *host, const char *version,
              int (*online)(void))
 {
@@ -463,6 +480,9 @@ void ra_boot(const char *data, const char *host, const char *version,
    memset(&R, 0, sizeof(R));
    snprintf(R.path, sizeof(R.path), "%s/%s", data, RA_FILE);
    account_load();
+   raoff_set_log(off_log);
+   raoff_set_notice(off_notice);
+   raoff_init(data, host);
    R.rc = rc_client_create(read_memory, server_call);
    if (!R.rc)
    {
@@ -512,10 +532,75 @@ void ra_shutdown(void)
       call_free(c);
    }
    R.tail = NULL;
+   raoff_shutdown();
    ra_http_stop(2000000);
 }
 
 static void hash_done(const ra_http_res *res);
+
+static void off_log(const char *line)
+{
+   fe_evt("%s", line);
+}
+
+static void off_notice(int sent)
+{
+   char n[16];
+   snprintf(n, sizeof(n), "%d", sent);
+   toast("Achievements sent to the server: %s", n);
+}
+
+/* An answer is in (from the server or made here): offline mode may keep it or
+ * replace it (a failed call takes the kept one). */
+static void deliver(ra_call *c, int status, char *body, size_t len)
+{
+   rc_api_server_response_t r;
+   char *own = raoff_answer(&c->plan, &status, body, &len);
+   if (own)
+      body = own;
+   r.body = body ? body : "";
+   r.body_length = body ? len : 0;
+   r.http_status_code = status;
+   c->cb(&r, c->cb_data);           /* may queue the next call */
+   free(own);
+}
+
+static int off_send(void *host, const char *url, const char *post,
+                    const char *type, rc_client_server_callback_t cb,
+                    void *cb_data)
+{
+   ra_call *c = (ra_call *)calloc(1, sizeof(*c));
+   (void)host;
+   if (!c)
+      return -1;
+   c->url = strdup(url);
+   c->post = post ? strdup(post) : NULL;
+   c->type = type ? strdup(type) : NULL;
+   snprintf(c->api, sizeof(c->api), "sync");
+   c->cb = cb;
+   c->cb_data = cb_data;
+   if (R.tail)
+      R.tail->next = c;
+   else
+      R.head = c;
+   R.tail = c;
+   return 0;
+}
+
+int ra_offline_pref(void)
+{
+   return raoff_enabled();
+}
+
+void ra_offline_set(int on)
+{
+   raoff_set_enabled(on);
+}
+
+int ra_offline_waiting(void)
+{
+   return raoff_waiting();
+}
 
 /* The runtime's ping is how rich presence reaches the site (m=<text>, sent
  * every couple of minutes while a game runs): say what went out. */
@@ -548,6 +633,19 @@ void ra_pump(void)
    ra_http_res res;
    if (!R.rc)
       return;
+   /* answered here (offline mode): at this pump, never inside the frame that
+    * asked */
+   while (!R.inflight && R.head && R.head->plan.fake)
+   {
+      ra_call *c = R.head;
+      R.head = c->next;
+      if (!R.head)
+         R.tail = NULL;
+      if (!strcmp(c->api, "ping"))
+         ping_log(c->post, c->plan.fake_status);
+      deliver(c, c->plan.fake_status, c->plan.fake, strlen(c->plan.fake));
+      call_free(c);
+   }
    if (R.inflight && ra_http_take(&res))
    {
       if (R.inflight == JOB_HASH)
@@ -555,7 +653,6 @@ void ra_pump(void)
       else if (R.head)
       {
          ra_call *c = R.head;
-         rc_api_server_response_t r;
          R.head = c->next;
          if (!R.head)
             R.tail = NULL;
@@ -563,10 +660,7 @@ void ra_pump(void)
                 res.status, (unsigned)res.len, res.note);
          if (!strcmp(c->api, "ping"))
             ping_log(c->post, res.status);
-         r.body = res.body ? res.body : "";
-         r.body_length = res.len;
-         r.http_status_code = res.status;
-         c->cb(&r, c->cb_data);   /* may queue the next call */
+         deliver(c, res.status, res.body, res.len);
          call_free(c);
       }
       free(res.body);
@@ -599,6 +693,8 @@ void ra_pump(void)
       if (!R.online || R.online())
          token_login();
    }
+   raoff_sync_tick(R.rc, !R.online || R.online(), R.head != NULL ||
+                   R.inflight != JOB_NONE, off_send, NULL);
    if (!R.framed)
       rc_client_idle(R.rc);
    R.framed = 0;
@@ -773,6 +869,7 @@ static void hash_done(const ra_http_res *res)
       rc_client_set_hardcore_enabled(R.rc, 0);
       return;
    }
+   snprintf(R.game_hash, sizeof(R.game_hash), "%s", res->note);
    fe_evt("ra_game_begin hash=%s hardcore=%d", res->note, R.game_hardcore);
    rc_client_begin_load_game(R.rc, res->note, game_done,
                              (void *)(uintptr_t)R.game_gen);

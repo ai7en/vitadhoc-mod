@@ -1076,7 +1076,7 @@ static const char *fake_ur0(const char *sub)
 
 const char *plat_tai_dir(void) { return fake_ur0("tai"); }
 const char *plat_psvshell_dir(void) { return fake_ur0("data/PSVshell/profiles"); }
-const char *plat_title_id(void) { return "GBAD00001"; }
+const char *plat_title_id(void) { return "RADH00001"; }
 
 void plat_power_tick(void) { }
 

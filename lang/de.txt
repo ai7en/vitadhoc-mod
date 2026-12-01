@@ -180,7 +180,7 @@ cover.now_automatic	Jetzt: automatisch
 cover.now_your_own_picture	Jetzt: dein eigenes Bild
 cover.of	%d von %d
 cover.shot	%.*s%d.shot
-cover.take_a_screenshot_or_copy_a	Mache einen Screenshot oder kopiere ein PNG oder JPG vom Computer nach ux0:data/GBAdhoc/covers/.
+cover.take_a_screenshot_or_copy_a	Mache einen Screenshot oder kopiere ein PNG oder JPG vom Computer nach ux0:data/RetroAdhoc/covers/.
 cover.that_did_not_work	Das hat nicht geklappt.
 cover.that_game_has_no_name_to	Das Spiel hat keinen Namen für ein Bild.
 cover.that_game_s_name_is_too	Der Name des Spiels ist zu lang.
@@ -961,7 +961,7 @@ settings.help.off_try_this_if_the_picture	Aus: Probiere das, falls das Bild je P
 settings.help.only_start_select_or_l_r	Nur START + SELECT (oder L + R + START) öffnet das Menü.
 settings.help.pictures_a_game_prints_are_saved	Von Spielen gedruckte Bilder landen in prints/. Aus während einer Verbindung.
 settings.help.play_this_game_with_a_friend	Spiele dieses Spiel mit einem Freund: Einer hostet, der andere tritt bei. Beide brauchen dasselbe Spiel.
-settings.help.put_a_png_in_ux0_data	Lege ein PNG in ux0:data/GBAdhoc/overlays/, um das Spiel zu rahmen.
+settings.help.put_a_png_in_ux0_data	Lege ein PNG in ux0:data/RetroAdhoc/overlays/, um das Spiel zu rahmen.
 settings.help.redraws_curves_and_diagonals_smoothly_the	Zeichnet Kurven und Diagonalen glatt neu. Am aufwendigsten.
 settings.help.rest_on_a_game_in_the	Verweile im Startbildschirm auf einem Spiel, und die letzten zehn Sekunden davon laufen im Hintergrund.
 settings.help.restart_the_app_to_apply	. App neu starten zum Anwenden

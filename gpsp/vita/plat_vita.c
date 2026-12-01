@@ -114,7 +114,7 @@ void plat_exit(int code)
 
 const char *plat_data_root(void)
 {
-   return "ux0:data/GBAdhoc";
+   return "ux0:data/RetroAdhoc";
 }
 
 const char *plat_app_dir(void)
@@ -364,7 +364,7 @@ int plat_cpu_set_mhz(int mhz)
 
 const char *plat_tai_dir(void) { return "ur0:tai"; }
 const char *plat_psvshell_dir(void) { return "ur0:data/PSVshell/profiles"; }
-const char *plat_title_id(void) { return "GBAD00001"; }
+const char *plat_title_id(void) { return "RADH00001"; }
 
 unsigned plat_arm_mhz(void)
 {

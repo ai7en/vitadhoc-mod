@@ -87,7 +87,7 @@ int snes_host_sram_write(const uint8_t *data, size_t n);
 void snes_host_sram_forget(void);
 
 /* Extra folder for the first copy of an existing save before we overwrite it
- * (the Vita app uses ux0:data/GBAdhoc/backups/snes). The folder must exist. */
+ * (the Vita app uses ux0:data/RetroAdhoc/backups/snes). The folder must exist. */
 void snes_host_set_backup_dir(const char *dir);
 
 /* Why the last battery save failed: 0 when it did not (or none was tried), else the
