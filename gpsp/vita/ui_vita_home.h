@@ -51,7 +51,7 @@
 #define UI_VITA_HOME_ASYNC 1
 
 #define HM_X        44
-#define HM_TEX      160          /* a tile's texture edge                    */
+#define HM_TEX      208          /* a tile's texture edge                    */
 #define HM_TILES    16           /* tiles kept                               */
 #define HM_TITLE_Y  300
 #define HM_BTN_Y    448
@@ -486,7 +486,7 @@ static int hm_thumb_tile(hm_tile *t)
    free(th);
    hm_square(big, tw, tht, g_hm_sq, HM_TEX);
    free(big);
-   hm_round(g_hm_sq, HM_TEX, 20);
+   hm_round(g_hm_sq, HM_TEX, 26);
    t->img = vs_img_new(HM_TEX, HM_TEX);
    if (!t->img)
       return 0;
@@ -527,7 +527,7 @@ static void hm_tile_load(const char *rom_dir, hm_tile *t)
    }
    if (t->state == 1)
    {
-      hm_round(g_hm_sq, HM_TEX, 20);
+      hm_round(g_hm_sq, HM_TEX, 26);
       t->img = vs_img_new(HM_TEX, HM_TEX);
       if (t->img)
          vs_img_set(t->img, g_hm_sq, HM_TEX);
@@ -1066,6 +1066,7 @@ static float hm_hint_word(float x, float y, const char *t)
 static void hm_home_hints(void)
 {
    float x = HM_X, y = HM_HINT_Y;
+   vs_rrect(HM_X - 14, y - 4, VS_W - 2 * HM_X + 28, 32, 16, HC_GLASS);
    if (g_pick_on)
    {
       /* the open list's own buttons (hm_pick_pad): the console moves live as the highlight does */
@@ -1073,8 +1074,8 @@ static void hm_home_hints(void)
       x = hm_cap(x, y, "UP");
       x = hm_cap(x, y, "DOWN");
       x = hm_hint_word(x, y, tr("home.step"));
-      vs_icon(VS_I_BTN_TRI, x + 10, y + 12, 22, HC_TEXT2);
-      x = hm_hint_word(x + 26, y, tr("home.next"));
+      x = hm_cap(x, y, "L / R");
+      x = hm_hint_word(x, y, tr("home.next"));
       vs_icon(VS_I_BTN_X, x + 10, y + 12, 22, HC_TEXT2);
       x = hm_hint_word(x + 26, y, tr("home.keep"));
       vs_icon(VS_I_BTN_O, x + 10, y + 12, 22, HC_TEXT2);
@@ -1090,21 +1091,23 @@ static void hm_home_hints(void)
       const char *find = g_find[0] ? tr("home.clear") : tr("home.find");
       const float wv = vs_text_w(VS_CAPTION, "SELECT") + 14 + 6 + vs_text_w(VS_CAPTION, tr("home.views"));
       const float wl = vs_text_w(VS_CAPTION, "SELECT +") + 14 + 6 + 26 + vs_text_w(VS_CAPTION, tr("home.lists"));
-      float w = 3 * 26 + 36 + vs_text_w(VS_CAPTION, tr("home.play")) + vs_text_w(VS_CAPTION, tr("home.star")) +
+      const float wx = 26 + vs_text_w(VS_CAPTION, tr("home.scrape")) + vs_text_w(VS_CAPTION, "L / R") + 14 + 6 +
+                       vs_text_w(VS_CAPTION, tr("home.console"));
+      float w = 3 * 26 + wx + vs_text_w(VS_CAPTION, tr("home.play")) + vs_text_w(VS_CAPTION, tr("home.star")) +
                 vs_text_w(VS_CAPTION, find) + vs_text_w(VS_CAPTION, tr("home.settings")) +
                 vs_text_w(VS_CAPTION, "START") + (14 + 6) + wv + wl;
-      float gap = (VS_W - 2 * HM_X - w) / 5;
+      float gap = (VS_W - 2 * HM_X - w) / 7;
       if (gap < 8)
       {
          views = 0;
          w -= wv;
-         gap = (VS_W - 2 * HM_X - w) / 4;
+         gap = (VS_W - 2 * HM_X - w) / 6;
       }
       if (gap < 8)
       {
          lists = 0;
          w -= wl;
-         gap = (VS_W - 2 * HM_X - w) / 3;
+         gap = (VS_W - 2 * HM_X - w) / 5;
       }
       g_hm_hint_gap = gap >= 26 ? 26 : gap < 8 ? 8 : gap;
       if (i18n_audit_on && (!views || !lists) && vid_text_pct() <= 100)
@@ -1128,7 +1131,9 @@ static void hm_home_hints(void)
       x = hm_hint_word(x + 26, y, tr("home.lists"));
    }
    vs_icon(VS_I_BTN_TRI, x + 10, y + 12, 22, HC_TEXT2);
-   x += 36;              /* the console's button: its pill carries the name (a word does not fit before START Settings) */
+   x = hm_hint_word(x + 26, y, tr("home.scrape"));
+   x = hm_cap(x, y, "L / R");   /* the console: its pill carries the name */
+   x = hm_hint_word(x, y, tr("home.console"));
    x = hm_cap(x, y, "START");
    hm_hint_word(x, y, tr("home.settings"));
 }
@@ -1232,15 +1237,16 @@ static float hm_topbar(float dy, int n_scan)
    /* Games | Starred | Recent: SELECT steps through them (Recent once a
     * game has been played), a tap goes straight to one. */
    {
-      const char *const TAB[3] = { tr("home.games"), tr("home.starred"), tr("home.recent") };
+      static const int TAB_ICON[3] = { VS_I_CART, VS_I_STAR, VS_I_REFRESH };
       int t, on = browser_tab();
       for (t = 0; t < 3; t++)
       {
-         vs_text(VS_SUB, x, y, TAB[t], t == on ? HC_TEXT : HC_TEXT3);
-         /* touch: 96 px tall from the screen's top edge, the art unchanged */
-         UI_TCH_BTN(t == on ? 0 : BROWSER_TAB_BUTTON(t), (int)(x / 2) - 4,
-                    0, (int)(vs_text_w(VS_SUB, TAB[t]) / 2) + 8, 48);
-         x += vs_text_w(VS_SUB, TAB[t]) + 14;
+         if (t == on)
+            vs_rrect(x, y + 2, 46, 34, 17, HC_GLASS_HI);
+         vs_icon(TAB_ICON[t], x + 23, y + 19, 24, t == on ? HC_TEXT : HC_TEXT3);
+         /* touch: 96 px tall from the screen's top edge */
+         UI_TCH_BTN(t == on ? 0 : BROWSER_TAB_BUTTON(t), (int)(x / 2), 0, 23, 48);
+         x += 50;
       }
       /* Most played, Not played yet, a collection or a playlist: its name
        * follows the three (SELECT steps through them all) */
@@ -1256,6 +1262,11 @@ static float hm_topbar(float dy, int n_scan)
 
    /* the right first: settings, the time, the battery, and the search,
     * whose icon starts at right - 102: the pill ends before it */
+   {
+      /* one glass plate under search, settings, the time and the battery */
+      float left = hm_status_x(VS_W - HM_X) - 102.0f;
+      vs_rrect(left, y + 2, VS_W - HM_X + 22 - left, 34, 17, HC_GLASS_HI);
+   }
    right = hm_status(VS_W - HM_X, y);
 
    /* THE CONSOLE: one pill, the console in use.  TRIANGLE (or a tap on it)
@@ -1283,7 +1294,7 @@ static float hm_topbar(float dy, int n_scan)
       vs_rrect(px, y + 2, pw, 34, 17, HC_GLASS_HI);
       if (g_pick_on)
          vs_rrect_line(px, y + 2, pw, 34, 17, 2, hm_tint(g_pcfg.console, 200));
-      vs_icon(VS_I_BTN_TRI, px + 21, y + 19, 22, HC_TEXT2);
+      vs_text(VS_CAPTION, px + 10, y + 9, "L R", HC_TEXT3);
       vs_text(VS_LABEL, px + 10 + 22 + 6, y + 7, name, HC_TEXT);
       hm_caret(px + pw - 18, y + 19, 12, g_pick_on, HC_TEXT2);
       UI_TCH_BTN(BROWSER_CON_BUTTON, (int)(px / 2), 0,

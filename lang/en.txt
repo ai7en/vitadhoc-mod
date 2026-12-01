@@ -546,6 +546,8 @@ home.checking_covers_of	Checking covers: %d of %d
 home.choose_another_console	Choose another console
 # context: ui_vita_home.h, hm_home_hints
 home.clear	Clear
+# context: hm_home_hints in ui_vita_home.h
+home.console	Console
 # context: hm_button in ui_vita_home.h, hm_focus
 home.continue	Continue
 # context: snprintf in ui_vita_home.h, home_empty
@@ -652,6 +654,8 @@ home.save_states_2	Save states
 home.save_states_of	Save states   %d-%d of %d
 # context: ui_vita_home.h, hm_cards
 home.saved	Saved
+# context: hm_home_hints in ui_vita_home.h
+home.scrape	Scrape
 # context: month name for home.in_month
 home.september	September
 # context: vs_text_w in ui_vita_home.h, hm_home_hints

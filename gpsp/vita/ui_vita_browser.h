@@ -22,8 +22,8 @@
 
 /* Native-pixel geometry shared with Home's tile drawing below this header. */
 #define HM_ROW_Y    86
-#define HM_BIG      132
-#define HM_SMALL    96
+#define HM_BIG      176
+#define HM_SMALL    124
 #define HM_GAP      14
 
 static tch_scroll_t g_br_ts;
