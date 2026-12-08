@@ -258,7 +258,7 @@ static struct
                                * line by line / jit / sound), `EVT
                                * core_phase` every ten seconds (main.h has
                                * what each level costs); 0 = off        */
-   int      gpu_look;         /* gpu_look = 1 LCD / 2 CRT: that look drawn by
+   int      gpu_look;         /* gpu_look = 1 LCD / 2 LCD RGB / 3 LCD worn / 4 CRT / 5 CRT soft: that look drawn by
                                * the GPU (video_vita.c, "the GPU looks");
                                * 0 = off, the default (also a Settings
                                * row)                                    */
@@ -2654,7 +2654,7 @@ static void read_switches(void)
    if (g_sw.render_thread < 0 || g_sw.render_thread > 2)
       g_sw.render_thread = 1;
    g_sw.gpu_look        = (int)fe_ini_get_int(ini, "gpu_look", 0);
-   if (g_sw.gpu_look < 0 || g_sw.gpu_look > 2)
+   if (g_sw.gpu_look < 0 || g_sw.gpu_look > 5)
       g_sw.gpu_look = 0;
    g_sw.video_uv_swap   = (int)fe_ini_get_int(ini, "video_uv_swap", 1) ? 1 : 0;
    g_sw.video_stride    = (int)fe_ini_get_int(ini, "video_stride", 8);
@@ -4914,7 +4914,7 @@ void ui_host_gpu_look_set(int mode)
 {
    char path[APP_PATH_CAP];
    FILE *f;
-   g_sw.gpu_look = mode == 1 || mode == 2 ? mode : 0;
+   g_sw.gpu_look = mode >= 1 && mode <= 5 ? mode : 0;
    vid_set_gpu_look(g_sw.gpu_look);
    if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
       return;
@@ -4937,7 +4937,7 @@ static void gpu_look_load(void)
    if (!f)
       return;
    if (fgets(line, sizeof(line), f) && sscanf(line, "gpu_look=%d", &v) == 1 &&
-       v >= 0 && v <= 2)
+       v >= 0 && v <= 5)
       g_sw.gpu_look = v;
    fclose(f);
 }

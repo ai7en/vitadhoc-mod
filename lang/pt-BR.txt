@@ -937,8 +937,14 @@ settings.help.for_a_strong_connection_slightly_faster	Para conexão forte: jogo 
 settings.help.for_rom_hacks_takes_effect_at	Para ROM hacks. Vale a partir da próxima inicialização.
 settings.help.gbc_auto_the_colours_a_game	GBC auto: as cores que um Game Boy Color deu a este jogo.
 settings.help.gpu_look_crt	A GPU desenha linhas de varredura, um feixe suave e uma máscara RGB. A qualidade da imagem deve estar em Não; para sozinha se for lenta.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_crt_soft	CRT que também mistura colunas vizinhas (as cores xadrez dos jogos de Mega Drive) e escurece a borda. A qualidade da imagem deve estar em Não.
 settings.help.gpu_look_lcd	A GPU desenha cada pixel como uma célula acesa com uma grade escura. A qualidade da imagem deve estar em Não; para sozinha se for lenta.
-settings.help.gpu_look_off	Só os visuais acima são desenhados. LCD ou CRT aqui é desenhado pela GPU.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_rgb	LCD com faixas vermelha, verde e azul dentro de cada célula e a borda da tela mais escura. A qualidade da imagem deve estar em Não.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_worn	LCD usado: um rastro leve atrás dos pixels em movimento, fundo cor de papel nas partes escuras e a borda mais escura. A qualidade da imagem deve estar em Não.
+settings.help.gpu_look_off	Só os visuais acima são desenhados. Escolha um aqui para a GPU desenhá-lo.
 settings.help.hold_or_the_right_stick_left	Segure %s ou o analógico direito para a esquerda para voltar.
 settings.help.hold_the_button_to_fast_forward	Segure o botão para avançar rápido, ou pressione para alternar.
 settings.help.hold_the_right_stick_left_to	Segure o analógico direito para a esquerda para voltar no tempo.
@@ -1123,7 +1129,13 @@ settings.value.gb_gbc_only	Só GB / GBC
 settings.value.gb_only	Só GB
 settings.value.gba_link_cable_only	Só Cabo Link GBA
 settings.value.gpu_crt	CRT
+# context: set_rows in ui_psp.c
+settings.value.gpu_crt_soft	CRT suave
 settings.value.gpu_lcd	LCD
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_rgb	LCD RGB
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_worn	LCD usado
 settings.value.greyscale	Tons de cinza
 settings.value.hidden	Oculto
 settings.value.home	Início

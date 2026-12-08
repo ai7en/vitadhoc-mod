@@ -1876,10 +1876,16 @@ settings.help.for_rom_hacks_takes_effect_at	For ROM hacks. Takes effect at the n
 settings.help.gbc_auto_the_colours_a_game	GBC auto: the colours a Game Boy Color gave this game.
 # context: set_help in ui_psp.c
 settings.help.gpu_look_crt	The GPU draws scanlines, a soft beam and an RGB mask. Image quality must be Off; stops by itself if it is too slow.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_crt_soft	CRT that also blends neighbouring columns (the checkered colours of Mega Drive games) and darkens the screen edge. Image quality must be Off.
 # context: set_help in ui_psp.c
 settings.help.gpu_look_lcd	The GPU draws every pixel as a lit cell with a dark grid between. Image quality must be Off; stops by itself if it is too slow.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_rgb	LCD with red, green and blue stripes inside every cell and a darker edge of the screen. Image quality must be Off.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_worn	LCD that has seen use: a faint trail behind moving pixels, a paper-coloured backing in the dark parts and a darker edge. Image quality must be Off.
 # context: set_help in ui_psp.c
-settings.help.gpu_look_off	Only the Looks above are drawn. LCD or CRT here is drawn by the GPU instead.
+settings.help.gpu_look_off	Only the Looks above are drawn. Pick a look here to have the GPU draw it instead.
 # context: snprintf in ui_psp.c, set_help
 settings.help.hold_or_the_right_stick_left	Hold %s or the right stick left to go back.
 # context: ui_psp.c, set_help
@@ -2248,8 +2254,14 @@ settings.value.gb_only	GB only
 settings.value.gba_link_cable_only	GBA Link Cable only
 # context: set_item in ui_psp.c
 settings.value.gpu_crt	CRT
+# context: set_rows in ui_psp.c
+settings.value.gpu_crt_soft	CRT soft
 # context: set_item in ui_psp.c
 settings.value.gpu_lcd	LCD
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_rgb	LCD RGB
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_worn	LCD worn
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.greyscale	Greyscale
 # context: value of the link status row: not drawn

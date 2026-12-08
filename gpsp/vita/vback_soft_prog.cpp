@@ -101,13 +101,15 @@ static inline float4 tex2D(const sampler2D &s, float2 uv)
 #include "shaders/fx_common.inc"
 
 static float4 fx_lcd(float2 vTexcoord, const sampler2D &Source,
-                     float4 SourceSize, float4 OutScale)
+                     float4 SourceSize, float4 OutScale,
+                     float4 Params, float4 Frame)
 {
 #include "shaders/fx_lcd.inc"
 }
 
 static float4 fx_crt(float2 vTexcoord, const sampler2D &Source,
-                     float4 SourceSize, float4 OutScale)
+                     float4 SourceSize, float4 OutScale,
+                     float4 Params, float4 Frame)
 {
 #include "shaders/fx_crt.inc"
 }
@@ -139,8 +141,8 @@ extern "C" uint32_t vbsp_run(int which, const uint32_t *t0, int w0, int h0,
    float4 u0(uni[0][0], uni[0][1], uni[0][2], uni[0][3]);
    float4 u1(uni[1][0], uni[1][1], uni[1][2], uni[1][3]);
    float4 u2(uni[2][0], uni[2][1], uni[2][2], uni[2][3]);
-   (void)u2;
+   float4 u3(uni[3][0], uni[3][1], uni[3][2], uni[3][3]);
    if (which == 0)
-      return pack(fx_lcd(float2(u, v), s0, u0, u1));
-   return pack(fx_crt(float2(u, v), s0, u0, u1));
+      return pack(fx_lcd(float2(u, v), s0, u0, u1, u2, u3));
+   return pack(fx_crt(float2(u, v), s0, u0, u1, u2, u3));
 }

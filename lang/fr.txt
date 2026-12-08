@@ -937,8 +937,14 @@ settings.help.for_a_strong_connection_slightly_faster	Pour une bonne connexion :
 settings.help.for_rom_hacks_takes_effect_at	Pour les ROM hacks. Effet au prochain démarrage.
 settings.help.gbc_auto_the_colours_a_game	GBC auto : les couleurs que la Game Boy Color donnait à ce jeu.
 settings.help.gpu_look_crt	Le GPU dessine des lignes de balayage, un faisceau doux et un masque RVB. La qualité d’image doit être sur Non ; il s’arrête seul s’il est trop lent.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_crt_soft	CRT qui mélange aussi les colonnes voisines (les couleurs en damier des jeux Mega Drive) et assombrit le bord. La qualité d’image doit être sur Non.
 settings.help.gpu_look_lcd	Le GPU dessine chaque pixel comme une cellule allumée avec une grille sombre. La qualité d’image doit être sur Non ; il s’arrête seul s’il est trop lent.
-settings.help.gpu_look_off	Seuls les rendus ci-dessus sont dessinés. LCD ou CRT ici est dessiné par le GPU.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_rgb	LCD avec bandes rouge, verte et bleue dans chaque cellule et bord d’écran plus sombre. La qualité d’image doit être sur Non.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_worn	LCD usé : une traînée légère derrière les pixels en mouvement, un fond couleur papier dans les zones sombres et un bord plus sombre. La qualité d’image doit être sur Non.
+settings.help.gpu_look_off	Seuls les rendus ci-dessus sont dessinés. Choisissez-en un ici pour que le GPU le dessine.
 settings.help.hold_or_the_right_stick_left	Maintiens %s ou le stick droit à gauche pour reculer.
 settings.help.hold_the_button_to_fast_forward	Maintiens le bouton pour avancer vite, ou appuie pour basculer.
 settings.help.hold_the_right_stick_left_to	Maintiens le stick droit à gauche pour remonter le temps.
@@ -1123,7 +1129,13 @@ settings.value.gb_gbc_only	GB / GBC seul.
 settings.value.gb_only	GB seulement
 settings.value.gba_link_cable_only	Câble GBA seul.
 settings.value.gpu_crt	CRT
+# context: set_rows in ui_psp.c
+settings.value.gpu_crt_soft	CRT doux
 settings.value.gpu_lcd	LCD
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_rgb	LCD RVB
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_worn	LCD usé
 settings.value.greyscale	Gris
 settings.value.hidden	Masqué
 settings.value.home	Accueil

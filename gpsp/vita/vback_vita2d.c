@@ -770,8 +770,8 @@ static int  g_shacc;                          /* 0 untried, 1 ok, -1 not */
 
 static const char *const g_prog_name[VB_PROGS] = { "lcd", "crt" };
 static const char *const g_prog_uni[VB_PROGS][VB_PROG_UNIFORMS] = {
-   { "SourceSize", "OutScale", NULL, NULL },
-   { "SourceSize", "OutScale", NULL, NULL } };
+   { "SourceSize", "OutScale", "Params", "Frame" },
+   { "SourceSize", "OutScale", "Params", "Frame" } };
 static const char *const g_prog_tex[VB_PROGS][2] = {
    { "Source", NULL }, { "Source", NULL } };
 
@@ -783,7 +783,9 @@ static const char g_main_fx[] =
    "float4 main(float2 vTexcoord : TEXCOORD0,\n"
    "            uniform sampler2D Source : TEXUNIT0,\n"
    "            uniform float4 SourceSize,\n"
-   "            uniform float4 OutScale) : COLOR\n{\n";
+   "            uniform float4 OutScale,\n"
+   "            uniform float4 Params,\n"
+   "            uniform float4 Frame) : COLOR\n{\n";
 
 static int shacc_load(void)
 {

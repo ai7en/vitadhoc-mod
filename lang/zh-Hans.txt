@@ -937,8 +937,14 @@ settings.help.for_a_strong_connection_slightly_faster	适用于良好的连接�
 settings.help.for_rom_hacks_takes_effect_at	适用于 ROM 魔改版。下次启动时生效。
 settings.help.gbc_auto_the_colours_a_game	GBC 自动：Game Boy Color 为此游戏提供的配色。
 settings.help.gpu_look_crt	由 GPU 绘制扫描线、柔和光束和 RGB 荫罩。画质必须为关；GPU 过慢时会自动停止。
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_crt_soft	还会混合相邻列（世嘉 MD 游戏的棋盘色）并压暗边缘的 CRT。画质必须为关。
 settings.help.gpu_look_lcd	由 GPU 把每个像素绘制成带深色网格的发光格。画质必须为关；GPU 过慢时会自动停止。
-settings.help.gpu_look_off	只绘制上面的效果。此处选 LCD 或 CRT 则由 GPU 绘制。
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_rgb	每个格子里有红、绿、蓝条纹，屏幕边缘更暗的 LCD。画质必须为关。
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_worn	用旧的 LCD：移动像素后有淡淡拖影，暗处透出纸色底，边缘更暗。画质必须为关。
+settings.help.gpu_look_off	只绘制上面的效果。在此选择一种，则由 GPU 绘制。
 settings.help.hold_or_the_right_stick_left	按住 %s 或将右摇杆向左拨动即可后退。
 settings.help.hold_the_button_to_fast_forward	按住按键快进，或按一下切换。
 settings.help.hold_the_right_stick_left_to	将右摇杆向左拨动即可回到过去。
@@ -1123,7 +1129,13 @@ settings.value.gb_gbc_only	仅 GB / GBC
 settings.value.gb_only	仅 GB
 settings.value.gba_link_cable_only	仅 GBA 连接线
 settings.value.gpu_crt	CRT
+# context: set_rows in ui_psp.c
+settings.value.gpu_crt_soft	CRT 柔和
 settings.value.gpu_lcd	LCD
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_rgb	LCD RGB
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_worn	LCD 旧屏
 settings.value.greyscale	灰阶
 settings.value.hidden	隐藏
 settings.value.home	主屏幕

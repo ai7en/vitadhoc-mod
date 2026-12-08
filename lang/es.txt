@@ -1874,10 +1874,16 @@ settings.help.for_rom_hacks_takes_effect_at	Para hacks de ROM. Surte efecto al p
 settings.help.gbc_auto_the_colours_a_game	GBC auto: los colores que una Game Boy Color daba a este juego.
 # context: added with Retro Adhoc
 settings.help.gpu_look_crt	La GPU dibuja líneas de barrido, un haz suave y una máscara RGB. La calidad de imagen debe estar en No; se detiene sola si va lenta.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_crt_soft	CRT que además mezcla columnas vecinas (los colores a cuadros de los juegos de Mega Drive) y oscurece el borde. La calidad de imagen debe estar en No.
 # context: added with Retro Adhoc
 settings.help.gpu_look_lcd	La GPU dibuja cada píxel como una celda iluminada con una rejilla oscura. La calidad de imagen debe estar en No; se detiene sola si va lenta.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_rgb	LCD con franjas roja, verde y azul dentro de cada celda y el borde de la pantalla más oscuro. La calidad de imagen debe estar en No.
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_worn	LCD usado: una estela tenue tras los píxeles en movimiento, un fondo color papel en las partes oscuras y el borde más oscuro. La calidad de imagen debe estar en No.
 # context: added with Retro Adhoc
-settings.help.gpu_look_off	Solo se dibujan los aspectos de arriba. LCD o CRT aquí lo dibuja la GPU.
+settings.help.gpu_look_off	Solo se dibujan los aspectos de arriba. Elige uno aquí para que lo dibuje la GPU.
 # context: snprintf in ui_psp.c, set_help
 settings.help.hold_or_the_right_stick_left	Mantén %s o la palanca derecha a la izquierda para retroceder.
 # context: ui_psp.c, set_help
@@ -2246,8 +2252,14 @@ settings.value.gb_only	solo GB
 settings.value.gba_link_cable_only	solo Cable Link GBA
 # context: added with Retro Adhoc
 settings.value.gpu_crt	CRT
+# context: set_rows in ui_psp.c
+settings.value.gpu_crt_soft	CRT suave
 # context: added with Retro Adhoc
 settings.value.gpu_lcd	LCD
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_rgb	LCD RGB
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_worn	LCD usado
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.greyscale	Grises
 # context: value of the link status row: not drawn

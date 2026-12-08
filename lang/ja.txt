@@ -937,8 +937,14 @@ settings.help.for_a_strong_connection_slightly_faster	回線が強い場合に�
 settings.help.for_rom_hacks_takes_effect_at	ROMハック用。次回の起動で反映されます。
 settings.help.gbc_auto_the_colours_a_game	GBC自動: Game Boy Colorがこのゲームに付けた色。
 settings.help.gpu_look_crt	GPUが走査線、柔らかいビーム、RGBマスクを描きます。画質はオフにしてください。遅すぎると自動で止まります。
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_crt_soft	隣の列も混ぜる（メガドライブの市松模様の色）うえ、画面の端が暗くなるCRTです。画質はオフにしてください。
 settings.help.gpu_look_lcd	GPUが各ピクセルを暗いグリッド付きの発光セルとして描きます。画質はオフにしてください。遅すぎると自動で止まります。
-settings.help.gpu_look_off	上のルックだけが描かれます。ここでLCDかCRTを選ぶとGPUが描きます。
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_rgb	各セルに赤・緑・青のストライプが入り、画面の端が暗くなるLCDです。画質はオフにしてください。
+# context: set_rows in ui_psp.c
+settings.help.gpu_look_lcd_worn	使い込んだLCD：動くピクセルの後ろに薄い残像、暗い部分に紙色の背景、端が暗くなります。画質はオフにしてください。
+settings.help.gpu_look_off	上のルックだけが描かれます。ここで選ぶとGPUが描きます。
 settings.help.hold_or_the_right_stick_left	%sを押し続けるか右スティックを左に倒すと戻ります。
 settings.help.hold_the_button_to_fast_forward	ボタンを押し続けると早送り、押すと切り替えます。
 settings.help.hold_the_right_stick_left_to	右スティックを左に倒し続けると時間を戻せます。
@@ -1123,7 +1129,13 @@ settings.value.gb_gbc_only	GB / GBCのみ
 settings.value.gb_only	GBのみ
 settings.value.gba_link_cable_only	GBA通信ケーブルのみ
 settings.value.gpu_crt	CRT
+# context: set_rows in ui_psp.c
+settings.value.gpu_crt_soft	CRT ソフト
 settings.value.gpu_lcd	LCD
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_rgb	LCD RGB
+# context: set_rows in ui_psp.c
+settings.value.gpu_lcd_worn	LCD 使用感
 settings.value.greyscale	グレースケール
 settings.value.hidden	非表示
 settings.value.home	ホーム

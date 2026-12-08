@@ -1502,7 +1502,7 @@ static unsigned g_gx_mark, g_gx_samples, g_gx_avg, g_gx_max;
 
 void vid_set_gpu_look(int mode)
 {
-   g_gx_on = mode == 1 || mode == 2 ? mode : 0;
+   g_gx_on = mode >= 1 && mode <= 5 ? mode : 0;
 }
 
 void vid_set_gpu_time(int on)
@@ -1582,6 +1582,21 @@ void vid_gpu_time_stats(unsigned *samples, unsigned *avg_us, unsigned *max_us)
    g_gx_max = 0;
 }
 
+/* The looks, by Settings number: 1 LCD, 2 LCD RGB, 3 LCD worn, 4 CRT,
+ * 5 CRT soft.  The program, and Params (shaders/fx_common.inc). */
+static int gx_prog(void)
+{
+   return g_gx_on >= 4 ? VB_PROG_CRT : VB_PROG_LCD;
+}
+
+static const float g_gx_params[6][4] = {
+   { 0, 0, 0, 0 },          /* off      */
+   { 0, 0, 0, 0 },          /* LCD      */
+   { 1, 0, 0.35f, 0 },      /* LCD RGB  */
+   { 0, 1, 0.35f, 1 },      /* LCD worn */
+   { 0, 0, 0, 0 },          /* CRT      */
+   { 0, 0, 0.5f, 1 } };     /* CRT soft */
+
 static int gx_ready(void)
 {
    if (!g_gx_on || g_quality != 0)
@@ -1592,10 +1607,10 @@ static int gx_ready(void)
        * size `us` says, once -- afterwards the programs come from the
        * card) */
       const unsigned t0 = pspcompat_time_us();
-      vb_prog *p = vb_prog_get(g_gx_on == 2 ? VB_PROG_CRT : VB_PROG_LCD);
+      vb_prog *p = vb_prog_get(gx_prog());
       g_gx_state = p ? 1 : -1;
       fe_evt("gpu_look on=%d mode=%d status=%s us=%u", g_gx_state > 0, g_gx_on,
-             vb_prog_status(g_gx_on == 2 ? VB_PROG_CRT : VB_PROG_LCD),
+             vb_prog_status(gx_prog()),
              pspcompat_time_us() - t0);
    }
    return g_gx_state > 0;
@@ -1615,7 +1630,7 @@ static int gx_draw(vb_tex *t, unsigned w, unsigned h, const vid_geo *g)
 {
    float u[VB_PROG_UNIFORMS][4];
    vb_tquad q;
-   vb_prog *p = vb_prog_get(g_gx_on == 2 ? VB_PROG_CRT : VB_PROG_LCD);
+   vb_prog *p = vb_prog_get(gx_prog());
    if (!p || !w || !h || g->sh <= 0)
       return 0;
    memset(u, 0, sizeof(u));
@@ -1624,6 +1639,9 @@ static int gx_draw(vb_tex *t, unsigned w, unsigned h, const vid_geo *g)
    u[1][0] = (float)g->dw / (float)w;
    u[1][1] = (float)g->dh / (float)g->sh;
    u[1][2] = 1.0f;
+   memcpy(u[2], g_gx_params[g_gx_on], sizeof(u[2]));
+   u[3][0] = (float)g->sy0 / (float)h;
+   u[3][1] = (float)h / (float)g->sh;
    backdrop_draw(geo_covers(g));
    q.x0 = (float)g->ox; q.y0 = (float)g->oy;
    q.x1 = (float)(g->ox + g->dw); q.y1 = (float)(g->oy + g->dh);

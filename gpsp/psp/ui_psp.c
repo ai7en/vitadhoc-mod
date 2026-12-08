@@ -3967,7 +3967,7 @@ static void settings_adjust(int id, int dir)
       ui_host_look_changed();
       break;
    case SET_GPULOOK:
-      ui_host_gpu_look_set((ui_host_gpu_look() + 3 + (dir < 0 ? -1 : 1)) % 3);
+      ui_host_gpu_look_set((ui_host_gpu_look() + 6 + (dir < 0 ? -1 : 1)) % 6);
       break;
    case SET_CRT:
       g_pcfg.crt = (g_pcfg.crt + 11 + (dir < 0 ? -1 : 1)) % 11;
@@ -4353,9 +4353,14 @@ static const char *set_help(int id)
 ;
    case SET_LCDGRID:  return tr("settings.help.a_faint_pixel_grid_like_a")
 ;
-   case SET_GPULOOK:  return ui_host_gpu_look() == 1 ? tr("settings.help.gpu_look_lcd")
-                           : ui_host_gpu_look() == 2 ? tr("settings.help.gpu_look_crt")
-                                                     : tr("settings.help.gpu_look_off");
+   case SET_GPULOOK:
+   {
+      static const char *const help[6] = {
+         TR_KEY("settings.help.gpu_look_off"), TR_KEY("settings.help.gpu_look_lcd"),
+         TR_KEY("settings.help.gpu_look_lcd_rgb"), TR_KEY("settings.help.gpu_look_lcd_worn"),
+         TR_KEY("settings.help.gpu_look_crt"), TR_KEY("settings.help.gpu_look_crt_soft") };
+      return tr(help[ui_host_gpu_look() % 6]);
+   }
    case SET_CRT:      return tr("settings.help.coloured_stripes_like_a_crt_tube")
 ;
    case SET_SCREEN:   return tr("settings.help.which_vita_screen_this_is_oled")
@@ -5287,9 +5292,10 @@ static ui_action screen_settings_page(unsigned edges)
          break;
       case SET_GPULOOK:
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  ui_host_gpu_look() == 1 ? tr("settings.value.gpu_lcd")
-                  : ui_host_gpu_look() == 2 ? tr("settings.value.gpu_crt")
-                                            : tr("settings.value.off"));
+                  tr(((const char *const[6]){ TR_KEY("settings.value.off"),
+                        TR_KEY("settings.value.gpu_lcd"), TR_KEY("settings.value.gpu_lcd_rgb"),
+                        TR_KEY("settings.value.gpu_lcd_worn"), TR_KEY("settings.value.gpu_crt"),
+                        TR_KEY("settings.value.gpu_crt_soft") })[ui_host_gpu_look() % 6]));
          break;
       case SET_BLEND:
       case SET_GRID:

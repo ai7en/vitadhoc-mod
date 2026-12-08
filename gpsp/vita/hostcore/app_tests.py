@@ -5214,7 +5214,7 @@ def t_gpu_look(S):
     extra = {"roms/gbadhoc-top.gba": open(rom, "rb").read()}
     conf = {"scale_gba": 1, "filter_gba": 1, "quality_gba": 0,
             "last_rom": "gbadhoc-top.gba"}
-    for name, mode in (("lcd", 1), ("crt", 2)):
+    for name, mode in (("lcd", 1), ("lcdrgb", 2), ("lcdworn", 3), ("crt", 4), ("crtsoft", 5)):
         r = S.run("gpulook_" + name, "150:shot=%s.png\n+10:quit\n" % name,
                   extra=extra, config=conf, autoboot="gbadhoc-top.gba",
                   args=("--gpu-progs",), vita_ini={"gpu_look": mode})

@@ -186,7 +186,7 @@ void vid_upscale_stats(upscale_stats_t *out);
  * (Keep full speed), else NULL. */
 const char *vid_smooth_note(void);
 /* A look drawn by the GPU when it can (video_vita.c, "the GPU looks"):
- * mode 0 off, 1 LCD, 2 CRT.  vid_gpu_look: is it the GPU's now, and the
+ * mode 0 off, 1 LCD, 2 LCD RGB, 3 LCD worn, 4 CRT, 5 CRT soft.  vid_gpu_look: is it the GPU's now, and the
  * pictures it has drawn so far. */
 void vid_set_gpu_look(int mode);
 int  vid_gpu_look(unsigned *frames);

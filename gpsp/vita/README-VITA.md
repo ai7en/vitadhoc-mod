@@ -398,7 +398,7 @@ Send back `ux0:data/RetroAdhoc/log/` (the newest file). Useful switches, in
   also `render_us` the other core's time, `copy_us`/`pages` the hand-over, `wait_us` how long
   the frame waited for the picture)
 - `fade_drop = 1` — smooth a fade's pictures at 3x instead of 2x; `0` — at 4x, as before
-- `gpu_look = 1` / `2` — the LCD / CRT look drawn by the GPU (Settings > Video > GPU look; the Settings
+- `gpu_look = 1` .. `5` — LCD / LCD RGB / LCD worn / CRT / CRT soft drawn by the GPU (Settings > Video > GPU look; the Settings
   choice is kept in `gpu-look.txt` and wins over this key). One pass at the output's size; needs
   Image quality Off and the system's shader compiler (`ur0:data/libshacccg.suprx`). The guard times the
   GPU after 60 pictures and again every 1800; two samples over 10 ms switch the look off for the session

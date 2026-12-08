@@ -16,4 +16,11 @@
  *   float4 SourceSize     width, height, 1/width, 1/height of Source
  *   float4 OutScale       xy: output pixels per source pixel; z: strength
  *                         (0..1)
+ *   float4 Params         the look's switches: x RGB sub-pixel stripes
+ *                         (LCD) / 0; y ghost echo (LCD); z edge fade
+ *                         strength; w paper background (LCD) or dither
+ *                         merge (CRT)
+ *   float4 Frame          x: the picture's first row / height; y: height /
+ *                         rows drawn -- with vTexcoord.x, the place on the
+ *                         screen, 0..1 both ways
  */

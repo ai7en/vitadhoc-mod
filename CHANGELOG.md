@@ -2,11 +2,14 @@
 
 ## Retro Adhoc (on VitAdhoc 2.0.2)
 
-- **GPU look** (Settings > Video): LCD or CRT drawn by the GPU in one pass at the output's size. LCD: lit
-  cells with a dark grid between; CRT: scanlines whose beam widens with brightness, a soft horizontal blend and an
-  RGB aperture mask. The shaders are new and original to Retro Adhoc (MIT). Needs Image quality Off and
-  `ur0:data/libshacccg.suprx`; switches itself off when the GPU takes over 10 ms a frame. Kept in `gpu-look.txt`.
-  Not yet confirmed on hardware.
+- **GPU look** (Settings > Video): five looks drawn by the GPU in one pass at the output's size.
+  **LCD**: lit cells with a dark grid between. **LCD RGB**: red, green and blue stripes inside each cell.
+  **LCD worn**: a faint trail behind moving pixels, a paper-coloured backing in the dark parts, a darker
+  screen edge. **CRT**: scanlines whose beam widens with brightness, a soft horizontal blend and an RGB
+  aperture mask. **CRT soft**: also blends neighbouring columns (the checkered colours of Mega Drive games)
+  and darkens the screen edge. The shaders are new and original to Retro Adhoc (MIT). Need Image quality Off
+  and `ur0:data/libshacccg.suprx`; the look switches itself off when the GPU takes over 10 ms a frame. Kept in
+  `gpu-look.txt`. Not yet confirmed on hardware.
 - Home: tab icons, glass plates under the status block and the key hints, larger game tiles; L / R switch
   consoles, Triangle scrapes the game; the key line says Scrape and Console.
 ## Unreleased
