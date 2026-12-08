@@ -13,6 +13,8 @@
 
 #if defined(__vita__)
 #include <dirent.h>
+#include <stdint.h>
+#include <unistd.h>
 #include <sys/stat.h>
 #include <psp2/appmgr.h>
 #include <psp2/kernel/processmgr.h>
