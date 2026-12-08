@@ -1,0 +1,41 @@
+name: Retro Adhoc build
+
+# Builds RetroAdhoc.vpk on a push to the Retro Adhoc branch (or by hand) and
+# keeps it as an artifact. The ScreenScraper developer login is not built in:
+# an artifact of a public repository can be downloaded by anyone, and the
+# login would sit in the executable. Put ss_devid and ss_devpass in vita.ini.
+
+on:
+  push:
+    branches: [feat/retro-adhoc-2.0.2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vpk:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    env:
+      VITASDK: /usr/local/vitasdk
+      PATH: /usr/local/vitasdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -q
+          apt-get install -y -q python3 git cmake make zip
+      - uses: actions/checkout@v4
+      - name: Mbed TLS for the Vita
+        run: python3 tools/online/build-mbedtls.py --target vita --work /tls
+      - name: VPK
+        run: |
+          make -C gpsp/vita -j4 vpk BIOS= VITASDK=$VITASDK \
+            MBEDTLS=/tls/mbedtls/vita GIT_VERSION=2.0.2-retro
+          ls -l gpsp/vita/RetroAdhoc.vpk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RetroAdhoc-vpk
+          path: gpsp/vita/RetroAdhoc.vpk
+          if-no-files-found: error
