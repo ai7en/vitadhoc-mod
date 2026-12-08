@@ -41,6 +41,8 @@
 #include <stddef.h>
 #include <time.h>
 
+#include "update_ver.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -79,6 +81,11 @@ int  upd_busy(void);
 /* The newer version's number ("2.1") while upd_state() == UPD_NEWER; the
  * newest remembered from an earlier day counts too. */
 const char *upd_latest(void);
+/* The newer release's package (the asset RetroAdhoc.vpk: https url, size,
+ * SHA-256) while a newer version is known: 1 = *out filled.  0 when the
+ * release lists none, or the answer predates it. */
+#define UPD_ASSET_NAME "RetroAdhoc.vpk"
+int  upd_asset_get(upd_asset *out);
 
 /* 1 = the answer of a check the player asked for (or one made in the
  * background) has just come: say it.  Once each.  *kind: UPD_*; the

@@ -233,6 +233,7 @@ hint.x_choose_o_back	{x} escolher   {o} voltar
 hint.x_export_dpad_move_choose_o	{x} exportar   DPAD mover/escolher   {o} voltar
 hint.x_host_dpad_room_number_o	{x} criar   DPAD número da sala   {o} voltar
 hint.x_host_o_back	{x} criar   {o} voltar
+hint.x_install_dpad_change_o	{x} instalar   DPAD alterar   {o} voltar
 hint.x_join_o_back	{x} entrar   {o} voltar
 hint.x_load_sq_save_tri_delete	{x} carregar   {sq} salvar   {tri} apagar   L travar   R desfazer   {o} voltar
 hint.x_look_dpad_move_l_r	{x} ver   DPAD mover   L R página   {o} voltar
@@ -1043,6 +1044,7 @@ settings.help.x_a_plain_sav_beside_the_game	X: um .sav simples ao lado do jogo (
 settings.help.x_add_a_folder_ux0_roms	{x}: adicionar uma pasta (ux0:ROMS/GBA), ou escolher uma para remover.
 settings.help.x_check_now_off_no_check	{x}: verificar agora. Desligado: só verifica se você pedir.
 settings.help.x_check_now_once_a_day	{x}: verificar agora. Uma vez por dia, pergunta ao GitHub se há um VitAdhoc mais novo.
+settings.help.x_download_and_install_the_new	X baixa e instala a nova versão e o app reinicia. Saves e configurações são mantidos.
 settings.help.x_type_a_folder_ux0_pictures	{x}: digitar uma pasta (ux0:pictures/VitAdhoc). Vazio: screenshots/.
 settings.help.your_picture_from_overlays_over_the	Sua imagem de overlays/ sobre o jogo (gba.png, gb.png, gbc.png ou o nome dele).
 settings.help.your_retroachievements_org_account	Sua conta do retroachievements.org.
@@ -1142,6 +1144,7 @@ settings.value.home	Início
 settings.value.host_or_join	criar ou entrar
 settings.value.host_saves_and_states_on	salvar estados em %s
 settings.value.in_use	Em uso
+settings.value.install_version	Instalar %s
 settings.value.just_this_game	só este jogo
 settings.value.large	Grande
 settings.value.last_played_first	recentes antes
@@ -1393,6 +1396,7 @@ toast.could_not_load_state	Não foi possível carregar o estado %d
 toast.could_not_sign_in_will_try	não foi possível entrar, tentará de novo
 toast.could_not_write_gb_override_txt	Não foi possível gravar gb_override.txt
 toast.disconnected	Desconectado
+toast.downloading_the_update	Baixando a atualização...
 toast.eight_folders_is_the_most	Oito pastas é o máximo
 toast.emulation_fault_game_was_reset	Falha de emulação - jogo reiniciado
 toast.ending_the_link	Encerrando o link...
@@ -1451,6 +1455,7 @@ toast.player_2_plays_on_the_touch	O Jogador 2 joga na tela de toque
 toast.press_the_same_button_again_to	Pressione o mesmo botão de novo para sair do RetroAchievements
 toast.print_could_not_be_saved	Não foi possível salvar a impressão
 toast.printed_saved_to_prints	Impresso: salvo em prints
+toast.retro_adhoc_was_updated	O Retro Adhoc foi atualizado
 toast.retroachievements	RetroAchievements: %s
 toast.retroachievements_does_not_know_this_version	O RetroAchievements não conhece esta versão
 toast.retroachievements_please_sign_in_again	RetroAchievements: entre de novo
@@ -1514,6 +1519,7 @@ toast.the_save_could_not_be_exported	Não foi possível exportar o save
 toast.the_second_game_s_old_save	Não foi possível fazer backup do save antigo do segundo jogo - não foi substituído
 toast.the_second_game_s_save_could	Não foi possível gravar o save do segundo jogo - o antigo foi mantido
 toast.the_second_game_s_save_could_2	Não foi possível gravar o save do segundo jogo
+toast.the_update_could_not_be_installed	Não foi possível instalar a atualização
 toast.this_is_as_far_back_as_rewind	Não dá para voltar mais
 toast.this_state_is_from_the_other_gb_core	Este estado é do outro núcleo de Game Boy
 toast.two_cart_play_uses_the_standard_gb_core	Dois cartuchos usam o núcleo Padrão de Game Boy

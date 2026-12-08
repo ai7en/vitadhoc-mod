@@ -256,3 +256,171 @@ int upd_release_parse(const char *json, size_t len, char *shown, size_t cap)
       return 0;
    return upd_ver_parse(tag, v, shown, cap);
 }
+
+/* ---- the release's package ------------------------------------------------ */
+
+static void copy_str(char *dst, size_t cap, const char *src)
+{
+   size_t n = strlen(src);
+   if (n >= cap)
+      n = cap - 1;
+   memcpy(dst, src, n);
+   dst[n] = '\0';
+}
+
+/* One asset object at r->p ('{'): name, browser_download_url, size, digest.
+ * 0 = broken JSON. */
+static int asset_object(jr *r, upd_asset *a, char *name, size_t ncap)
+{
+   char key[32], digest[96];
+   int over;
+   if (r->p >= r->end || *r->p++ != '{')
+      return 0;
+   name[0] = '\0';
+   memset(a, 0, sizeof(*a));
+   digest[0] = '\0';
+   ws(r);
+   if (r->p < r->end && *r->p == '}')
+   {
+      r->p++;
+      return 1;
+   }
+   for (;;)
+   {
+      ws(r);
+      over = 0;
+      if (!jstr(r, key, sizeof(key), &over))
+         return 0;
+      ws(r);
+      if (r->p >= r->end || *r->p++ != ':')
+         return 0;
+      ws(r);
+      if (!over && r->p < r->end && *r->p == '"' &&
+          (!strcmp(key, "name") || !strcmp(key, "browser_download_url") ||
+           !strcmp(key, "digest")))
+      {
+         char tmp[400];
+         int o2 = 0;
+         if (!jstr(r, tmp, sizeof(tmp), &o2))
+            return 0;
+         if (!o2 && !strchr(tmp, '\\'))
+         {
+            if (key[0] == 'n')
+               copy_str(name, ncap, tmp);
+            else if (key[0] == 'b')
+               copy_str(a->url, sizeof(a->url), tmp);
+            else
+               copy_str(digest, sizeof(digest), tmp);
+         }
+      }
+      else if (!over && !strcmp(key, "size") && r->p < r->end &&
+               *r->p >= '0' && *r->p <= '9')
+      {
+         unsigned long long n = 0;
+         while (r->p < r->end && *r->p >= '0' && *r->p <= '9' && n < 1000000000000ull)
+            n = n * 10 + (unsigned)(*r->p++ - '0');
+         a->size = n;
+      }
+      else if (!jskip(r, 0))
+         return 0;
+      ws(r);
+      if (r->p >= r->end)
+         return 0;
+      if (*r->p == ',')
+      {
+         r->p++;
+         continue;
+      }
+      if (*r->p == '}')
+      {
+         r->p++;
+         break;
+      }
+      return 0;
+   }
+   /* "sha256:<64 hex digits>", lower case as GitHub writes it */
+   if (!strncmp(digest, "sha256:", 7) && strlen(digest + 7) == 64)
+   {
+      int i, ok = 1;
+      for (i = 0; i < 64; i++)
+      {
+         char c = digest[7 + i];
+         if (c >= 'A' && c <= 'F')
+            c = (char)(c - 'A' + 'a');
+         if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f')))
+            ok = 0;
+         a->sha256[i] = c;
+      }
+      a->sha256[64] = '\0';
+      if (!ok)
+         a->sha256[0] = '\0';
+   }
+   return 1;
+}
+
+int upd_asset_parse(const char *json, size_t len, const char *want,
+                    upd_asset *out)
+{
+   jr r;
+   char key[32];
+   int over;
+
+   if (!json || !len || !want || !out)
+      return 0;
+   memset(out, 0, sizeof(*out));
+   r.p = json;
+   r.end = json + len;
+   ws(&r);
+   if (r.p >= r.end || *r.p++ != '{')
+      return 0;
+   for (;;)
+   {
+      ws(&r);
+      over = 0;
+      if (r.p < r.end && *r.p == '}')
+         return 0;
+      if (!jstr(&r, key, sizeof(key), &over))
+         return 0;
+      ws(&r);
+      if (r.p >= r.end || *r.p++ != ':')
+         return 0;
+      ws(&r);
+      if (!over && !strcmp(key, "assets") && r.p < r.end && *r.p == '[')
+      {
+         r.p++;
+         for (;;)
+         {
+            upd_asset a;
+            char name[96];
+            ws(&r);
+            if (r.p >= r.end)
+               return 0;
+            if (*r.p == ']')
+               break;
+            if (!asset_object(&r, &a, name, sizeof(name)))
+               return 0;
+            if (!strcmp(name, want) && !strncmp(a.url, "https://", 8) &&
+                a.size > 0 && a.sha256[0])
+            {
+               *out = a;
+               return 1;
+            }
+            ws(&r);
+            if (r.p < r.end && *r.p == ',')
+               r.p++;
+         }
+         r.p++;
+      }
+      else if (!jskip(&r, 0))
+         return 0;
+      ws(&r);
+      if (r.p >= r.end)
+         return 0;
+      if (*r.p == ',')
+      {
+         r.p++;
+         continue;
+      }
+      return 0;                       /* '}' : no such asset */
+   }
+}

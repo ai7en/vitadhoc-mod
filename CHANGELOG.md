@@ -2,6 +2,13 @@
 
 ## Retro Adhoc (on VitAdhoc 2.0.2)
 
+- **Update from inside the app** (Settings > About > Update): when the check finds a newer release, the row
+  reads "Install 2.0.3"; X downloads `RetroAdhoc.vpk` from GitHub, checks its size and SHA-256 against what
+  GitHub lists for the file, unpacks it, installs a small helper app (Retro Adhoc Updater, `RADHUPDR`) and
+  restarts into it; the helper installs the new version over the app and starts Retro Adhoc again. Saves and
+  settings stay. The helper app removes itself at the next start. The app's eboot is now **unsafe**
+  (extended permissions), which the system's package installer needs: install the VPK with unsafe homebrew
+  enabled. Not yet confirmed on hardware.
 - **GPU look** (Settings > Video): five looks drawn by the GPU in one pass at the output's size.
   **LCD**: lit cells with a dark grid between. **LCD RGB**: red, green and blue stripes inside each cell.
   **LCD worn**: a faint trail behind moving pixels, a paper-coloured backing in the dark parts, a darker

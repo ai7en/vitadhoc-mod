@@ -29,6 +29,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Mbed TLS for the Vita
         run: python3 tools/online/build-mbedtls.py --target vita --work /tls
+      - name: Libraries of the Updater (vita2d and what it links)
+        run: |
+          for p in vita2d libpng libjpeg-turbo freetype zlib bzip2; do
+            vdpm $p || true
+          done
+          ls $VITASDK/arm-vita-eabi/lib/libvita2d.a
       - name: VPK
         run: |
           make -C gpsp/vita -j4 vpk BIOS= VITASDK=$VITASDK \

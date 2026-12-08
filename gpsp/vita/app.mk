@@ -54,7 +54,7 @@ APP_SRCS      += clip_vita.c
 # "Save clip": the last ten seconds as an animated PNG (clip_export.h)
 APP_SRCS      += clip_export.c apng_write.c
 # the update check (update_check.h): asks GitHub's releases API (the HTTPS client is link.mk's)
-APP_SRCS      += update_check.c update_ver.c
+APP_SRCS      += update_check.c update_ver.c selfupdate.c selfup_pure.c
 APP_SRCS      += preview_vita.c
 APP_SRCS      += avclip_vita.c
 APP_SRCS      += menu_diag.c
@@ -108,7 +108,8 @@ APP_SRCS_VITA := plat_vita.c jit_vita.c heap_vita.c
 APP_SRCS_HOST := hostcore/plat_host.c
 APP_DEFS      := -DVITA -DRC_NO_THREADS
 APP_INCDIRS   := third_party/rcheevos/include third_party/rcheevos/src third_party/lzma
-APP_LIBS_VITA := -lSceHttp_stub -lSceSsl_stub -lSceAvPlayer_stub -lSceSysmodule_stub
+APP_LIBS_VITA := -lSceHttp_stub -lSceSsl_stub -lSceAvPlayer_stub -lSceSysmodule_stub \
+                 -lScePromoterUtil_stub -lSceAppMgr_stub
 VPK_EXTRA     :=
 
 VPK_EXTRA     += assets/gamedb.txt=gamedb.txt

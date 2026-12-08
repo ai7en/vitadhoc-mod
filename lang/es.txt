@@ -469,6 +469,7 @@ hint.x_host_dpad_room_number_o	{x} crear   DPAD n.º de sala   {o} atrás
 # context: footer in ui_psp.c, screen_host
 hint.x_host_o_back	{x} crear   {o} atrás
 # context: footer in ui_psp.c, screen_joinask
+hint.x_install_dpad_change_o	{x} instalar   DPAD cambiar   {o} atrás
 hint.x_join_o_back	{x} unirse   {o} atrás
 # context: footer in ui_psp.c, screen_state_slots
 hint.x_load_sq_save_tri_delete	{x} cargar   {sq} guardar   {tri} borrar   L fijar   R deshacer   {o} atrás
@@ -2081,6 +2082,7 @@ settings.help.x_check_now_off_no_check	{x}: buscar ya. No: sin buscar salvo que 
 # context: ui_psp.c, set_help
 settings.help.x_check_now_once_a_day	{x}: buscar ya. Una vez al día consulta si hay un VitAdhoc nuevo.
 # context: ui_psp.c, set_help
+settings.help.x_download_and_install_the_new	X descarga e instala la nueva versión y la app se reinicia. Se conservan partidas y ajustes.
 settings.help.x_type_a_folder_ux0_pictures	{x}: escribe una carpeta (ux0:pictures/VitAdhoc). Vacío: screenshots/.
 # context: help line of Overlay when it is on; overlays/ is a folder name
 settings.help.your_picture_from_overlays_over_the	Tu imagen de overlays/ sobre el juego (gba.png, gb.png, gbc.png o su nombre).
@@ -2273,6 +2275,7 @@ settings.value.host_saves_and_states_on	comparte datos en %s
 # context: value of Extra CPU core (About): the fourth core is in use
 settings.value.in_use	En uso
 # context: snprintf in ui_psp.c, screen_settings_page
+settings.value.install_version	Instalar %s
 settings.value.just_this_game	solo este
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.large	Grande
@@ -2775,6 +2778,7 @@ toast.could_not_write_gb_override_txt	No se pudo escribir gb_override.txt
 # context: osd_toast in link_vita.c, link_disconnect
 toast.disconnected	Desconectado
 # context: osd_toast in ui_psp.c, screen_settings_page
+toast.downloading_the_update	Descargando la actualización...
 toast.eight_folders_is_the_most	Ocho carpetas es el máximo
 # context: toast_now in main_vita.c, game_loop
 toast.emulation_fault_game_was_reset	Fallo de emulación: el juego se reinició
@@ -2891,6 +2895,7 @@ toast.print_could_not_be_saved	No se pudo guardar la impresión
 # context: toast_now in main_vita.c, gbprint_done
 toast.printed_saved_to_prints	Impreso: guardado en prints
 # context: toast in ra_vita.c, on_event
+toast.retro_adhoc_was_updated	Retro Adhoc se ha actualizado
 toast.retroachievements	RetroAchievements: %s
 # context: toast in ra_vita.c, game_done
 toast.retroachievements_does_not_know_this_version	RetroAchievements no conoce esta versión
@@ -3017,6 +3022,7 @@ toast.the_second_game_s_save_could	No se pudo escribir el 2.º guardado: se cons
 # context: osd_toast in local_vita.c, save_report
 toast.the_second_game_s_save_could_2	No se pudo escribir la partida del 2.º juego
 # context: toast at the oldest point of rewind
+toast.the_update_could_not_be_installed	No se pudo instalar la actualización
 toast.this_is_as_far_back_as_rewind	No se puede rebobinar más atrás
 # context: toast: a save state made with the other Game Boy core (Standard / Accurate) cannot be loaded
 toast.this_state_is_from_the_other_gb_core	Este estado es del otro núcleo de Game Boy

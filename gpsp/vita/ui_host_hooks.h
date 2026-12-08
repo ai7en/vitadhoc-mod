@@ -127,6 +127,8 @@ void        app_core4_options(void);   /* Fourth core Auto/Off changed (main_vit
  * answer is a toast (main_vita.c). */
 void        app_update_options(void);
 void        ui_host_update_now(void);
+int         ui_host_update_ready(void);          /* a newer version with a package is known */
+const char *ui_host_update_version(void);
 /* The home screen, once a frame, with the frames it has been idle for: the
  * day's check starts here (main_vita.c). */
 void        ui_host_home_idle(int idle);

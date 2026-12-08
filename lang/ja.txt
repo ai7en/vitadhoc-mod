@@ -233,6 +233,7 @@ hint.x_choose_o_back	{x} 選ぶ   {o} 戻る
 hint.x_export_dpad_move_choose_o	{x} 書き出し   DPAD 移動/選択   {o} 戻る
 hint.x_host_dpad_room_number_o	{x} ホスト   DPAD ルーム番号   {o} 戻る
 hint.x_host_o_back	{x} ホスト   {o} 戻る
+hint.x_install_dpad_change_o	{x} インストール   DPAD 変更   {o} 戻る
 hint.x_join_o_back	{x} 参加   {o} 戻る
 hint.x_load_sq_save_tri_delete	{x} ロード   {sq} セーブ   {tri} 削除   L ロック   R 元に戻す   {o} 戻る
 hint.x_look_dpad_move_l_r	{x} 見る   DPAD 移動   L R ページ   {o} 戻る
@@ -1043,6 +1044,7 @@ settings.help.x_a_plain_sav_beside_the_game	{x}: ゲームの隣に普通の.sav
 settings.help.x_add_a_folder_ux0_roms	{x}: フォルダー (ux0:ROMS/GBA) を追加、または選んで削除。
 settings.help.x_check_now_off_no_check	{x}: 今すぐ確認。オフ: 頼まない限り確認しません。
 settings.help.x_check_now_once_a_day	{x}: 今すぐ確認。1日1回GitHubで新版を確認します。
+settings.help.x_download_and_install_the_new	Xで新しいバージョンをダウンロードしてインストールし、アプリが再起動します。セーブと設定は残ります。
 settings.help.x_type_a_folder_ux0_pictures	{x}: 保存先 (例 ux0:pictures/VitAdhoc)。空欄: screenshots/
 settings.help.your_picture_from_overlays_over_the	overlays/の画像をゲームに重ねます (gba.png、gb.png、gbc.png、またはゲーム名)。
 settings.help.your_retroachievements_org_account	retroachievements.orgのアカウント。
@@ -1142,6 +1144,7 @@ settings.value.home	ホーム
 settings.value.host_or_join	ホストか参加
 settings.value.host_saves_and_states_on	%sでセーブデータとステートをホスト
 settings.value.in_use	使用中
+settings.value.install_version	%s をインストール
 settings.value.just_this_game	このゲームのみ
 settings.value.large	大
 settings.value.last_played_first	最近遊んだ順
@@ -1393,6 +1396,7 @@ toast.could_not_load_state	ステート%dをロードできませんでした
 toast.could_not_sign_in_will_try	サインインできません。再試行します
 toast.could_not_write_gb_override_txt	gb_override.txtを書き込めません
 toast.disconnected	切断しました
+toast.downloading_the_update	アップデートをダウンロード中...
 toast.eight_folders_is_the_most	フォルダーは8個までです
 toast.emulation_fault_game_was_reset	エミュレーションエラー - ゲームをリセットしました
 toast.ending_the_link	通信を終了中...
@@ -1451,6 +1455,7 @@ toast.player_2_plays_on_the_touch	プレイヤー2はタッチスクリーンで
 toast.press_the_same_button_again_to	同じボタンをもう一度押すとRetroAchievementsからサインアウト
 toast.print_could_not_be_saved	印刷を保存できませんでした
 toast.printed_saved_to_prints	印刷: prints/に保存しました
+toast.retro_adhoc_was_updated	Retro Adhoc を更新しました
 toast.retroachievements	RetroAchievements: %s
 toast.retroachievements_does_not_know_this_version	RetroAchievementsはこのバージョンを認識しません
 toast.retroachievements_please_sign_in_again	RetroAchievements: もう一度サインインしてください
@@ -1514,6 +1519,7 @@ toast.the_save_could_not_be_exported	セーブデータを書き出せません�
 toast.the_second_game_s_old_save	2つ目のゲームの元のセーブデータをバックアップできず、置き換えていません
 toast.the_second_game_s_save_could	2つ目のゲームのセーブデータを書き込めず、元のものを残しました
 toast.the_second_game_s_save_could_2	2つ目のゲームのセーブデータを書き込めませんでした
+toast.the_update_could_not_be_installed	アップデートをインストールできませんでした
 toast.this_is_as_far_back_as_rewind	これ以上は巻き戻せません
 toast.this_state_is_from_the_other_gb_core	別のGame Boyコアのステートです
 toast.two_cart_play_uses_the_standard_gb_core	2本のカートリッジでは標準のコアを使います

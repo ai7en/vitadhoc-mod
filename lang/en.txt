@@ -469,6 +469,7 @@ hint.x_host_dpad_room_number_o	{x} host   DPAD room number   {o} back
 # context: footer in ui_psp.c, screen_host
 hint.x_host_o_back	{x} host   {o} back
 # context: footer in ui_psp.c, screen_joinask
+hint.x_install_dpad_change_o	{x} install   DPAD change   {o} back
 hint.x_join_o_back	{x} join   {o} back
 # context: footer in ui_psp.c, screen_state_slots
 hint.x_load_sq_save_tri_delete	{x} load   {sq} save   {tri} delete   L lock   R undo   {o} back
@@ -2083,6 +2084,7 @@ settings.help.x_check_now_off_no_check	{x}: check now. Off: no check unless you 
 # context: ui_psp.c, set_help
 settings.help.x_check_now_once_a_day	{x}: check now. Once a day it asks GitHub if a newer Retro Adhoc is out.
 # context: ui_psp.c, set_help
+settings.help.x_download_and_install_the_new	X downloads and installs the new version, then the app restarts. Saves and settings stay.
 settings.help.x_type_a_folder_ux0_pictures	{x}: type a folder (ux0:pictures/RetroAdhoc). Empty: screenshots/.
 # context: help line of Overlay when it is on; overlays/ is a folder name
 settings.help.your_picture_from_overlays_over_the	Your picture from overlays/ over the game (gba.png, gb.png, gbc.png or its name).
@@ -2275,6 +2277,7 @@ settings.value.host_saves_and_states_on	host saves and states on %s
 # context: value of Extra CPU core (About): the fourth core is in use
 settings.value.in_use	In use
 # context: snprintf in ui_psp.c, screen_settings_page
+settings.value.install_version	Install %s
 settings.value.just_this_game	just this game
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.large	Large
@@ -2777,6 +2780,7 @@ toast.could_not_write_gb_override_txt	Could not write gb_override.txt
 # context: osd_toast in link_vita.c, link_disconnect
 toast.disconnected	Disconnected
 # context: osd_toast in ui_psp.c, screen_settings_page
+toast.downloading_the_update	Downloading the update...
 toast.eight_folders_is_the_most	Eight folders is the most
 # context: toast_now in main_vita.c, game_loop
 toast.emulation_fault_game_was_reset	Emulation fault - game was reset
@@ -2893,6 +2897,7 @@ toast.print_could_not_be_saved	Print could not be saved
 # context: toast_now in main_vita.c, gbprint_done
 toast.printed_saved_to_prints	Printed: saved to prints
 # context: toast in ra_vita.c, on_event
+toast.retro_adhoc_was_updated	Retro Adhoc was updated
 toast.retroachievements	RetroAchievements: %s
 # context: toast in ra_vita.c, game_done
 toast.retroachievements_does_not_know_this_version	RetroAchievements does not know this version
@@ -3019,6 +3024,7 @@ toast.the_second_game_s_save_could	The second game's save could not be written -
 # context: osd_toast in local_vita.c, save_report
 toast.the_second_game_s_save_could_2	The second game's save could not be written
 # context: toast at the oldest point of rewind
+toast.the_update_could_not_be_installed	The update could not be installed
 toast.this_is_as_far_back_as_rewind	This is as far back as rewind goes
 # context: toast: a save state made with the other Game Boy core (Standard / Accurate) cannot be loaded
 toast.this_state_is_from_the_other_gb_core	This state is from the other Game Boy core

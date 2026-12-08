@@ -135,6 +135,7 @@
 #include "nethttps/np_https.h"
 #endif
 #include "update_check.h"
+#include "selfupdate.h"
 #include "clip_export.h"
 #include "online_vita.h"    /* ONLINE_APP_VERSION: the app's version */
 #include "ss_client.h"
@@ -3759,6 +3760,16 @@ static void update_say(int home)
       fe_evt("update_toast by_hand=1 text=\"%s\"", text);
       osd_toast("%s", text);
    }
+   {
+      int ok;
+      char rep[96];
+      if (home && su_take_result(&ok, rep, sizeof(rep)))
+      {
+         osd_toast("%s", ok ? tr("toast.retro_adhoc_was_updated")
+                            : tr("toast.the_update_could_not_be_installed"));
+         return;
+      }
+   }
    if (home && upd_take_notice(text, sizeof(text), 0))
    {
       fe_evt("update_toast by_hand=0 text=\"%s\"", text);
@@ -3772,8 +3783,33 @@ void app_update_options(void)
    fe_evt("update_check daily=%d", g_pcfg.update_check);
 }
 
+int ui_host_update_ready(void)
+{
+   upd_asset a;
+   return upd_state() == UPD_NEWER && upd_asset_get(&a);
+}
+
+const char *ui_host_update_version(void)
+{
+   return upd_latest();
+}
+
 void ui_host_update_now(void)
 {
+   upd_asset a;
+   if (su_state() == SU_DOWNLOAD || su_state() == SU_PREPARE)
+   {
+      osd_toast(tr("toast.downloading_the_update"));
+      return;
+   }
+   if (upd_state() == UPD_NEWER && upd_asset_get(&a))
+   {
+      if (su_begin(&a, upd_latest()) == 0)
+         osd_toast(tr("toast.downloading_the_update"));
+      else
+         osd_toast(tr("toast.the_update_could_not_be_installed"));
+      return;
+   }
    if (upd_busy())
       osd_toast(tr("toast.already_checking_for_updates"));
    else if (upd_check_now((time_t)plat_wallclock()) != 0)
@@ -4831,6 +4867,17 @@ static void modal_tick(void)
    ra_pump();                   /* the server's answers, in the menus too */
    upd_poll(0, (time_t)plat_wallclock());   /* collects; starts nothing here */
    update_say(0);
+   if (su_poll())
+   {
+      if (su_state() == SU_READY)
+      {
+         /* the Updater is installed: this process ends and starts it (su_launch at exit) */
+         fe_evt("selfupdate ready: leaving to start the updater");
+         g_running = 0;
+      }
+      else
+         osd_toast(tr("toast.the_update_could_not_be_installed"));
+   }
    clip_export_service();
    if (plat_quit_requested())
       g_running = 0;
@@ -8202,6 +8249,7 @@ int main(int argc, char **argv)
       fe_evt("vita_ini link bound=%d hits=%u", bound, fe_ini_doc_hits() - hits0);
    }
    art_start();
+   su_init(g_app_root);
    update_begin();
 
    while (g_running)
@@ -8541,6 +8589,7 @@ int main(int argc, char **argv)
    fe_evt("exit ok");
    if (!menu_log_stop()) plat_exit(1); /* do not close a live writer's FILE */
    fe_evt_close();
+   su_launch();                  /* an update is ready: start the Updater (no return) */
    plat_exit(0);
    return 0;
 }

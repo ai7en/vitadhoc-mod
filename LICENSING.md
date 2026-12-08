@@ -188,3 +188,12 @@ notice could not be combined with Gambatte, was removed from the main app in
 in `snes/vita/Makefile` and `md/vita/Makefile` enforce separation between GPL
 and non-commercial binaries. Neither the root license nor individual source
 headers have been replaced with a blanket GPL-3.0 declaration.
+
+## Retro Adhoc Updater (`updater/`)
+
+The in-app update installs the new version through a separate small program, **Retro Adhoc Updater**
+(`RADHUPDR`), licensed **GPL-3.0-or-later** (`updater/LICENSE`). It is adapted from Pocket Shelf Updater
+(fthdgn), which uses code from VitaShell (TheFloW, GPL-3.0) and `sha1.c` (Brad Conte, public domain). It is a
+separate executable in its own package, started by Retro Adhoc through the system, and shares no code or
+address space with the GPL-2.0-only Gambatte core. The VPK carries its package as `updater/` and the source is
+in this repository. This is the maintainers' reading, not legal advice.

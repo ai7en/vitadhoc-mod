@@ -37,8 +37,11 @@
 #                        12 is vita-mksfoex's own default; it is passed
 #                        explicitly so the SFO does not change with the
 #                        toolchain.  The heap fits either way (heap_vita.c).
-#   UNSAFE=1             an "unsafe" eboot (extended permissions).  Nothing
-#                        here needs it; a kernel-plugin feature would.
+#   UNSAFE=1             an "unsafe" eboot (extended permissions); the default
+#                        in Retro Adhoc: Settings > About > Update installs the
+#                        new package with the system's package installer, which
+#                        only an unsafe app may call (updater/).  UNSAFE=0
+#                        builds a safe one without the in-app update.
 #   EXTRA_CFLAGS=...     one-off core defines
 #   SS_DEVID=... SS_DEVPASS=...   the ScreenScraper developer login, built in
 #                        (never committed; see ss_client.h)
@@ -80,7 +83,7 @@ CORE_VERSION ?= $(VERSION)+4.5.0fixes
 TITLE    ?= Retro Adhoc
 TITLE_ID ?= RADH00001
 VITA_ATTRIBUTE2 ?= 12
-UNSAFE   ?= 0
+UNSAFE   ?= 1
 
 GP := ..
 B  := build/vita
@@ -202,6 +205,22 @@ VPK_EXTRA += $(BIOS)=gba_bios.bin
 endif
 DIST_NOTICES := $(wildcard ../../licenses/*) $(wildcard ../../notices/*)
 VPK_EXTRA += $(foreach f,$(DIST_NOTICES),$(f)=$(patsubst ../../%,%,$(f)))
+# ---- Retro Adhoc Updater (the in-app update) --------------------------------
+# updater/ is a SEPARATE PROGRAM (GPL-3.0, own bubble RADHUPDR): the system's
+# package installer replaces ux0:app/RADH00001, which the running app is
+# mounted from, so the app installs the updater, starts it, and the updater
+# installs the new package.  The VPK carries the updater's package as
+# updater/ (selfupdate.c copies it to the data folder and installs it).
+UPD_PKG   := ../../.build/updater-pkg
+UPD_FILES := eboot.bin sce_sys/param.sfo sce_sys/icon0.png \
+             sce_sys/package/head.bin LICENSE.txt
+VPK_EXTRA += $(foreach f,$(UPD_FILES),$(UPD_PKG)/$(f)=updater/$(f))
+$(UPD_PKG)/eboot.bin: $(wildcard ../../updater/*.c ../../updater/*.h \
+                      ../../updater/Makefile ../../updater/head.bin \
+                      ../../tools/updater/layout.py) sce_sys/icon0.png
+	PATH="$(VITASDK)/bin:$$PATH" VITASDK="$(VITASDK)" $(MAKE) -C ../../updater
+	python3 ../../tools/updater/layout.py ../../.build/updater $(UPD_PKG) sce_sys/icon0.png
+$(addprefix $(UPD_PKG)/,$(filter-out eboot.bin,$(UPD_FILES))): $(UPD_PKG)/eboot.bin ;
 # ---- SNES (VitAdhoc 1.3) ---------------------------------------------------
 # snes.bin is a SEPARATE PROGRAM (../../snes: Snes9x core, own MIT frontend)
 # launched by VitAdhoc through plat_exec_program.  It is built by its own
@@ -327,8 +346,8 @@ $(VELF): $(ELF) $(B)/elfpad.o
 	@sed -n 's/.*(\(Sce[A-Za-z0-9_]*\)) target_nid=[0-9A-Fa-fx]* (\(.*\))/\1 \2/p' \
 	  $(B)/elf-create.log | sort > $(B)/imports.txt
 
-# Safe: no extended permissions (the app only touches ux0:data/ and public
-# APIs).  -c compresses the SELF.
+# Unsafe (UNSAFE=1, the default): extended permissions, for the in-app update.
+# UNSAFE=0 gives a safe one: no extended permissions.  -c compresses the SELF.
 $(SELF): $(VELF)
 	$(VITASDK)/bin/vita-make-fself $(if $(filter 1,$(UNSAFE)),,-s) -c $< $@
 

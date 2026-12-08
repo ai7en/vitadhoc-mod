@@ -233,6 +233,7 @@ hint.x_choose_o_back	{x} 选择   {o} 返回
 hint.x_export_dpad_move_choose_o	{x} 导出   DPAD 移动/选择   {o} 返回
 hint.x_host_dpad_room_number_o	{x} 创建   DPAD 房间号   {o} 返回
 hint.x_host_o_back	{x} 创建   {o} 返回
+hint.x_install_dpad_change_o	{x} 安装   DPAD 更改   {o} 返回
 hint.x_join_o_back	{x} 加入   {o} 返回
 hint.x_load_sq_save_tri_delete	{x} 读取   {sq} 保存   {tri} 删除   L 锁定   R 撤销   {o} 返回
 hint.x_look_dpad_move_l_r	{x} 查看   DPAD 移动   L R 翻页   {o} 返回
@@ -1043,6 +1044,7 @@ settings.help.x_a_plain_sav_beside_the_game	X：在游戏旁放一个普通 .sav
 settings.help.x_add_a_folder_ux0_roms	{x}：添加文件夹（ux0:ROMS/GBA），或选一个来移除。
 settings.help.x_check_now_off_no_check	{x}：立即检查。关：除非你要求，否则不检查。
 settings.help.x_check_now_once_a_day	{x}：立即检查。每天会询问一次 GitHub 是否有新版 VitAdhoc。
+settings.help.x_download_and_install_the_new	按 X 下载并安装新版本，然后应用会重新启动。存档和设置会保留。
 settings.help.x_type_a_folder_ux0_pictures	{x}：输入文件夹（ux0:pictures/VitAdhoc）。留空：screenshots/。
 settings.help.your_picture_from_overlays_over_the	将 overlays/ 中你的图片叠在游戏上（gba.png、gb.png、gbc.png 或游戏名）。
 settings.help.your_retroachievements_org_account	你的 retroachievements.org 账号。
@@ -1142,6 +1144,7 @@ settings.value.home	主屏幕
 settings.value.host_or_join	创建或加入
 settings.value.host_saves_and_states_on	在 %s 上共享存档和即时存档
 settings.value.in_use	使用中
+settings.value.install_version	安装 %s
 settings.value.just_this_game	仅此游戏
 settings.value.large	大
 settings.value.last_played_first	最近玩的在前
@@ -1393,6 +1396,7 @@ toast.could_not_load_state	无法读取即时存档 %d
 toast.could_not_sign_in_will_try	无法登录，稍后会重试
 toast.could_not_write_gb_override_txt	无法写入 gb_override.txt
 toast.disconnected	已断开连接
+toast.downloading_the_update	正在下载更新...
 toast.eight_folders_is_the_most	最多八个文件夹
 toast.emulation_fault_game_was_reset	模拟出错 - 游戏已重置
 toast.ending_the_link	正在结束联机...
@@ -1451,6 +1455,7 @@ toast.player_2_plays_on_the_touch	玩家 2 使用触摸屏游玩
 toast.press_the_same_button_again_to	再按一次同一按键可退出 RetroAchievements 账号
 toast.print_could_not_be_saved	无法保存打印内容
 toast.printed_saved_to_prints	已打印：保存到 prints
+toast.retro_adhoc_was_updated	Retro Adhoc 已更新
 toast.retroachievements	RetroAchievements：%s
 toast.retroachievements_does_not_know_this_version	RetroAchievements 不认识此版本
 toast.retroachievements_please_sign_in_again	RetroAchievements：请重新登录
@@ -1514,6 +1519,7 @@ toast.the_save_could_not_be_exported	无法导出存档
 toast.the_second_game_s_old_save	无法备份第二个游戏的旧存档，未替换
 toast.the_second_game_s_save_could	无法写入第二个游戏的存档，旧存档已保留
 toast.the_second_game_s_save_could_2	无法写入第二个游戏的存档
+toast.the_update_could_not_be_installed	无法安装更新
 toast.this_is_as_far_back_as_rewind	已倒带到最早位置
 toast.this_state_is_from_the_other_gb_core	此即时存档属于另一个 Game Boy 核心
 toast.two_cart_play_uses_the_standard_gb_core	双卡带游玩使用标准 Game Boy 核心

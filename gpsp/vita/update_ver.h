@@ -34,6 +34,19 @@ int upd_ver_newer(const char *tag, const char *mine);
  * long). */
 int upd_release_parse(const char *json, size_t len, char *shown, size_t cap);
 
+/* The release's package: the asset named `want` ("RetroAdhoc.vpk") of the same
+ * answer.  Needs the https:// download url, the size and GitHub's digest
+ * ("sha256:<64 hex>", which is what the download is checked against).
+ * 1 = *out filled; 0 = no such asset, or it lacks one of the three. */
+typedef struct
+{
+   char url[400];
+   unsigned long long size;
+   char sha256[65];                 /* lower-case hex */
+} upd_asset;
+int upd_asset_parse(const char *json, size_t len, const char *want,
+                    upd_asset *out);
+
 #ifdef __cplusplus
 }
 #endif

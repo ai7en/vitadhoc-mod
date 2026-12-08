@@ -36,6 +36,7 @@ static struct
    int result_pending, result_kind, result_hand;
    int noticed;                         /* the home screen has said it        */
    int said_busy;
+   upd_asset asset;                     /* the newer release's package (url "" = none known) */
 } U;
 
 /* ---- update.txt: checked=<seconds>, latest=<version>, announced=<version> -- */
@@ -43,10 +44,11 @@ static struct
 static void load(void)
 {
    FILE *f;
-   char line[80];
+   char line[480];
    U.last = 0;
    U.latest[0] = '\0';
    U.announced[0] = '\0';
+   memset(&U.asset, 0, sizeof(U.asset));
    f = fopen(U.path, "r");
    if (!f)
       return;
@@ -61,12 +63,21 @@ static void load(void)
          snprintf(U.latest, sizeof(U.latest), "%.23s", line + 7);
       else if (!strncmp(line, "announced=", 10))
          snprintf(U.announced, sizeof(U.announced), "%.23s", line + 10);
+      else if (!strncmp(line, "asset=", 6))
+         snprintf(U.asset.url, sizeof(U.asset.url), "%.399s", line + 6);
+      else if (!strncmp(line, "assetsize=", 10))
+         U.asset.size = strtoull(line + 10, NULL, 10);
+      else if (!strncmp(line, "assetsha=", 9))
+         snprintf(U.asset.sha256, sizeof(U.asset.sha256), "%.64s", line + 9);
    }
    fclose(f);
    /* what is remembered counts only while it is newer than this app (the
     * player may have installed it since) */
    if (U.latest[0] && !upd_ver_newer(U.latest, U.version))
       U.latest[0] = '\0';
+   if (!U.latest[0] || strncmp(U.asset.url, "https://", 8) || !U.asset.size ||
+       strlen(U.asset.sha256) != 64)
+      memset(&U.asset, 0, sizeof(U.asset));
 }
 
 static void save(void)
@@ -84,6 +95,9 @@ static void save(void)
    fprintf(f, "checked=%lld\nlatest=%s\n", (long long)U.last, U.latest);
    if (U.announced[0])
       fprintf(f, "announced=%s\n", U.announced);
+   if (U.latest[0] && U.asset.url[0])
+      fprintf(f, "asset=%s\nassetsize=%llu\nassetsha=%s\n", U.asset.url,
+              U.asset.size, U.asset.sha256);
    wr_err = ferror(f);
    if (fclose(f) != 0 || wr_err)
    {
@@ -126,6 +140,14 @@ int  upd_daily(void) { return U.daily; }
 int  upd_state(void) { return U.state; }
 int  upd_busy(void) { return U.h != 0; }
 const char *upd_latest(void) { return U.latest; }
+int  upd_asset_get(upd_asset *out)
+{
+   if (!U.latest[0] || !U.asset.url[0])
+      return 0;
+   if (out)
+      *out = U.asset;
+   return 1;
+}
 
 void upd_notice_text(const char *shown, char *out, size_t cap)
 {
@@ -228,7 +250,10 @@ static void finish(int kind, const char *shown, time_t now)
          snprintf(U.announced, sizeof(U.announced), "%s", U.latest);
    }
    else if (kind == UPD_CURRENT)
+   {
       U.latest[0] = '\0';
+      memset(&U.asset, 0, sizeof(U.asset));
+   }
    else if (kind == UPD_FAILED && !U.by_hand && UPD_DAY_S > 3600)
       U.last = now > (time_t)(UPD_DAY_S - 3600) ? now - UPD_DAY_S + 3600 : 0;
    /* a failed try does not forget a newer version learnt before */
@@ -282,7 +307,12 @@ static void collect(time_t now)
    }
    else if (upd_ver_newer(shown, U.version))
    {
-      fe_evt("update_check newer latest=%s mine=%s", shown, U.version);
+      upd_asset as;
+      if (!upd_asset_parse((const char *)r.body, r.body_len, UPD_ASSET_NAME, &as))
+         memset(&as, 0, sizeof(as));
+      U.asset = as;
+      fe_evt("update_check newer latest=%s mine=%s package=%d", shown, U.version,
+             as.url[0] != '\0');
       finish(UPD_NEWER, shown, now);
    }
    else

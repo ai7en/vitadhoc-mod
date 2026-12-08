@@ -144,11 +144,39 @@ static void test_release(void)
    }
 }
 
+static void test_asset(void)
+{
+   static const char hex[] = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+   char j[1200];
+   upd_asset a;
+   snprintf(j, sizeof(j),
+      "{\"tag_name\":\"v2.1\",\"author\":{\"name\":\"RetroAdhoc.vpk\"},"
+      "\"assets\":[{\"name\":\"notes.txt\",\"size\":5,\"browser_download_url\":\"https://x/n\"},"
+      "{\"url\":\"https://api/1\",\"name\":\"RetroAdhoc.vpk\",\"size\":12345678,"
+      "\"digest\":\"sha256:%s\",\"browser_download_url\":\"https://github.com/a/b/releases/download/v2.1/RetroAdhoc.vpk\"}]}", hex);
+   CHECK(upd_asset_parse(j, strlen(j), "RetroAdhoc.vpk", &a));
+   CHECK(a.size == 12345678ull && !strcmp(a.sha256, hex));
+   CHECK(!strcmp(a.url, "https://github.com/a/b/releases/download/v2.1/RetroAdhoc.vpk"));
+   CHECK(!upd_asset_parse(j, strlen(j), "Other.vpk", &a));
+   /* no digest, http url, no assets, junk */
+   {
+      char k[400];
+      snprintf(k, sizeof(k), "{\"assets\":[{\"name\":\"RetroAdhoc.vpk\",\"size\":9,\"browser_download_url\":\"https://x/y\"}]}");
+      CHECK(!upd_asset_parse(k, strlen(k), "RetroAdhoc.vpk", &a));
+      snprintf(k, sizeof(k), "{\"assets\":[{\"name\":\"RetroAdhoc.vpk\",\"size\":9,\"digest\":\"sha256:%s\",\"browser_download_url\":\"http://x/y\"}]}", hex);
+      CHECK(!upd_asset_parse(k, strlen(k), "RetroAdhoc.vpk", &a));
+   }
+   CHECK(!upd_asset_parse("{\"assets\":[]}", 14, "RetroAdhoc.vpk", &a));
+   CHECK(!upd_asset_parse("{\"assets\":[{", 13, "RetroAdhoc.vpk", &a));
+   CHECK(!upd_asset_parse(NULL, 3, "x", &a));
+}
+
 int main(void)
 {
    test_parse();
    test_order();
    test_release();
+   test_asset();
    printf("test_update_ver: %s (%d checks, %d failed)\n", bad ? "FAILED" : "OK",
           checks, bad);
    return bad ? 1 : 0;

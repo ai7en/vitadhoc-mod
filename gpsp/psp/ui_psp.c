@@ -4489,7 +4489,9 @@ static const char *set_help(int id)
                              : tr("settings.help.every_frame_when_it_can_be")
 ;
    case SET_ABOUT_UPDATE:
-      return g_pcfg.update_check
+      return ui_host_update_ready()
+         ? tr("settings.help.x_download_and_install_the_new")
+         : g_pcfg.update_check
          ? tr("settings.help.x_check_now_once_a_day")
          : tr("settings.help.x_check_now_off_no_check");
    case SET_ABOUT_CORE4:
@@ -5354,9 +5356,16 @@ static ui_action screen_settings_page(unsigned edges)
                   g_export_dest ? tr("settings.value.plain_sav") : tr("settings.value.for_retroarch"));
          break;
       case SET_ABOUT_UPDATE:
+      {
+         static char upd_val[48];
+         if (ui_host_update_ready())
+            snprintf(upd_val, sizeof(upd_val), tr("settings.value.install_version"),
+                     ui_host_update_version());
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.update_check ? tr("settings.value.daily") : tr("settings.value.off"));
+                  ui_host_update_ready() ? upd_val
+                  : g_pcfg.update_check ? tr("settings.value.daily") : tr("settings.value.off"));
          break;
+      }
       case SET_ABOUT_CORE4:
          /* "in use", "not available" or "off" (core4_status, handoff_glue.h) */
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label), ui_host_core4_status());
@@ -5750,7 +5759,8 @@ static ui_action screen_settings_page(unsigned edges)
           : g_cursor == SET_COVERPIC
           ? tr("hint.x_open_dpad_move_o_back")
           : g_cursor == SET_ABOUT_UPDATE
-          ? tr("hint.x_check_now_dpad_change_o")
+          ? (ui_host_update_ready() ? tr("hint.x_install_dpad_change_o")
+                                    : tr("hint.x_check_now_dpad_change_o"))
           : tr("hint.x_change_dpad_move_change_o"));
 #else
    if (g_cursor == SET_FASTLINK)
