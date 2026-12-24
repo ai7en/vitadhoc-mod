@@ -8,6 +8,7 @@ name: Retro Adhoc build
 on:
   push:
     branches: [feat/retro-adhoc-2.0.2]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:
@@ -45,3 +46,29 @@ jobs:
           name: RetroAdhoc-vpk
           path: gpsp/vita/RetroAdhoc.vpk
           if-no-files-found: error
+
+  # A tag v<RADH_VERSION> makes a DRAFT release with the VPK. A draft is not
+  # seen by the in-app update check; publishing it on GitHub is by hand.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: vpk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: RetroAdhoc-vpk
+          path: out
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          want="v$(sed -n 's/^#define RADH_VERSION "\(.*\)"$/\1/p' gpsp/vita/radh_version.h)"
+          if [ "$TAG" != "$want" ]; then
+            echo "tag $TAG, but radh_version.h says $want"; exit 1
+          fi
+          gh release create "$TAG" out/RetroAdhoc.vpk --draft --verify-tag \
+            --title "Retro Adhoc ${TAG#v}" --notes-file "release-notes-retro-${TAG#v}.md"

@@ -1,3 +1,13 @@
+# Retro Adhoc
+
+A fork of [VitAdhoc](https://github.com/CBOC-Vita-Lab/vitadhoc) for PS Vita / PS TV with in-app updates, GPU LCD and CRT looks and a reworked home screen. It installs beside VitAdhoc (`RADH00001`, data in `ux0:data/RetroAdhoc`) and needs unsafe homebrew enabled.
+
+**[Releases](https://github.com/ai7en/vitadhoc-mod/releases)** · [What's new](CHANGELOG.md) · [Licensing](LICENSING.md)
+
+The rest of this page is VitAdhoc's own; its download links give VitAdhoc, not Retro Adhoc.
+
+---
+
 <div align="center">
 
 <img src="gpsp/vita/sce_sys/icon0.png" alt="VitAdhoc icon" width="88" height="88" />
