@@ -1,5 +1,34 @@
 # Performance
 
+## 2.0.4 Real PS Vita Hardware Results
+
+Measured on 2026-12-02 on a physical PS Vita (494–498 MHz, fresh default settings, `L0/5` `3x xBRZ` + Wide View + Rewind) comparing VitAdhoc `2.0.4` vs `2.0.3` across both 4-core Auto and forced stock 3-core (`core4=0`) configurations.
+
+| Measurement | Before (`2.0.3`) | After (`2.0.4`) | Notes |
+| --- | --- | --- | --- |
+| **GBA:** *Pokémon Unbound* Battle (4-core steady) | `pace=half` (30 fps for 18 s), `cpu 8.65 / 13.99 ms`, `tot 10.14 / 15.58 ms`, `~58,500` SMC traps / 600f | **Locked `59.94 / 59.94 fps` (`skipped=0`)**, **`cpu 4.70 / 6.24 ms` (-45.7% avg / -55.4% peak)**, `tot 6.30 / 7.83 ms`, **`3,105` SMC traps / 600f (18.8× fewer)** | RAM conditional backward-branch split in `scan_block` + RAM-only `adc_clear_ram()` + scheduled ARMv7 store stubs; 100% bit-identical audio (`crc=10e3195a`) |
+| **GBA:** *Pokémon Unbound* Live Attacks (4-core, `L0/5` `3x xBRZ`) | Battle dips & `LookGovernor` step-downs | **Locked `59.94 fps` (`skipped=0`)**, `L0/5` held **20/20 s (`down=0`)**, `cpu 5.21 / 6.86 ms`, `xBRZ 0.52 ms` avg, `late=0/0/0`, `under=0` | Stack-buffered write-only NEON `CopyBlockN` + 0-LUT NEON YCbCr `xbrz_dist=2` + `pk_neon_memops` |
+| **GBA:** *Pokémon Unbound* Live Attacks (stock 3-core `core4=0`, `L0/5` `3x xBRZ`) | Stepped down **`L0 -> L5` (`down=4`)** under battle load | **Locked `59.94 fps` (`skipped=0`)**, `L0/5` held **20/20 s (`down=0`)**, `cpu 5.21 / 6.86 ms`, `xBRZ 0.62 ms` avg, `late=0/0/0`, `under=0` | Full `3x xBRZ` quality sustained even on stock 3-core Vitas |
+| **GBA:** *Pokémon Monomyth v1.2* (4-core & stock 3-core, `L0/5` `3x xBRZ`) | `59.94 fps`, `filt` peak `0.97` | **Locked `59.93 fps` (`skipped=0`)**, `L0/5` held **20/20 s (`down=0`)**, **`filt` peak `0.69` (-28.9%)**, `cpu 1.76–1.82 ms`, `under=0` | Preserves full `agb-emu-test` `#38` & `#16` accuracy with 29% lower peak upscaler load |
+| **xBRZ Upscaler:** NEON 0-LUT (`xbrz_dist=2`) vs 2.2 MiB LUT (`xbrz_dist=0`) | Cold `blt` spike `193.1 ms`, `prep_us 759 µs`, `under=1`, 2.2 MiB LUT RAM | **Cold `blt` spike `106.7 ms` (-45%)**, **`prep_us 606 µs` (-20%)**, **`under=0`**, **-2.2 MiB RAM** | Applies across GBA, GB/GBC, NES, and WonderSwan in `eboot.bin`; overrideable via `vita.ini` |
+
+---
+
+## 2.0.3 Real PS Vita Hardware Results
+
+Measured on 2026-12-01 on a physical PS Vita (496–498 MHz, 4-core Auto, fresh default settings) running VitAdhoc `2.0.3` vs `2.0.2`.
+
+| Measurement | Before (`2.0.2`) | After (`2.0.3`) | Notes |
+| --- | --- | --- | --- |
+| **GBA:** *Pokémon Monomyth v1.2* (unmodified 32 MiB ROM) | Blocked on boot (`"YOUR EMULATOR IS INCOMPATIBLE!"`) | **Locked 59.94 fps** (`4.42 ms` avg frame, `emu=0.21–0.49`, `L0/5` max quality, **0 underruns**, `flash128` save) | Genuine ARM7TDMI 3-stage pipeline prefetch (`smc_write_flush`) + sub-slice live timer prescaler readback (`REG_IO_CYC`); zero game-specific hacks |
+| **Mega Drive PAL 50 Hz:** *Addams Family Values* | `40.3 fps` drop, `pace=half`, `13.95 ms/pic`, `waits=50` | **Locked 59.5–60.0 fps** (`avg 59.9`, `0`s `pace=half`, `max 6.86 ms/pic`, `ur=0/0`, `trim=0`, `base=1.0000`) | Synchronized `PalSmooth` + separate PAL `LookSecond` emu/draw budgets |
+| **Mega Drive Heavy NTSC:** *Adventures of Batman & Robin* | `26.94 ms/pic`, `waits=35`, `avg 50.0 fps` | **`7.50 ms/pic` (3.6× faster)**, `waits=18`, `avg 54.7 fps` -> locked `59.9–60.0 fps`, `ur=0/0`, `trim=0` | `LookGovernor` steps off xBR 2 s faster with clean audio |
+| **SNES SA-1:** *Kirby's Dream Land 3* | `min_base=0.8094` (-18.6% pitch), `trim=1`, `14/17s` pitch-stuck | **`trim=0` (0 chops)**, steady `base=1.0000`, `quick response: off`, `496 MHz` aligned probe | `audio_pace` `slow_` fill hysteresis + `SpeedMeter` settling + raised `prime_ms` cap |
+| **WonderSwan:** Heavy mono stress (`vad202-heavy-mono.ws`) | `capture_us` `6.42 ms` avg / `7.47 ms` peak, `emu=0.61`, `late=5`, `repeated=7`, `dropped=3` | **`capture_us` `1.71 ms` avg / `2.17 ms` peak (3.75× faster)**, **`emu=0.44` (-28% CPU)**, **`late=0`, `repeated=0`, `dropped=0`, `under=0`**, locked **60 fps** | Rewind state trim + Beetle WonderSwan hot-path improvements |
+| **Library scan:** Cold vs. warm boot (`rommeta_v1.bin`) | Re-reads archive/ROM headers every cold boot | **100% warm cache hits** (`hits=5 misses=0`, `4169 -> 2844 ms` on `ux0:`; eliminates repeat `uma0:` header I/O) | Atomic `cache/rommeta_v1.bin` with real Vita `sce_st_mtime` raw UTC invalidation |
+
+---
+
 ## 2.0.2 Real PS Vita Hardware Results
 
 Measured on 2026-11-28 on a physical PS Vita running VitAdhoc `2.0.2` in both 4-core Auto and forced 3-core (`core4=0`) configurations.

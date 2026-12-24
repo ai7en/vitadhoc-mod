@@ -1,9 +1,9 @@
 # What's New
 
-## Retro Adhoc (on VitAdhoc 2.0.2)
+## Retro Adhoc (on VitAdhoc 2.0.4)
 
 - **Update from inside the app** (Settings > About > Update): when the check finds a newer release, the row
-  reads "Install 2.0.3"; X downloads `RetroAdhoc.vpk` from GitHub, checks its size and SHA-256 against what
+  reads "Install 2.0.5"; X downloads `RetroAdhoc.vpk` from GitHub, checks its size and SHA-256 against what
   GitHub lists for the file, unpacks it, installs a small helper app (Retro Adhoc Updater, `RADHUPDR`) and
   restarts into it; the helper installs the new version over the app and starts Retro Adhoc again. Saves and
   settings stay. The helper app removes itself at the next start. The app's eboot is now **unsafe**
@@ -75,6 +75,113 @@ Retro Adhoc is VitAdhoc 2.0.2 under its own bubble (`RADH00001`) and data folder
   It applies to the main app and to the SNES and Sega players (`ra_offline.c`).
   Leaderboard entries are not sent while the mode is on.
 - **Update check** asks `ai7en/vitadhoc-mod` instead of VitAdhoc's releases.
+
+## Version 2.0.4 — 2026-12-02
+
+App-wide PS Vita performance update verified on physical hardware in both 4-core
+and stock 3-core modes, eliminating busy-battle 40 fps dips in heavy GBA Pokémon
+ROM hacks while cutting Core 0 CPU time by 45–55%, speeding up parallel xBRZ
+upscaling across GBA/GB/GBC/NES/WonderSwan, and bringing ARMv7 NEON
+`memcpy`/`memmove`/`memset` plus dead-code/unwind-table stripping to all three
+Vita binaries (`eboot.bin`, `snes.bin`, and `md.bin`) (see
+[Performance](docs/PERFORMANCE.md)).
+
+- **GBA dynarec busy-battle speedup (`eboot.bin`, `gpsp/`):** Stopped RAM block
+  scanning (`scan_block`) at conditional backward branches so Nintendo's
+  `m4a`/`mp2k` `SoundMainRAM` patching loop no longer scans into the self-modified
+  mixing loop and re-tags it on every store — cutting SMC traps by **16×–18.8×**
+  (`~58,500 -> 3,105` per 600 frames) with **100% bit-identical audio**. Added
+  RAM-only indirect dispatch cache clearing (`adc_clear_ram()`) so RAM/SMC
+  flushes preserve cached ROM `bx lr`/`pop {pc}` entries, scheduled ARMv7 RAM
+  store stubs to hide Cortex-A9 load-use stalls, deferred I/O `REG_PC` lookup
+  onto the I/O write epilogue, narrowed the `Rn == 15` IWRAM load cycle-sync
+  skip strictly to immediate literal loads, and replaced audio ring modulo ops
+  with power-of-2 bitmasks (`gpsp/sound.c`). On real PS Vita hardware, heavy
+  *Pokémon Unbound* battles drop from `8.65 ms` avg / `13.99 ms` peak CPU
+  (`pace=half` at 30 fps) to **`4.70 ms` avg / `6.24 ms` peak (-45.7% avg /
+  -55.4% peak)** at **locked 59.94 fps (`skipped=0`)** while holding **`L0/5`
+  max quality (`3x xBRZ`)** in both 4-core and stock 3-core modes (`down=0`,
+  `0` audio underruns).
+- **Parallel xBRZ NEON upscaler & GPU upload (`eboot.bin`, `xbrz.cpp`,
+  `upscale_vita.c`, `vback_vita2d.c`):** Eliminated uncached GPU CDRAM
+  read-modify-write blending in `xbrz.cpp` via an `alignas(16)` stack tile
+  buffer and NEON write-only `CopyBlockN<N>` (verified 100% bit-exact vs
+  baseline across `x86` and `armhf` NEON). Added a 4-wide NEON 0-byte-LUT YCbCr
+  color distance mode (`xbrz_dist = 2`, new Vita default; overrideable via
+  `vita.ini`) that saves **2.2 MiB** of RAM, cuts cold xBRZ `blt` spikes by
+  **45%** (`193.1 -> 106.7 ms`), cuts `prep_us` by **20%** (`759 -> 606 µs`),
+  and eliminates initial audio underruns. Extended the `fade_drop` burst
+  safeguard to `3x xBRZ` on sustained hot frames, added a contiguous single-call
+  texture upload fast path in `vb_tex_update()`, and guarded
+  `scePowerSetArmClockFrequency(444)` so PSVshellPlus 500 MHz profiles are never
+  downgraded at boot.
+- **App-wide ARMv7 NEON memops & binary polish (`eboot.bin`, `snes.bin`,
+  `md.bin`, `playerkit/vita/pk_neon_memops.c`):** Added a shared MIT-licensed
+  ARMv7 Cortex-A9 NEON `--wrap=memcpy`/`memmove`/`memset` implementation across
+  all three Vita binaries (replacing newlib's scalar word loops globally across
+  libvita2d, playerkit, widekit, and all cores while keeping ARM RTABI §5.3.4
+  `__aeabi_mem*` integer-only), plus `-fno-unwind-tables`,
+  `-fno-asynchronous-unwind-tables`, `-fno-threadsafe-statics`,
+  `-ffunction-sections`, `-fdata-sections`, and `-Wl,--gc-sections` with
+  explicit `-Wl,-u` protection for VitaSDK magic symbols and `elfpad` padding.
+
+## Version 2.0.3 — 2026-12-01
+
+Accuracy, performance, and reliability update verified on a physical PS Vita,
+fixing *Pokémon Monomyth* and other `agb-emu-test`-gated GBA ROM hacks with
+genuine ARM7TDMI hardware accuracy, eliminating SNES/Mega Drive/Sega CD audio
+pitch collapse and PAL 50 Hz stalls, cutting WonderSwan rewind and CPU overhead,
+speeding up repeat `uma0:` startups with a persistent metadata cache, and
+fixing cover art fetch reliability (see [Performance](docs/PERFORMANCE.md)).
+
+- **GBA hardware accuracy & ROM hack compatibility (`eboot.bin`, `gpsp/`):**
+  Implemented genuine ARM7TDMI 3-stage pipeline instruction prefetch behavior
+  for self-modifying ARM RAM code (`smc_write_flush()` checking SMC before store
+  and validating pure-ALU prefetch windows ending in unconditional `BX`), exact
+  sub-slice live timer readback and +1 cycle startup timing (`REG_IO_CYC`,
+  `timer_live_value()`, `active_period` clamping, counter latching on timer
+  stop, and ceiling-division prescaler readback), exact ARM7TDMI IWRAM
+  taken-branch (`+2`) and load/store cycle sync, and clean multi-overflow
+  catch-up for prescale and cascaded timers (`TM0..TM3`). Added 8-bit OAM and
+  OBJ VRAM write ignore, `IMC` (`0x04000800`) register persistence, `SOUNDCNT_X`
+  master-disable channel clearing, and multi-block save signature scanning for
+  32 MiB ROM hacks. Unmodified *Pokémon Monomyth v1.2* now passes both
+  `agb-emu-test` checks (`#38 Inst Prefetch` and `#16 Timer Prescaler`) with
+  zero game-specific hacks and runs on real PS Vita hardware at locked
+  `59.94 fps` (`4.42 ms` avg frame time, `L0/5` max quality, `0` underruns).
+- **SNES, Mega Drive & Sega CD audio and frame pacing (`snes.bin`, `md.bin`,
+  `playerkit`):** Fixed audio pacer `slow_` hysteresis, `SpeedMeter` settling,
+  and initial buffer priming so heavy SNES SA-1 titles (*Kirby's Dream Land 3*)
+  stay at `base=1.0000` with `0` audio chops (`trim=0`, vs 18.6% pitch drop and
+  trims in `2.0.2`). Fixed Mega Drive PAL 50 Hz `PalSmooth` synchronization and
+  `LookSecond` emu vs. draw budgets so PAL 50 Hz titles (*Addams Family Values*)
+  hold locked `59.5–60.0 fps` (`0`s `pace=half`, `max_ms_pic` `13.95 -> 6.86 ms`),
+  improved heavy NTSC scaling throughput (`26.94 -> 7.50 ms/pic`), restored Core 3
+  draw watchdog monitoring, and aligned the Cortex-A9 clock probe (`.balign 8`)
+  so all three binaries report true ~496 MHz consistently. Fixed Sega CD
+  sub-channel / disc read stability (`md/core/cd_hw/cdio.c`).
+- **WonderSwan rewind and CPU overhead (`eboot.bin`, `wswan/`):** Eliminated
+  unnecessary full-state bloat and tightened Beetle WonderSwan hot paths,
+  cutting rewind `capture_us` by **3.75×** (`6.42 -> 1.71 ms` avg, `7.47 -> 2.17 ms`
+  peak) and main CPU load by **28%** (`emu=0.61 -> 0.44`), holding locked
+  60 fps (`late=0`, `repeated=0`, `dropped=0`, `under=0`). Fixed Settings
+  displaying WonderSwan's actual `Quick response: Off` default.
+- **Fast repeat startup on `uma0:` & scan cancellation (`eboot.bin`):** Added
+  an atomic persistent ROM metadata cache (`cache/rommeta_v1.bin`) with real
+  Vita `sce_st_mtime` raw UTC invalidation (`pc_io_dread_raw()`) and stale-entry
+  pruning (`ROMMETA_FLAG_SEEN`), achieving 100% cache hit rates on warm boots
+  and eliminating redundant archive/header I/O on slow storage (GitHub `#17`).
+  Masked both `CIRCLE` and `CROSS` on scan cancellation for face-swapped /
+  Japanese Vitas and avoided clearing the list when cancelling early.
+- **Box art cover downloads (`eboot.bin`, `artfetch.c`, `np_https.cpp`):**
+  Switched reliably to the active `raw.githubusercontent.com` mirror with
+  improved TLS/HTTP error handling, capped consecutive failed responses before
+  poisoning the miss cache, and skipped redundant CRC/alt lookups when a fetch
+  already failed cleanly (GitHub `#18`).
+- **Upstream core & library backports:** Backported `GBAdhoc` `78feb7b38b`
+  (SHA-1 `pad[128]` stack overflow fix) and `rcheevos` fixes (`d3c55b974a`
+  ARM float-to-uint32 conversion, `094616b0eb` `rc_api_destroy_request` leak,
+  and `runtime_progress.c` bounds checks).
 
 ## Version 2.0.2 — 2026-11-28
 

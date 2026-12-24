@@ -77,8 +77,10 @@ int plat_init(int argc, char **argv)
 
    /* Full speed: 444 MHz CPU, 222 MHz bus and GPU, 166 MHz crossbar -- what
     * every emulator on the system asks for.  The defaults (333/111) are a
-    * power-saving choice for the LiveArea. */
-   scePowerSetArmClockFrequency(444);
+    * power-saving choice for the LiveArea.  Never downgrade an active
+    * PSVshellPlus 500 MHz profile before cpuclk_boot() runs. */
+   if (scePowerGetArmClockFrequency() < 444)
+      scePowerSetArmClockFrequency(444);
    scePowerSetBusClockFrequency(222);
    scePowerSetGpuClockFrequency(222);
    scePowerSetGpuXbarClockFrequency(166);
@@ -388,7 +390,7 @@ unsigned plat_arm_mhz_measured(void)
    {
       unsigned i = n;
       const uint64_t t0 = sceKernelGetProcessTimeWide();
-      __asm__ volatile("1: subs %0, %0, #1\n\tbne 1b" : "+r"(i) : : "cc");
+      __asm__ volatile(".balign 8\n1: subs %0, %0, #1\n\tbne 1b" : "+r"(i) : : "cc");
       {
          const uint64_t dt = sceKernelGetProcessTimeWide() - t0;
          if (dt && dt < best)
