@@ -95,9 +95,41 @@ class Handler(BaseHTTPRequestHandler):
             STATS["bad"].append(why)
         self.send_json(400, err_body(400, "bad_request", {"message": why}))
 
+    def download(self, u, q):
+        """/__dl/*: the self-update's downloads (selfup_fetch.c)."""
+        kind = u.path[len("/__dl/"):]
+        n = int((q.get("n") or ["0"])[0])
+        body = bytes((i * 31 + 7) & 0xFF for i in range(n))
+        self.close_connection = True
+        if kind in ("redir", "loop"):
+            self.send_response(302)
+            to = f"https://{self.headers['host']}{self.path}" if kind == "loop" else q["to"][0]
+            if "big" in q:   # as github.com answers: long header lines and a long signed address
+                for i in range(6):
+                    self.send_header(f"x-filler-{i}", "p" * 1900)
+                to += ("&" if "?" in to else "?") + "sig=" + "s" * 1500
+            self.send_header("location", to)
+            self.send_header("content-length", "0")
+            self.end_headers()
+            return
+        self.send_response(404 if kind == "gone" else 200)
+        if kind == "chunked":
+            self.send_header("transfer-encoding", "chunked")
+            self.end_headers()
+            for at in range(0, n, 7000):
+                piece = body[at:at + 7000]
+                self.wfile.write(b"%x\r\n" % len(piece) + piece + b"\r\n")
+            self.wfile.write(b"0\r\n\r\n")
+            return
+        self.send_header("content-length", str(n))
+        self.end_headers()
+        self.wfile.write(body[:n // 2] if kind == "short" else body)
+
     def handle_any(self, method):
         u = urlparse(self.path)
         q = parse_qs(u.query)
+        if u.path.startswith("/__dl/"):
+            return self.download(u, q)
         if u.path == "/__stats" and not getattr(self.server, "is_tls", False):
             with LOCK:
                 return self.send_json(200, STATS)

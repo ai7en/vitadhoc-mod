@@ -28,7 +28,7 @@ namespace {
 // ---------------------------------------------------------------------------------------------------------------------------
 
 const char* const kErrorNames[] = {"OK", "UNAVAILABLE", "BAD_REQUEST", "BUSY", "OFFLINE", "CLOCK", "DNS", "CONNECT", "TLS_HANDSHAKE", "CERT",
-                                   "IO", "PROTOCOL", "REDIRECT", "HTTP_STATUS", "TIMEOUT", "TOO_LARGE", "CANCELLED", "MEMORY"};
+                                   "IO", "PROTOCOL", "REDIRECT", "HTTP_STATUS", "TIMEOUT", "TOO_LARGE", "CANCELLED", "MEMORY", "FILE"};
 const char* const kErrorTexts[] = {
     "OK.",
     "Secure connections are not available in this build.",
@@ -47,7 +47,8 @@ const char* const kErrorTexts[] = {
     "The server took too long to answer.",
     "The server's answer is too large.",
     "Cancelled.",
-    "Out of memory."};
+    "Out of memory.",
+    "The file could not be written. Check the free space."};
 const char* const kStageNames[] = {"queued", "dns", "connect", "tls", "send", "response", "done"};
 
 // ---------------------------------------------------------------------------------------------------------------------------
@@ -73,7 +74,10 @@ struct Slot {
     size_t body_len;
     uint32_t t_connect, t_io, t_total, max_response;
     bool keep_alive;
+    char file_path[NP_HTTPS_MAX_FILE_PATH + 1];   // "" = the body is kept in memory
+    uint32_t max_file;
     // the answer
+    char location[NP_HTTPS_MAX_URL + 1];
     volatile int stage;
     volatile size_t got;
     int64_t t_start;
@@ -238,6 +242,7 @@ struct Ctx {
     int64_t limit;              // the current step's deadline (connect, then "no progress for io_timeout")
     bool connecting;
     bool progress;              // some byte moved since the last check
+    FILE* sink;                 // the download's ".part" while a 200 body goes into it
 };
 
 void SetStage(Ctx& c, NpHttpsStage st) { c.s->stage = (int)st; }
@@ -440,6 +445,12 @@ struct Body {
 int Append(Ctx& c, const uint8_t* p, size_t n) {
     Slot* s = c.s;
     if (n == 0) return 0;
+    if (c.sink) {
+        if (s->got > s->max_file || n > s->max_file - s->got) return Fail(c, NP_HTTPS_E_TOO_LARGE, "the file is larger than the limit");
+        if (fwrite(p, 1, n, c.sink) != n) return Fail(c, NP_HTTPS_E_FILE, "cannot write the file");
+        s->got = s->got + n;
+        return 0;
+    }
     if (s->resp_len + n > s->max_response) return Fail(c, NP_HTTPS_E_TOO_LARGE, "answer is larger than the limit");
     if (s->resp_len + n + 1 > s->resp_cap) {
         size_t cap = s->resp_cap ? s->resp_cap : 1024;
@@ -578,6 +589,8 @@ struct Head {
     bool conn_close;
     bool has_length, chunked;
     uint64_t length;
+    const char* location;       // into the head buffer
+    size_t location_len;
 };
 
 // Parses the header block [buf, buf+len) (without the final blank line). 0 = ok.
@@ -621,6 +634,9 @@ int ParseHead(Ctx& c, const char* buf, size_t len, Head& h) {
             h.chunked = true;
         } else if (NameIs(buf + i, nl, "content-encoding")) {
             if (!ValueIs(v, vn, "identity")) return Fail(c, NP_HTTPS_E_PROTOCOL, "compressed answer");
+        } else if (NameIs(buf + i, nl, "location")) {
+            h.location = v;
+            h.location_len = vn;
         } else if (NameIs(buf + i, nl, "connection")) {
             if (ValueHasToken(v, vn, "close")) h.conn_close = true;
         }
@@ -666,7 +682,8 @@ int Exchange(Ctx& c, bool* any_bytes, bool* keep) {
 
     // answer head: read until the blank line (interim 1xx answers are skipped)
     SetStage(c, NP_HTTPS_S_RESPONSE);
-    static uint8_t buf[16384];
+    static uint8_t buf[32768];
+    const size_t head_limit = s->file_path[0] ? 24576 : 8192;
     size_t have = 0, head_end = 0;
     Head h;
     for (;;) {
@@ -675,7 +692,7 @@ int Exchange(Ctx& c, bool* any_bytes, bool* keep) {
             for (size_t k = 0; k + 3 < have; k++)
                 if (buf[k] == '\r' && buf[k + 1] == '\n' && buf[k + 2] == '\r' && buf[k + 3] == '\n') { end = (const char*)buf + k; break; }
             if (end) { head_end = (size_t)(end - (const char*)buf); break; }
-            if (have >= 8192) return Fail(c, NP_HTTPS_E_PROTOCOL, "answer head too large");
+            if (have >= head_limit) return Fail(c, NP_HTTPS_E_PROTOCOL, "answer head too large");
             if (s->cancel) return Fail(c, NP_HTTPS_E_CANCELLED, "cancelled");
             size_t got = 0;
             int code = 0;
@@ -702,18 +719,30 @@ int Exchange(Ctx& c, bool* any_bytes, bool* keep) {
     if (h.status >= 300 && h.status < 400) {
         s->res.error = NP_HTTPS_E_REDIRECT;
         snprintf(s->res.message, sizeof s->res.message, "redirect (%d) refused", h.status);
+        if (h.location && h.location_len <= NP_HTTPS_MAX_URL) {
+            memcpy(s->location, h.location, h.location_len);
+            s->location[h.location_len] = 0;
+        }
         return 0;   // (the connection is closed by the caller: the body is not read)
     }
     Body b;
     memset(&b, 0, sizeof b);
     const bool no_body = h.status == 204 || h.status == 304;
+    const bool to_file = s->file_path[0] && h.status == 200;
+    if (to_file) {
+        if (h.has_length && h.length > s->max_file) return Fail(c, NP_HTTPS_E_TOO_LARGE, "the file is larger than the limit");
+        char part[sizeof s->file_path + 8];
+        snprintf(part, sizeof part, "%s.part", s->file_path);
+        c.sink = fopen(part, "wb");
+        if (!c.sink) return Fail(c, NP_HTTPS_E_FILE, "cannot create the file");
+    }
     if (no_body) b.mode = BM_NONE;
     else if (h.chunked) { b.mode = BM_CHUNKED; b.cs = CH_SIZE; }   // (chunked wins over a Content-Length)
     else if (h.has_length) {
-        if (h.length > s->max_response) return Fail(c, NP_HTTPS_E_TOO_LARGE, "answer is larger than the limit");
+        if (!to_file && h.length > s->max_response) return Fail(c, NP_HTTPS_E_TOO_LARGE, "answer is larger than the limit");
         b.mode = h.length == 0 ? BM_NONE : BM_LENGTH;
         b.remaining = h.length;
-        if (h.length > 0) {   // exact allocation
+        if (h.length > 0 && !to_file) {   // exact allocation
             s->resp = (uint8_t*)malloc((size_t)h.length + 1);
             if (!s->resp) return Fail(c, NP_HTTPS_E_MEMORY, "out of memory");
             s->resp_cap = (size_t)h.length + 1;
@@ -838,13 +867,24 @@ void RunRequest(Slot* s) {
         break;
     }
 done:
+    if (c.sink) {
+        char part[sizeof s->file_path + 8];
+        snprintf(part, sizeof part, "%s.part", s->file_path);
+        const bool closed = fclose(c.sink) == 0;
+        c.sink = nullptr;
+        if (s->res.error == NP_HTTPS_OK) {
+            remove(s->file_path);
+            if (!closed || rename(part, s->file_path) != 0) Fail(c, NP_HTTPS_E_FILE, "cannot finish the file");
+        }
+        if (s->res.error != NP_HTTPS_OK) remove(part);
+    }
     {
         const NpHttpsStage last = (NpHttpsStage)s->stage;   // a failure keeps the stage it happened in; success reads DONE
         SetStage(c, NP_HTTPS_S_DONE);
         s->res.stage = s->res.error == NP_HTTPS_OK ? NP_HTTPS_S_DONE : last;
     }
     s->res.elapsed_ms = (uint32_t)(MonoMs() - s->t_start);
-    s->res.bytes_received = s->resp_len;
+    s->res.bytes_received = s->file_path[0] && s->res.http_status == 200 ? s->got : s->resp_len;
     // (on a failure the half-read body is dropped; only HTTP_STATUS keeps the server's explanation)
     if (s->res.error != NP_HTTPS_OK && s->res.error != NP_HTTPS_E_HTTP_STATUS) {
         free(s->resp);
@@ -1050,11 +1090,19 @@ NpHttpsHandle np_https_start(const NpHttpsRequest* rq, NpHttpsError* err) {
     t->t_connect = rq->connect_timeout_ms ? rq->connect_timeout_ms : 10000;
     t->t_io = rq->io_timeout_ms ? rq->io_timeout_ms : 10000;
     t->t_total = rq->total_timeout_ms ? rq->total_timeout_ms : 30000;
-    if (t->t_total > 120000) t->t_total = 120000;
+    const uint32_t most = rq->file_path ? NP_HTTPS_MAX_FILE_TIMEOUT_MS : 120000u;
+    if (t->t_total > most) t->t_total = most;
     if (t->t_connect > t->t_total) t->t_connect = t->t_total;
     t->max_response = rq->max_response ? rq->max_response : NP_HTTPS_DEFAULT_MAX_RESPONSE;
     if (t->max_response > NP_HTTPS_MAX_RESPONSE_LIMIT) t->max_response = NP_HTTPS_MAX_RESPONSE_LIMIT;
     t->keep_alive = rq->keep_alive != 0;
+    if (rq->file_path) {
+        if (!rq->file_path[0] || strlen(rq->file_path) > NP_HTTPS_MAX_FILE_PATH || !rq->max_file) {
+            free(body); free(t); *err = NP_HTTPS_E_BAD_REQUEST; return 0;
+        }
+        strcpy(t->file_path, rq->file_path);
+        t->max_file = rq->max_file;
+    }
 
     if (!EnsureWorker()) { free(body); free(t); *err = NP_HTTPS_E_MEMORY; return 0; }
     g_lock.lock();
@@ -1101,6 +1149,7 @@ int np_https_poll(NpHttpsHandle h, NpHttpsResult* out) {
             out->stage = (NpHttpsStage)s->stage;
             out->bytes_received = s->got;
             out->body = kEmpty;
+            out->location = "";
             out->elapsed_ms = s->t_start ? (uint32_t)(MonoMs() - s->t_start) : 0;
         }
         g_lock.unlock();
@@ -1109,6 +1158,7 @@ int np_https_poll(NpHttpsHandle h, NpHttpsResult* out) {
     if (out) {
         *out = s->res;
         out->body = s->resp ? s->resp : kEmpty;
+        out->location = s->location;
         out->body_len = s->resp ? s->resp_len : 0;
     }
     g_lock.unlock();

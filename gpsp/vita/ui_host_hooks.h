@@ -129,6 +129,7 @@ void        app_update_options(void);
 void        ui_host_update_now(void);
 int         ui_host_update_ready(void);          /* a newer version with a package is known */
 const char *ui_host_update_version(void);
+int         ui_host_update_percent(void);        /* -1 = no update under way */
 /* The home screen, once a frame, with the frames it has been idle for: the
  * day's check starts here (main_vita.c). */
 void        ui_host_home_idle(int idle);

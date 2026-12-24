@@ -138,6 +138,7 @@
 #include "selfupdate.h"
 #include "clip_export.h"
 #include "online_vita.h"    /* ONLINE_APP_VERSION: the app's version */
+#include "radh_version.h"   /* RADH_VERSION: the release the update check compares */
 #include "ss_client.h"
 #include "ra_vita.h"
 #include "net_vita.h"
@@ -3730,7 +3731,7 @@ static void update_begin(void)
 #else
    const char *url = g_sw.update_url[0] ? g_sw.update_url : NULL;
 #endif
-   upd_start(g_app_root, url, ONLINE_APP_VERSION,
+   upd_start(g_app_root, url, RADH_VERSION,
              update_online,
              (unsigned)(g_sw.update_timeout > 0 ? g_sw.update_timeout : 0),
 #ifdef __vita__
@@ -3791,6 +3792,13 @@ int ui_host_update_ready(void)
 {
    upd_asset a;
    return upd_state() == UPD_NEWER && upd_asset_get(&a);
+}
+
+int ui_host_update_percent(void)
+{
+   if (su_state() == SU_DOWNLOAD)
+      return su_percent();
+   return su_state() == SU_PREPARE || su_state() == SU_READY ? 100 : -1;
 }
 
 const char *ui_host_update_version(void)
@@ -4857,6 +4865,8 @@ static void power_service(void)
  * overlay, the loading screen, a notice): pspcompat.c calls this after each
  * wait for the vertical blank, so what the game loop does once a frame for
  * the machine keeps happening while a screen of ui_psp.c owns the loop. */
+static int g_in_game;           /* from a game's load until the list is back */
+
 static void modal_tick(void)
 {
    plat_present_hook();
@@ -4871,16 +4881,14 @@ static void modal_tick(void)
    ra_pump();                   /* the server's answers, in the menus too */
    upd_poll(0, (time_t)plat_wallclock());   /* collects; starts nothing here */
    update_say(0);
-   if (su_poll())
+   if (su_poll() && su_state() == SU_FAILED)
+      osd_toast(tr("toast.the_update_could_not_be_installed"));
+   if (su_state() == SU_READY && !g_in_game && g_running)
    {
-      if (su_state() == SU_READY)
-      {
-         /* the Updater is installed: this process ends and starts it (su_launch at exit) */
-         fe_evt("selfupdate ready: leaving to start the updater");
-         g_running = 0;
-      }
-      else
-         osd_toast(tr("toast.the_update_could_not_be_installed"));
+      /* the Updater is installed: this process ends and starts it (su_launch
+       * at exit) -- never from a game's own menus, which tick here too */
+      fe_evt("selfupdate ready: leaving to start the updater");
+      g_running = 0;
    }
    clip_export_service();
    if (plat_quit_requested())
@@ -8260,6 +8268,7 @@ int main(int argc, char **argv)
    {
       fe_console_t console = (fe_console_t)g_pcfg.console;
       int slot = 0;
+      g_in_game = 0;
 
       /* ---- which game ---- */
       /* the launcher's game, once: a refused one is not asked again (nor
@@ -8317,6 +8326,8 @@ int main(int argc, char **argv)
 
       /* ---- load ---- */
       upd_stop();                /* no request of ours while a game runs */
+      su_cancel_download();
+      g_in_game = 1;
       if (!menu_log_stop())
       {
          app_notice(tr("notice.storage_is_still_busy"), tr("notice.please_try_again_in_a_moment"),
@@ -8582,6 +8593,7 @@ int main(int argc, char **argv)
       fe_evt("home_clip shutdown_timeout_us=250000");
    artfetch_stop();
    upd_stop();
+   su_cancel_download();
    clip_export_stop(3000000);
    gbprint_stop();
    ra_shutdown();

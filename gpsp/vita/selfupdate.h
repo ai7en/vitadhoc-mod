@@ -7,8 +7,9 @@
  * The running app cannot replace ux0:app/RADH00001, which it is mounted
  * from, so a second small app does the install:
  *
- *  1. The release's RetroAdhoc.vpk is downloaded (the https:// client of the
- *     RetroAchievements fetching, ra_http.h) to ux0:data/RetroAdhoc/update/.
+ *  1. The release's RetroAdhoc.vpk is downloaded (selfup_fetch.h: the app's
+ *     own TLS client, following GitHub's redirect) to
+ *     ux0:data/RetroAdhoc/update/.
  *  2. Its SHA-256 is compared with the digest GitHub lists for the asset
  *     (update_ver.h: upd_asset), and its size with the listed one.
  *  3. The VPK is unpacked to update/pkg (selfup_pure.h); its param.sfo must
@@ -49,7 +50,7 @@ void su_init(const char *root);
 int  su_take_result(int *ok, char *text, size_t cap);
 
 /* Starts the update to `version` ("2.0.3", shown to the Updater).  0 =
- * started; -1 = one is under way, the network's slot is busy, or this build
+ * started; -1 = one is under way, the request was refused, or this build
  * cannot. */
 int  su_begin(const upd_asset *a, const char *version);
 
@@ -57,6 +58,11 @@ int  su_begin(const upd_asset *a, const char *version);
  * 1 once when the state became READY or FAILED. */
 int  su_poll(void);
 int  su_state(void);
+int  su_percent(void);                  /* of the download, 0..100 */
+/* A game is starting: no request of ours while it runs.  A download stops
+ * (SU_IDLE, the row offers it again); a package already downloaded is prepared
+ * and waits for the game to end. */
+void su_cancel_download(void);
 /* A short reason of the last failure, for the log and the toast. */
 const char *su_why(void);
 

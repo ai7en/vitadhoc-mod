@@ -54,7 +54,7 @@ APP_SRCS      += clip_vita.c
 # "Save clip": the last ten seconds as an animated PNG (clip_export.h)
 APP_SRCS      += clip_export.c apng_write.c
 # the update check (update_check.h): asks GitHub's releases API (the HTTPS client is link.mk's)
-APP_SRCS      += update_check.c update_ver.c selfupdate.c selfup_pure.c
+APP_SRCS      += update_check.c update_ver.c selfupdate.c selfup_fetch.c selfup_pure.c
 APP_SRCS      += preview_vita.c
 APP_SRCS      += avclip_vita.c
 APP_SRCS      += menu_diag.c

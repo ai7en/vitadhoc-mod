@@ -31,7 +31,9 @@ extern "C" {
 #endif
 
 #define NP_HTTPS_SLOTS 4
-#define NP_HTTPS_MAX_URL 1023
+#define NP_HTTPS_MAX_URL 2047   // (a signed download address, as GitHub redirects to, is over 1023)
+#define NP_HTTPS_MAX_FILE_PATH 255
+#define NP_HTTPS_MAX_FILE_TIMEOUT_MS (15u * 60u * 1000u)
 #define NP_HTTPS_MAX_REQUEST_BODY (64u * 1024u)
 #define NP_HTTPS_MAX_RESPONSE_LIMIT (4u * 1024u * 1024u)
 #define NP_HTTPS_DEFAULT_MAX_RESPONSE (64u * 1024u)
@@ -57,6 +59,7 @@ typedef enum NpHttpsError {
     NP_HTTPS_E_TOO_LARGE,      // the answer is over max_response
     NP_HTTPS_E_CANCELLED,
     NP_HTTPS_E_MEMORY,
+    NP_HTTPS_E_FILE,           // file_path: the file could not be written
     NP_HTTPS_E_FORCE32 = 0x7fffffff   // never used: keeps the type 4 bytes wide whatever -fshort-enums says (see np_https_tls_mbedtls.cpp)
 } NpHttpsError;
 
@@ -89,6 +92,12 @@ typedef struct NpHttpsRequest {
     uint32_t total_timeout_ms;    // the whole request; default 30000, at most 120000
     uint32_t max_response;        // bytes of body accepted; default NP_HTTPS_DEFAULT_MAX_RESPONSE, at most NP_HTTPS_MAX_RESPONSE_LIMIT
     int keep_alive;               // nonzero: ask to keep the connection (see above)
+    // vitadhoc: a download. The body of a 200 answer is written to file_path (by way of file_path + ".part", renamed when whole; removed on
+    // any failure) instead of memory, at most max_file bytes (TOO_LARGE past it). max_response still limits every other answer, the answer
+    // head may be 24 KiB (GitHub's redirect is long), total_timeout_ms may be up to NP_HTTPS_MAX_FILE_TIMEOUT_MS. NULL = none.
+    // (np_http, the twin's plain client, does not know these.)
+    const char* file_path;
+    uint32_t max_file;
 } NpHttpsRequest;
 
 typedef struct NpHttpsResult {
@@ -109,6 +118,7 @@ typedef struct NpHttpsResult {
     const uint8_t* body;       // NUL-terminated, valid until np_https_release; never NULL once done (empty string if none)
     size_t body_len;
     char message[96];          // one short English line for the log ("certificate is not for this host name")
+    const char* location;      // vitadhoc: the Location of a 3xx answer (error REDIRECT), else ""; valid until np_https_release. NULL from np_http
 } NpHttpsResult;
 
 typedef uint32_t NpHttpsHandle;  // 0 = none

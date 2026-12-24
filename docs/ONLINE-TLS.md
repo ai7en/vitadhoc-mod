@@ -18,14 +18,16 @@ given.
 ## The Trusted Roots
 
 Only these twelve roots are compiled in (`np_https_roots.h`): the first eight are
-the ones a Cloudflare-hosted service can chain to, the last four are the update
-check's (GitHub). They are two lists, not one: the last four carry
-`only_host = "api.github.com"` in the header, so a connection to
-`api.github.com` is verified against those four alone, and a connection to any
-other host (the room service) against the first eight alone. Adding GitHub's
-roots did not widen what the room service's connections accept
-(`test_onlinehttp.py`: `test_roots_are_per_host`,
-`test_a_host_with_its_own_roots_trusts_no_other`).
+the ones a Cloudflare-hosted service can chain to, the last four were added for
+GitHub. All twelve apply to every host (`only_host = 0` in each entry;
+`test_onlinehttp.py`: `test_roots_are_per_host`). The header still has the
+mechanism that ties a root to one host, tested by
+`test_a_host_with_its_own_roots_trusts_no_other`.
+
+The in-app update uses the same client (`selfup_fetch.c`): it downloads the
+release's `RetroAdhoc.vpk` from `github.com`, which redirects to
+`release-assets.githubusercontent.com` (Let's Encrypt, ISRG Root X1). Only
+`https://` redirects are followed.
 
 | Root | Who serves chains to it |
 |---|---|
@@ -36,8 +38,8 @@ roots did not widen what the room service's connections accept
 | USERTrust ECC / RSA Certification Authority | Sectigo: what its newer roots are cross-signed by |
 | Sectigo Public Server Authentication Root E46 / R46 | Sectigo's own roots for the "DV E36 / R36" intermediates |
 
-The last four are for `api.github.com` (the update check, `update_check.h`): its
-certificates are "Sectigo Public Server Authentication CA DV E36" (ECDSA) and
+The last four are for GitHub (the update check, `update_check.h`):
+`api.github.com`'s certificates are "Sectigo Public Server Authentication CA DV E36" (ECDSA) and
 "DV R36" (RSA), as the public certificate-transparency records of
 `*.github.com` showed in November 2026. A server may send the chain ending in
 the cross-signed Sectigo root (which the USERTrust roots anchor) or in the

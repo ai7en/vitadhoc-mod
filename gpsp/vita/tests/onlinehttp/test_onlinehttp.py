@@ -29,7 +29,8 @@ MBED = Path(os.environ.get("MBEDTLS_HOST", "/tls/mbedtls/host64"))
 CXXF = ["g++", "-x", "c++", "-std=gnu++14", "-O1", "-g", "-fno-exceptions", "-fno-rtti", "-w", "-DNP_HTTPS_TEST_HOOKS",
         f"-I{VITA}", f"-I{VITA.parent / 'frontend-common'}"]
 SRC = [str(HERE / "runner.cpp"), str(VITA / "online_http.cpp"), str(NH / "np_https.cpp"), str(NH / "np_https_sys.cpp"),
-       str(NH / "np_https_tls_mbedtls.cpp"), str(NH / "np_http_plain.cpp")]
+       str(NH / "np_https_tls_mbedtls.cpp"), str(NH / "np_http_plain.cpp"),
+       str(VITA / "selfup_fetch.c")]
 UA = "VitAdhoc/2.0.0 (PlayStation Vita)"
 HAVE_TLS = (MBED / "lib" / "libmbedtls.a").exists() and (MBED / "include" / "mbedtls").is_dir()
 
@@ -228,6 +229,14 @@ class Tls(Base):
         self.tls("ecany", "cert", env={"TEST_ONLY_HOST": "localhost"})
         self.assertGreater(len([c for c in self.conns(self.stats(), "ecany") if c.get("failed")]), before)
         self.tls("ecany", "ok", env={"TEST_ONLY_HOST": "elsewhere.example"})
+
+    def test_self_update_downloads(self):
+        """selfup_fetch.c: into a file, over redirects, nothing half-written left behind."""
+        out = self.tmp / "dl"
+        out.mkdir(exist_ok=True)
+        r = self.runner("fetch", f"https://localhost:{self.ports['tls']['ec13']}", out, tls=True,
+                        env={"TEST_ROOT_PEM": str(self.tmp / "pki" / "rootA.pem")})
+        self.assertEqual(len([l for l in r.stdout.splitlines() if l.startswith("ok")]), 11, r.stdout)
 
     def test_selftest_runs(self):
         r = run([str(self.tls_bin), "selftest"], env={"TEST_ROOT_PEM": str(self.tmp / "pki" / "rootA.pem"),

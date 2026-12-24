@@ -8,7 +8,7 @@
 #include <string.h>
 
 #include "fe_evt.h"
-#include "ra_http.h"
+#include "selfup_fetch.h"
 #include "selfup_pure.h"
 
 #if defined(__vita__)
@@ -23,6 +23,7 @@
 #include <psp2/sysmodule.h>
 
 #define APP_ID "RADH00001"
+#define SU_MAX_PACKAGE (48u * 1024u * 1024u)
 
 static struct
 {
@@ -36,6 +37,7 @@ static struct
    char sha[65];
    unsigned long long size;
    char why[96];
+   su_fetch fetch;
 } S;
 
 const char *su_why(void) { return S.why; }
@@ -338,7 +340,7 @@ int su_begin(const upd_asset *a, const char *version)
 {
    if (!a || S.state == SU_DOWNLOAD || S.state == SU_PREPARE || S.state == SU_READY)
       return -1;
-   if (a->size == 0 || a->size > RA_HTTP_MAX_FILE || !a->sha256[0])
+   if (a->size == 0 || a->size > SU_MAX_PACKAGE || !a->sha256[0])
       return -1;
    mkdir(S.dir, 0777);
    remove(S.vpk);
@@ -347,8 +349,11 @@ int su_begin(const upd_asset *a, const char *version)
    snprintf(S.version, sizeof(S.version), "%s", version ? version : "");
    S.why[0] = '\0';
    S.worker_done = S.worker_ok = 0;
-   if (ra_http_download(a->url, S.vpk) != 0)
+   if (su_fetch_start(&S.fetch, a->url, S.vpk, SU_MAX_PACKAGE) != 0)
+   {
+      fail(S.fetch.why);
       return -1;
+   }
    S.state = SU_DOWNLOAD;
    fe_evt("selfupdate download version=%s bytes=%llu", S.version, S.size);
    return 0;
@@ -358,16 +363,14 @@ int su_poll(void)
 {
    if (S.state == SU_DOWNLOAD)
    {
-      ra_http_res r;
-      if (!ra_http_take(&r))
+      int rc = su_fetch_poll(&S.fetch);
+      if (rc == 0)
          return 0;
-      free(r.body);
-      fe_evt("selfupdate downloaded status=%d note=\"%s\"", r.status, r.note);
-      if (r.status != 200)
+      fe_evt("selfupdate downloaded ok=%d bytes=%lu hops=%d", rc > 0,
+             S.fetch.got, S.fetch.hops);
+      if (rc < 0)
       {
-         char w[64];
-         snprintf(w, sizeof(w), "download %d %.40s", r.status, r.note);
-         fail(w);
+         fail(S.fetch.why);
          S.state = SU_FAILED;
          return 1;
       }
@@ -390,6 +393,22 @@ int su_poll(void)
    return 0;
 }
 
+int su_percent(void)
+{
+   if (S.state != SU_DOWNLOAD || !S.size)
+      return 0;
+   return (int)((unsigned long long)S.fetch.got * 100 / S.size);
+}
+
+void su_cancel_download(void)
+{
+   if (S.state != SU_DOWNLOAD)
+      return;
+   su_fetch_cancel(&S.fetch);
+   S.state = SU_IDLE;
+   fe_evt("selfupdate download cancelled");
+}
+
 void su_launch(void)
 {
    if (S.state != SU_READY)
@@ -409,6 +428,8 @@ int  su_take_result(int *ok, char *text, size_t cap) { (void)ok; (void)text; (vo
 int  su_begin(const upd_asset *a, const char *version) { (void)a; (void)version; return -1; }
 int  su_poll(void) { return 0; }
 int  su_state(void) { return SU_IDLE; }
+int  su_percent(void) { return 0; }
+void su_cancel_download(void) { }
 const char *su_why(void) { return ""; }
 void su_launch(void) { }
 

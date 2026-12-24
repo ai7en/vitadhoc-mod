@@ -17,6 +17,7 @@
 #include <unistd.h>
 
 #include "online_http.h"
+#include "selfup_fetch.h"
 #include "nethttps/np_https.h"
 #include "nethttps/np_https_sys.h"
 #include "nethttps/np_https_tls.h"
@@ -115,6 +116,8 @@ static const char *S_POLL = "{\"state\":\"joined\",\"mode\":\"punch\",\"peer\":{
                             "\"relayPeer\":\"\",\"reason\":\"\",\"punchMs\":4000,\"pollMs\":1500}";
 static const char *S_RELAY = "{\"ttlSec\":3600,\"servers\":[{\"urls\":[\"stun:s:3478\",\"turn:turn.cloudflare.com:3478?transport=udp\"],"
                              "\"username\":\"u\",\"credential\":\"c\"}]}";
+
+struct std_url { char s[2048]; };
 
 static void t_json(void)
 {
@@ -657,6 +660,101 @@ static void t_tls(const char *base, const char *expect)
    online_http_shutdown();
 }
 
+/* selfup_fetch.c against the fake's /__dl/ routes */
+static int fetch_run(const std_url &url, const char *path, uint32_t max, su_fetch *f)
+{
+   if (su_fetch_start(f, url.s, path, max) != 0)
+      return -1;
+   for (int i = 0; i < 4000; i++)
+   {
+      int rc = su_fetch_poll(f);
+      if (rc)
+         return rc;
+      nph::SleepMs(5);
+   }
+   su_fetch_cancel(f);
+   return -2;
+}
+
+static int file_is(const char *path, long n)
+{
+   FILE *h = fopen(path, "rb");
+   long i = 0;
+   int c;
+   if (!h)
+      return 0;
+   while ((c = fgetc(h)) != EOF)
+   {
+      if (c != (int)((i * 31 + 7) & 0xFF))
+         break;
+      i++;
+   }
+   fclose(h);
+   return i == n && c == EOF;
+}
+
+static int exists(const char *path)
+{
+   FILE *h = fopen(path, "rb");
+   if (h)
+      fclose(h);
+   return h != NULL;
+}
+
+static void t_fetch(const char *base, const char *dir)
+{
+   load_test_root();
+   char path[512], part[520];
+   snprintf(path, sizeof path, "%s/pkg.vpk", dir);
+   snprintf(part, sizeof part, "%s.part", path);
+   su_fetch f;
+   std_url u;
+   const long N = 6 * 1024 * 1024 + 123;   /* over every in-memory limit */
+
+   snprintf(u.s, sizeof u.s, "%s/__dl/file?n=%ld", base, N);
+   int rc = fetch_run(u, path, 16u << 20, &f);
+   check(rc == 1 && file_is(path, N) && !exists(part) && f.got == (unsigned long)N, "a large file", "rc %d %s", rc, f.why);
+   remove(path);
+
+   snprintf(u.s, sizeof u.s, "%s/__dl/redir?big=1&to=%%2F__dl%%2Ffile%%3Fn%%3D5000", base);
+   rc = fetch_run(u, path, 16u << 20, &f);
+   check(rc == -1 && !exists(path), "a relative redirect is not followed", "rc %d", rc);
+
+   snprintf(u.s, sizeof u.s, "%s/__dl/redir?big=1&to=https%%3A%%2F%%2F%s%%2F__dl%%2Ffile%%3Fn%%3D5000", base, base + 8);
+   rc = fetch_run(u, path, 16u << 20, &f);
+   check(rc == 1 && f.hops == 1 && file_is(path, 5000), "redirect with long headers and a long address", "rc %d hops %d %s", rc, f.hops, f.why);
+   remove(path);
+
+   snprintf(u.s, sizeof u.s, "%s/__dl/chunked?n=100000", base);
+   rc = fetch_run(u, path, 16u << 20, &f);
+   check(rc == 1 && file_is(path, 100000), "chunked", "rc %d %s", rc, f.why);
+
+   /* from here on the file of the last success stays: a failure must not leave a half one */
+   remove(path);
+   snprintf(u.s, sizeof u.s, "%s/__dl/short?n=100000", base);
+   rc = fetch_run(u, path, 16u << 20, &f);
+   check(rc == -1 && !exists(path) && !exists(part), "cut short", "rc %d %s", rc, f.why);
+   snprintf(u.s, sizeof u.s, "%s/__dl/file?n=1000", base);
+   rc = fetch_run(u, path, 999, &f);
+   check(rc == -1 && !exists(path) && !exists(part), "over the limit", "rc %d %s", rc, f.why);
+   snprintf(u.s, sizeof u.s, "%s/__dl/chunked?n=100000", base);
+   rc = fetch_run(u, path, 5000, &f);
+   check(rc == -1 && !exists(path) && !exists(part), "over the limit, chunked", "rc %d %s", rc, f.why);
+   snprintf(u.s, sizeof u.s, "%s/__dl/gone?n=10", base);
+   rc = fetch_run(u, path, 999, &f);
+   check(rc == -1 && !exists(path) && !exists(part), "404", "rc %d %s", rc, f.why);
+   snprintf(u.s, sizeof u.s, "%s/__dl/redir?to=http%%3A%%2F%%2Flocalhost%%2Fx", base);
+   rc = fetch_run(u, path, 999, &f);
+   check(rc == -1 && f.hops == 0, "a redirect to http is not followed", "rc %d", rc);
+   snprintf(u.s, sizeof u.s, "%s/__dl/loop", base);
+   rc = fetch_run(u, path, 999, &f);
+   check(rc == -1 && f.hops == SU_FETCH_HOPS, "a redirect loop ends", "rc %d hops %d", rc, f.hops);
+   snprintf(u.s, sizeof u.s, "%s/__dl/file?n=10", base);
+   rc = fetch_run(u, "/nonexistent-dir/x", 999, &f);
+   check(rc == -1, "a file that cannot be created", "rc %d %s", rc, f.why);
+   np_https_shutdown(2000);
+}
+
 static void t_selftest(void)
 {
    load_test_root();
@@ -690,6 +788,8 @@ int main(int argc, char **argv)
    else if (!strcmp(mode, "scope"))
       t_scope();
 #endif
+   else if (!strcmp(mode, "fetch") && argc > 3)
+      t_fetch(argv[2], argv[3]);
    else if (!strcmp(mode, "selftest"))
       t_selftest();
    else

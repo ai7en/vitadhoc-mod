@@ -5358,11 +5358,13 @@ static ui_action screen_settings_page(unsigned edges)
       case SET_ABOUT_UPDATE:
       {
          static char upd_val[48];
-         if (ui_host_update_ready())
+         if (ui_host_update_percent() >= 0)
+            snprintf(upd_val, sizeof(upd_val), "%d%%", ui_host_update_percent());
+         else if (ui_host_update_ready())
             snprintf(upd_val, sizeof(upd_val), tr("settings.value.install_version"),
                      ui_host_update_version());
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  ui_host_update_ready() ? upd_val
+                  ui_host_update_percent() >= 0 || ui_host_update_ready() ? upd_val
                   : g_pcfg.update_check ? tr("settings.value.daily") : tr("settings.value.off"));
          break;
       }

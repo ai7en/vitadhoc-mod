@@ -4075,13 +4075,16 @@ def t_preview(S):
 
 # ---- the update check and "Save clip" (2.0) -------------------------------------
 
-def _online_app_version():
-    hdr = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "online_vita.h")
-    m = re.search(r'#define\s+ONLINE_APP_VERSION\s+"([^"]+)"', open(hdr).read())
-    return m.group(1) if m else "2.0.1"
+def _release_version():
+    """What the update check compares releases with (radh_version.h)."""
+    hdr = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "radh_version.h")
+    return re.search(r'#define\s+RADH_VERSION\s+"([^"]+)"', open(hdr).read()).group(1)
 
 
-_APP_VER = _online_app_version()
+_APP_VER = _release_version()
+# the User-Agent stays the online client's: the VitAdhoc version
+_UA_VER = re.search(r'#define\s+ONLINE_APP_VERSION\s+"([^"]+)"', open(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "online_vita.h")).read()).group(1)
 _APP_VER_SHORT = ".".join(_APP_VER.split(".")[:2])
 
 
@@ -4173,18 +4176,18 @@ def t_update_check(S):
         S.check(len(srv.requests) == 1 and srv.requests[0][0] == "/newer",
                 "the home screen idle: one request (%s)" % [q[0] for q in srv.requests])
         h = {k.lower(): v for k, v in srv.requests[0][1].items()} if srv.requests else {}
-        S.check(h.get("user-agent") == "VitAdhoc/%s (PlayStation Vita)" % _APP_VER,
+        S.check(h.get("user-agent") == "VitAdhoc/%s (PlayStation Vita)" % _UA_VER,
                 "the User-Agent is the app's own, the one online play set up (the check does "
                 "not change it under the room client), and nothing says who the player is "
                 "(%s)" % h.get("user-agent"))
         S.check(not ({"cookie", "authorization", "x-device-id"} & set(h)) and
                 set(h) <= {"host", "user-agent", "accept", "accept-encoding", "connection"},
                 "no cookie, account or id: only the client's standard headers (%s)" % sorted(h))
-        S.check(r.has(r"^EVT update_check newer latest=2\.1 mine=%s$" % re.escape(_APP_VER)),
+        S.check(r.has(r"^EVT update_check newer latest=2\.1 mine=%s package=0$" % re.escape(_APP_VER)),
                 "2.1 is newer than %s" % _APP_VER)
         toast = r.evt("update_toast")
         S.check(len(toast) == 1 and toast[0]["by_hand"] == "0" and
-                toast[0]["text"] == '"VitAdhoc 2.1 is out: get it with the CBOC Vita Installer '
+                toast[0]["text"] == '"Retro Adhoc 2.1 is out: get it with the CBOC Vita Installer '
                                     'or from GitHub"',
                 "the notice names the version and the two ways to get it (%s)" %
                 [t["_"] for t in toast])
@@ -4308,7 +4311,7 @@ def t_update_check(S):
                 "first run: Daily, and config.ini is not touched for it")
 
         # Settings > About > Check for updates: the row, Left/Right, X
-        row = ("60:start\n+30:down\n" + "+8:down\n" * 18 + "+10:shot=row.png\n+4:left\n+10:shot=off.png\n"
+        row = ("60:start\n+30:down\n" + "+8:down\n" * 19 + "+10:shot=row.png\n+4:left\n+10:shot=off.png\n"
                "+4:right\n+10:shot=daily.png\n+4:cross\n+100:shot=asked.png\n+10:circle\n+30:quit\n")
         n4 = len(srv.requests)
         r = upd_run(S, "update_row", srv, "same", script=row,
@@ -4318,7 +4321,7 @@ def t_update_check(S):
         S.check([f["on"] for f in flips] == ["0", "1"],
                 "Left switches the row Off, Right back to Daily (%s)" % [f["_"] for f in flips])
         toasts = [t["text"] for t in r.evt("update_toast")]
-        S.check('"VitAdhoc is up to date"' in toasts and len(srv.requests) == n4 + 1,
+        S.check('"Retro Adhoc is up to date"' in toasts and len(srv.requests) == n4 + 1,
                 "X on the row asks now, and says the answer: up to date (%s)" % toasts)
         S.picture(r, "row.png")
         S.picture(r, "off.png")
@@ -4328,8 +4331,8 @@ def t_update_check(S):
                     config={"update_check": 0}, files={"update.txt": "checked=%d\nlatest=\n" % NOW})
         S.clean(r)
         toasts = [t["text"] for t in r.evt("update_toast")]
-        S.check(any("VitAdhoc 2.1 is out" in t for t in toasts),
-                "X says VitAdhoc 2.1 is out even with the daily check off (%s)" % toasts)
+        S.check(any("Retro Adhoc 2.1 is out" in t for t in toasts),
+                "X says Retro Adhoc 2.1 is out even with the daily check off (%s)" % toasts)
     finally:
         srv.close()
 

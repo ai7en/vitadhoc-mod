@@ -38,7 +38,7 @@ jobs:
       - name: VPK
         run: |
           make -C gpsp/vita -j4 vpk BIOS= VITASDK=$VITASDK \
-            MBEDTLS=/tls/mbedtls/vita GIT_VERSION=2.0.2-retro
+            MBEDTLS=/tls/mbedtls/vita GIT_VERSION=2.0.4.1-retro
           ls -l gpsp/vita/RetroAdhoc.vpk
       - uses: actions/upload-artifact@v4
         with:
