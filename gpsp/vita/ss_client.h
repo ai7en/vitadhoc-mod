@@ -14,8 +14,9 @@
  * identify it), then one download per picture.  ScreenScraper needs a
  * developer login (devid/devpassword, issued by its forum to a software)
  * and, for more than a trickle, the user's own account.  The software's login
- * is built in (make SS_DEVID=... SS_DEVPASS=...; vita.ini ss_devid / ss_devpass
- * override it) and never shown; the user types their own in Settings >
+ * is built in scrambled (make SS_DEVID=... SS_DEVPASS=..., or the same
+ * environment variables; vita.ini ss_devid / ss_devpass override it) and never
+ * shown; the user types their own in Settings >
  * Library > ScreenScraper (kept in screenscraper.txt).
  *
  * Driven from the UI thread, a frame at a time: ss_start, then ss_pump

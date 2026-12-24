@@ -44,7 +44,8 @@
 #                        builds a safe one without the in-app update.
 #   EXTRA_CFLAGS=...     one-off core defines
 #   SS_DEVID=... SS_DEVPASS=...   the ScreenScraper developer login, built in
-#                        (never committed; see ss_client.h)
+#                        scrambled; environment variables work too and keep it
+#                        out of shell history and logs (never committed)
 #
 # WHAT THE APP IS MADE OF is not listed here: app.mk has the one list of
 # sources (shared with hostcore/Makefile, the Linux twin of the whole app)
@@ -122,8 +123,7 @@ APP_CXX_FLAGS += -fno-threadsafe-statics
 # ---- the app --------------------------------------------------------------------
 APP_DEFS += -DGBADHOC_VERSION=\"$(CORE_VERSION)\" \
             $(if $(filter 1,$(GBA_LINK)),-DGBA_LINK) \
-            $(if $(filter 1,$(ARM_FAR_STUBS)),-DARM_FAR_STUBS) \
-            $(if $(SS_DEVID),-DSS_DEVID=\"$(SS_DEVID)\" -DSS_DEVPASS=\"$(SS_DEVPASS)\")
+            $(if $(filter 1,$(ARM_FAR_STUBS)),-DARM_FAR_STUBS)
 # -Wno-type-limits: psp/ui_psp.h compares an enum with 0, and an ARM EABI
 # enum is unsigned.
 # Online play (2.0): the HTTPS client (nethttps/) is built for the console's
@@ -195,6 +195,14 @@ $(B)/gen/gpu_shaders.h: $(GPU_SHADERS)
 	     echo ";"; done; } > $@.tmp && mv $@.tmp $@
 $(B)/app/vita/vback_vita2d.o: $(B)/gen/gpu_shaders.h
 $(B)/app/vita/vback_vita2d.o: APP_FILE_FLAGS := -I$(B)/gen
+# The ScreenScraper developer login, scrambled.  The script reads it from the
+# environment (make exports command-line variables to it), so no recipe line
+# shows it.
+$(B)/gen/ss_login_gen.h: FORCE
+	@mkdir -p $(dir $@)
+	@python3 ../../tools/ss/scramble_login.py $@
+$(B)/app/ss_client.o: $(B)/gen/ss_login_gen.h
+$(B)/app/ss_client.o: APP_FILE_FLAGS := -DSS_LOGIN_GEN -I$(B)/gen
 # The HTTPS client's own objects use Mbed TLS structs, so they take the library's enum size (-fno-short-enums,
 # gpsp/vita/deps/Makefile.mbedtls; arm-vita-eabi-gcc defaults to 1-byte enums, and mbedtls_ssl_config is then 4
 # bytes shorter than the library's). Their public header (np_https.h) keeps every enum 4 bytes wide, so the rest of

@@ -12,5 +12,5 @@ Retro Adhoc 2.0.4.1 is the first release of this fork of [VitAdhoc](https://gith
 
 ## Changed
 
-- ScreenScraper needs your own developer login: put `ss_devid` and `ss_devpass` in `vita.ini`. None is built into this release.
+- **ScreenScraper** works without extra setup (Triangle on a game). Your own ScreenScraper account is optional and raises the limits: Settings > Library > ScreenScraper.
 - Everything new in VitAdhoc 2.0.3 and 2.0.4 is included.

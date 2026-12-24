@@ -11,17 +11,17 @@
 
 #include "ra_http.h"
 
-#ifndef SS_DEVID
-#define SS_DEVID ""          /* the software's own login: make SS_DEVID=... */
-#endif
-#ifndef SS_DEVPASS
-#define SS_DEVPASS ""
-#endif
-#ifndef SS_DEVID
-#define SS_DEVID ""          /* the software's own login: make SS_DEVID=... */
-#endif
-#ifndef SS_DEVPASS
-#define SS_DEVPASS ""
+/* The software's own login: the console's build makes ss_login_gen.h from
+ * SS_DEVID / SS_DEVPASS (tools/ss/scramble_login.py).  The twin has none. */
+#ifdef SS_LOGIN_GEN
+#include "ss_login_gen.h"
+#else
+static void ss_builtin_login(char *id, size_t idcap, char *pw, size_t pwcap)
+{
+   (void)idcap;
+   (void)pwcap;
+   id[0] = pw[0] = '\0';
+}
 #endif
 #define SS_API   "https://api.screenscraper.fr/api2/jeuInfos.php"
 #define SS_API_SEARCH "https://api.screenscraper.fr/api2/jeuRecherche.php"
@@ -99,10 +99,11 @@ int ss_login_name(char *out, size_t cap)
 void ss_config(const char *devid, const char *devpass, const char *user,
                const char *pass)
 {
-   snprintf(S.devid, sizeof(S.devid), "%s",
-            devid && *devid ? devid : SS_DEVID);
+   char id[48], pw[48];
+   ss_builtin_login(id, sizeof(id), pw, sizeof(pw));
+   snprintf(S.devid, sizeof(S.devid), "%s", devid && *devid ? devid : id);
    snprintf(S.devpass, sizeof(S.devpass), "%s",
-            devpass && *devpass ? devpass : SS_DEVPASS);
+            devpass && *devpass ? devpass : pw);
    if (user && *user)
    {
       snprintf(S.user, sizeof(S.user), "%s", user);

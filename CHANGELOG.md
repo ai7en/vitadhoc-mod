@@ -56,7 +56,7 @@ Retro Adhoc is VitAdhoc 2.0.2 under its own bubble (`RADH00001`) and data folder
   cover, title screen and video preview (videos/<name>.mp4) and replaces the libretro cover.
   The user types their own ScreenScraper account in Settings > Library > ScreenScraper
   (kept in ux0:data/RetroAdhoc/screenscraper.txt). The software's own developer login is
-  built in at build time (`make SS_DEVID=... SS_DEVPASS=...`) and not shown; without it the
+  built in scrambled at build time (`make SS_DEVID=... SS_DEVPASS=...`) and not shown; without it the
   scrape says so. The automatic libretro covers stay the default.
   L / R switch consoles (TRIANGLE no longer does).
 

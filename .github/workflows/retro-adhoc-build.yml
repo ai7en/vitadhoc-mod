@@ -1,9 +1,10 @@
 name: Retro Adhoc build
 
 # Builds RetroAdhoc.vpk on a push to the Retro Adhoc branch (or by hand) and
-# keeps it as an artifact. The ScreenScraper developer login is not built in:
-# an artifact of a public repository can be downloaded by anyone, and the
-# login would sit in the executable. Put ss_devid and ss_devpass in vita.ini.
+# keeps it as an artifact. The ScreenScraper developer login comes from the
+# repository secrets SS_DEVID and SS_DEVPASS and is built in scrambled
+# (tools/ss/scramble_login.py). Scrambled is not secret: anyone who takes the
+# VPK apart can get it back. Without the secrets the build has no login.
 
 on:
   push:
@@ -37,7 +38,16 @@ jobs:
           done
           ls $VITASDK/arm-vita-eabi/lib/libvita2d.a
       - name: VPK
+        env:
+          SS_DEVID: ${{ secrets.SS_DEVID }}
+          SS_DEVPASS: ${{ secrets.SS_DEVPASS }}
         run: |
+          case "$GITHUB_REF" in
+            refs/tags/v*)
+              if [ -z "$SS_DEVID" ] || [ -z "$SS_DEVPASS" ]; then
+                echo "a release needs the secrets SS_DEVID and SS_DEVPASS"; exit 1
+              fi ;;
+          esac
           make -C gpsp/vita -j4 vpk BIOS= VITASDK=$VITASDK \
             MBEDTLS=/tls/mbedtls/vita GIT_VERSION=2.0.4.1-retro
           ls -l gpsp/vita/RetroAdhoc.vpk
