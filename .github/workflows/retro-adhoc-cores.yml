@@ -1,0 +1,53 @@
+name: Retro Adhoc core test
+
+# The test app for user core modules (usercores/), with two modules built in:
+# the module test core and 2048 (public domain).
+
+on:
+  push:
+    branches: [feat/user-cores]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vpk:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    env:
+      VITASDK: /usr/local/vitasdk
+      PATH: /usr/local/vitasdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    steps:
+      - name: Tools
+        run: |
+          if command -v apk >/dev/null; then apk add --no-cache bash git make; fi
+          if command -v apt-get >/dev/null; then apt-get update && apt-get install -y git make; fi
+      - uses: actions/checkout@v4
+      - name: Test core
+        run: |
+          mkdir -p /tmp/rac
+          arm-vita-eabi-gcc -O2 -marm -mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard -Igpsp/libretro/libretro-common/include \
+            -c -o /tmp/rac/testcore.o usercores/testcore/testcore.c
+          arm-vita-eabi-ar rcs /tmp/rac/testcore.a /tmp/rac/testcore.o
+          make -C usercores/module NAME=testcore CORE_LIB=/tmp/rac/testcore.a
+      - name: 2048
+        run: |
+          git clone https://github.com/libretro/libretro-2048 /tmp/rac/2048
+          git -C /tmp/rac/2048 checkout 39333f7b13dc4daea7c151d9c38d22b961246343
+          make -C /tmp/rac/2048 -f Makefile.libretro platform=vita
+          C=/tmp/rac/2048/libretro-common
+          make -C usercores/module NAME=2048 CORE_LIB=/tmp/rac/2048/2048_libretro_vita.a \
+            EXTRA_INC="-I$C/include" \
+            EXTRA_SRCS="$C/compat/compat_posix_string.c $C/compat/compat_snprintf.c $C/compat/compat_strcasestr.c $C/compat/compat_strl.c $C/compat/fopen_utf8.c $C/encodings/encoding_utf.c $C/file/file_path.c $C/file/file_path_io.c $C/streams/file_stream.c $C/streams/file_stream_transforms.c $C/string/stdstring.c $C/time/rtime.c $C/vfs/vfs_implementation.c"
+      - name: Test app
+        run: |
+          make -C usercores/host CORES="$PWD/usercores/module/build/testcore.suprx $PWD/usercores/module/build/2048.suprx"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RetroAdhocCoreTest
+          path: |
+            usercores/host/build/RetroAdhocCoreTest.vpk
+            usercores/module/build/*.suprx
+          if-no-files-found: error
