@@ -33,6 +33,14 @@ void _init(void) {}
 void _fini(void) {}
 void *__dso_handle = &__dso_handle;
 
+/* crt0.o has this one; newlib's _exit refers to it */
+void _free_vita_newlib(void)
+{
+   _free_vita_io();
+   _free_vita_malloc();
+   _free_vita_heap();
+}
+
 static struct _reent g_reent;
 
 struct _reent *__wrap___getreent(void)
@@ -40,7 +48,8 @@ struct _reent *__wrap___getreent(void)
    return &g_reent;
 }
 
-void _start() __attribute__((weak, alias("module_start")));
+int module_start(SceSize args, const void *argp);
+int _start(SceSize args, const void *argp) __attribute__((weak, alias("module_start")));
 
 int module_start(SceSize args, const void *argp)
 {
@@ -97,9 +106,7 @@ int module_stop(SceSize args, const void *argp)
    (void)args;
    (void)argp;
    __libc_fini_array();
-   _free_vita_io();
-   _free_vita_malloc();
-   _free_vita_heap();
+   _free_vita_newlib();
    return SCE_KERNEL_STOP_SUCCESS;
 }
 
