@@ -946,6 +946,8 @@ settings.help.gpu_look_lcd_rgb	LCD con strisce rossa, verde e blu in ogni cella 
 # context: set_rows in ui_psp.c
 settings.help.gpu_look_lcd_worn	LCD consumato: una scia debole dietro i pixel in movimento, uno sfondo color carta nelle parti scure e il bordo più scuro. La qualità immagine deve essere su No.
 settings.help.gpu_look_off	Si disegnano solo gli aspetti sopra. Scegline uno qui per farlo disegnare alla GPU.
+settings.help.gpu_look_own	Il tuo shader: un .cg di RetroArch a un passaggio, o uno .zip, in ux0:data/RetroAdhoc/shaders. Qualità immagine su No.
+settings.help.gpu_look_own_failed	Questo shader non ha funzionato: l'immagine è disegnata senza. Il motivo è in log.txt.
 settings.help.hold_or_the_right_stick_left	Tieni %s o lo stick destro a sinistra per tornare indietro.
 settings.help.hold_the_button_to_fast_forward	Tieni il tasto per l'avanti veloce, o premilo per attivarlo.
 settings.help.hold_the_right_stick_left_to	Tieni lo stick destro a sinistra per tornare indietro nel tempo.
@@ -1138,6 +1140,7 @@ settings.value.gpu_lcd	LCD
 settings.value.gpu_lcd_rgb	LCD RGB
 # context: set_rows in ui_psp.c
 settings.value.gpu_lcd_worn	LCD usurato
+settings.value.gpu_own_none	Tuoi: nessuno
 settings.value.greyscale	Scala di grigi
 settings.value.hidden	Nascosto
 settings.value.home	Home

@@ -47,6 +47,7 @@
  *      (only reached by the readback and by a mid-frame render-target pass);
  *   3. the render-target coordinate scaling (sharp bilinear).
  */
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -156,6 +157,7 @@ static void defer_flush(void)
 }
 
 static void prog_release(void);
+static int g_user_drop;          /* unload the user's shader when no frame is open */
 static void recover(void);
 
 void vb_term(void)
@@ -370,8 +372,11 @@ void vb_tex_update(vb_tex *t, int x, int y, int w, int h,
 
 void vb_text_mark(void) { }
 
+static void user_drop_pending(void);
+
 void vb_frame_begin(int clear)
 {
+   user_drop_pending();
    if (g_open || g_rt)
       return;
    if (clear)
@@ -749,7 +754,7 @@ int vb_readback(uint32_t *dst)
  * system's own Cg compiler: SceShaccCg, the module libshacccg.suprx that
  * vitaGL games need too (the test console has it in ur0:data/).  Nothing to ship
  * and no offline compiler: VitaSDK has none.  A compiled program is kept in
- * ux0:data/GBAdhoc/shaders/<name>-<hash of the text>.gxp, so the compiler
+ * ux0:data/RetroAdhoc/shader-cache/<name>-<hash of the text>.gxp, so the compiler
  * runs once per version of a shader, not at every start.
  *
  * Each program is a fragment program bound to libvita2d's own texture
@@ -866,8 +871,9 @@ static SceGxmProgram *gxp_load(const char *path)
  * leaves them, then ours; 1: every field set by hand, as vitaShaRK does
  * (Rinnegatamante's wrapper that vitaGL uses).  `why` gets "compiled" or
  * the compiler's own words: every diagnostic, "L<line>:" before each. */
-static SceGxmProgram *cg_compile(const char *text, int variant, int opt,
-                                 char *why, size_t whylen, unsigned *size)
+static SceGxmProgram *cg_compile_as(const char *text, const char *entry,
+                                    int profile, int variant, int opt,
+                                    char *why, size_t whylen, unsigned *size)
 {
    SceShaccCgCallbackList cb;
    SceShaccCgCompileOptions o;
@@ -891,8 +897,8 @@ static SceGxmProgram *cg_compile(const char *text, int variant, int opt,
    else
       memset(&o, 0, sizeof(o));
    o.mainSourceFile = g_cg_src.fileName;
-   o.targetProfile = SCE_SHACCCG_PROFILE_FP;
-   o.entryFunctionName = "main";
+   o.targetProfile = profile;
+   o.entryFunctionName = entry;
    o.searchPathCount = 0;
    o.searchPaths = NULL;
    o.macroDefinitionCount = 0;
@@ -950,6 +956,26 @@ static SceGxmProgram *cg_compile(const char *text, int variant, int opt,
    return p;
 }
 
+static SceGxmProgram *cg_compile(const char *text, int variant, int opt,
+                                 char *why, size_t whylen, unsigned *size)
+{
+   return cg_compile_as(text, "main", SCE_SHACCCG_PROFILE_FP, variant, opt,
+                        why, whylen, size);
+}
+
+#define CACHE_DIR "ux0:data/RetroAdhoc/shader-cache"
+
+static void cache_put(const char *path, const SceGxmProgram *p, unsigned size)
+{
+   FILE *f;
+   sceIoMkdir(CACHE_DIR, 0777);
+   if ((f = fopen(path, "wb")))
+   {
+      fwrite(p, 1, size, f);
+      fclose(f);
+   }
+}
+
 /* Program `which`'s whole text (malloc'd). */
 static char *prog_text(int which)
 {
@@ -980,7 +1006,7 @@ static SceGxmProgram *prog_gxp(int which, char *why, size_t whylen)
    }
    h = fnv(text, h);
    h = fnv("o3 fastmath fastint v3", h);
-   snprintf(path, sizeof(path), "ux0:data/GBAdhoc/shaders/%s-%08x.gxp",
+   snprintf(path, sizeof(path), CACHE_DIR "/%s-%08x.gxp",
             g_prog_name[which], (unsigned)h);
    if ((p = gxp_load(path)))
    {
@@ -993,15 +1019,7 @@ static SceGxmProgram *prog_gxp(int which, char *why, size_t whylen)
    if (p && g_gxp_reject)
       snprintf(why, whylen, "compiled_%s", g_gxp_reject);
    if (p)
-   {
-      FILE *f;
-      sceIoMkdir("ux0:data/GBAdhoc/shaders", 0777);
-      if ((f = fopen(path, "wb")))
-      {
-         fwrite(p, 1, size, f);
-         fclose(f);
-      }
-   }
+      cache_put(path, p, size);
    return p;
 }
 
@@ -1085,12 +1103,312 @@ vb_prog *vb_prog_get(int which)
    return P;
 }
 
+/* ---- the user's own shader ------------------------------------------------
+ * A RetroArch Cg program brings its own vertex program.  Its vertices are
+ * given in clip space and modelViewProj is the identity, so neither the
+ * matrix's order nor vita2d's matrix matters.  Uniforms are matched by the
+ * name after the last dot (IN.video_size, ORIG.texture_size, ...). */
+
+enum { UU_ZERO, UU_MVP, UU_VIDEO, UU_TEXTURE, UU_OUTPUT, UU_COUNT, UU_DIR };
+#define UU_MAX 24
+
+typedef struct
+{
+   const SceGxmProgramParameter *par;
+   int kind, n;
+} user_uni;
+
+typedef struct
+{
+   float x, y, z, u, v, r, g, b, a;
+} user_vertex;
+
+static struct
+{
+   SceGxmProgram         *vgxp, *fgxp;
+   SceGxmShaderPatcherId  vid, fid;
+   SceGxmVertexProgram   *vp;
+   SceGxmFragmentProgram *fp;
+   int                    vreg, freg;        /* registered with the patcher */
+   user_uni               vu[UU_MAX], fu[UU_MAX];
+   int                    nvu, nfu;
+   unsigned               samplers;          /* a bit per texture unit      */
+} U;
+
+static void user_release(void)
+{
+   SceGxmShaderPatcher *sp = vita2d_get_shader_patcher();
+   g_user_drop = 0;
+   if (U.vp || U.fp)
+      vita2d_wait_rendering_done();
+   if (U.fp)
+      sceGxmShaderPatcherReleaseFragmentProgram(sp, U.fp);
+   if (U.vp)
+      sceGxmShaderPatcherReleaseVertexProgram(sp, U.vp);
+   if (U.freg)
+      sceGxmShaderPatcherUnregisterProgram(sp, U.fid);
+   if (U.vreg)
+      sceGxmShaderPatcherUnregisterProgram(sp, U.vid);
+   free(U.vgxp);
+   free(U.fgxp);
+   memset(&U, 0, sizeof(U));
+}
+
+static void user_drop_pending(void)
+{
+   if (g_user_drop && !g_open && !g_rt)
+      user_release();
+}
+
+void vb_user_unload(void)
+{
+   if (g_open || g_rt)
+      g_user_drop = 1;
+   else
+      user_release();
+}
+
+static SceGxmProgram *user_gxp(const char *text, int vertex, char *why,
+                               size_t whylen)
+{
+   char path[128];
+   uint32_t h = fnv(vertex ? "user vertex 1" : "user fragment 1",
+                    fnv(text, 2166136261u));
+   unsigned size;
+   SceGxmProgram *p;
+   snprintf(path, sizeof(path), CACHE_DIR "/user-%08x-%c.gxp", (unsigned)h,
+            vertex ? 'v' : 'f');
+   if ((p = gxp_load(path)))
+      return p;
+   p = cg_compile_as(text, vertex ? "main_vertex" : "main_fragment",
+                     vertex ? SCE_SHACCCG_PROFILE_VP : SCE_SHACCCG_PROFILE_FP,
+                     1, 3, why, whylen, &size);
+   if (p)
+      cache_put(path, p, size);
+   return p;
+}
+
+static int user_uniforms(const SceGxmProgram *gxp, user_uni *out,
+                         unsigned *samplers)
+{
+   static const struct { const char *name; int kind; } known[] = {
+      { "modelViewProj", UU_MVP },     { "video_size", UU_VIDEO },
+      { "texture_size", UU_TEXTURE },  { "output_size", UU_OUTPUT },
+      { "frame_count", UU_COUNT },     { "frame_direction", UU_DIR } };
+   unsigned i, k, count = sceGxmProgramGetParameterCount(gxp);
+   int n = 0;
+   for (i = 0; i < count; i++)
+   {
+      const SceGxmProgramParameter *par = sceGxmProgramGetParameter(gxp, i);
+      const int cat = par ? (int)sceGxmProgramParameterGetCategory(par) : -1;
+      const char *name, *dot;
+      if (cat == SCE_GXM_PARAMETER_CATEGORY_SAMPLER && samplers)
+      {
+         unsigned unit = sceGxmProgramParameterGetResourceIndex(par);
+         if (unit < 16)
+            *samplers |= 1u << unit;
+      }
+      if (cat != SCE_GXM_PARAMETER_CATEGORY_UNIFORM || n >= UU_MAX)
+         continue;
+      name = sceGxmProgramParameterGetName(par);
+      dot = name ? strrchr(name, '.') : NULL;
+      if (dot)
+         name = dot + 1;
+      out[n].par = par;
+      out[n].kind = UU_ZERO;
+      for (k = 0; name && k < sizeof(known) / sizeof(known[0]); k++)
+         if (!strcmp(name, known[k].name))
+            out[n].kind = known[k].kind;
+      out[n].n = (int)(sceGxmProgramParameterGetComponentCount(par) *
+                       sceGxmProgramParameterGetArraySize(par));
+      if (out[n].n > 16)
+         out[n].n = 16;
+      n++;
+   }
+   return n;
+}
+
+/* The vertex program's inputs out of user_vertex, by their semantics. */
+static int user_attributes(const SceGxmProgram *gxp, SceGxmVertexAttribute *a,
+                           int max)
+{
+   unsigned i, count = sceGxmProgramGetParameterCount(gxp);
+   int n = 0;
+   for (i = 0; i < count; i++)
+   {
+      const SceGxmProgramParameter *par = sceGxmProgramGetParameter(gxp, i);
+      int sem, at, comps;
+      if (!par || sceGxmProgramParameterGetCategory(par) !=
+                  SCE_GXM_PARAMETER_CATEGORY_ATTRIBUTE)
+         continue;
+      sem = (int)sceGxmProgramParameterGetSemantic(par);
+      if (sem == SCE_GXM_PARAMETER_SEMANTIC_POSITION)
+      {
+         at = offsetof(user_vertex, x);
+         comps = 3;
+      }
+      else if (sem == SCE_GXM_PARAMETER_SEMANTIC_TEXCOORD)
+      {
+         at = offsetof(user_vertex, u);
+         comps = 2;
+      }
+      else if (sem == SCE_GXM_PARAMETER_SEMANTIC_COLOR)
+      {
+         at = offsetof(user_vertex, r);
+         comps = 4;
+      }
+      else
+         return -1;
+      if (n >= max)
+         return -1;
+      a[n].streamIndex = 0;
+      a[n].offset = (uint16_t)at;
+      a[n].format = SCE_GXM_ATTRIBUTE_FORMAT_F32;
+      a[n].componentCount = (uint8_t)comps;
+      a[n].regIndex = (uint16_t)sceGxmProgramParameterGetResourceIndex(par);
+      n++;
+   }
+   return n;
+}
+
+int vb_user_load(const char *source, char *why, size_t whylen)
+{
+   SceGxmShaderPatcher *sp;
+   SceGxmVertexAttribute attr[8];
+   SceGxmVertexStream stream;
+   int na;
+   if (!g_inited || !source)
+   {
+      snprintf(why, whylen, "not_ready");
+      return 0;
+   }
+   vb_user_unload();
+   if (g_user_drop)
+      return -1;
+   sp = vita2d_get_shader_patcher();
+   if (!(U.vgxp = user_gxp(source, 1, why, whylen)) ||
+       !(U.fgxp = user_gxp(source, 0, why, whylen)))
+      goto fail;
+   snprintf(why, whylen, "register_failed");
+   if (sceGxmProgramCheck(U.vgxp) != 0 || sceGxmProgramCheck(U.fgxp) != 0)
+      goto fail;
+   if (sceGxmShaderPatcherRegisterProgram(sp, U.vgxp, &U.vid) < 0)
+      goto fail;
+   U.vreg = 1;
+   if (sceGxmShaderPatcherRegisterProgram(sp, U.fgxp, &U.fid) < 0)
+      goto fail;
+   U.freg = 1;
+   na = user_attributes(U.vgxp, attr, (int)(sizeof(attr) / sizeof(attr[0])));
+   if (na <= 0)
+   {
+      snprintf(why, whylen, "unsupported_vertex_inputs");
+      goto fail;
+   }
+   stream.stride = sizeof(user_vertex);
+   stream.indexSource = SCE_GXM_INDEX_SOURCE_INDEX_16BIT;
+   snprintf(why, whylen, "link_failed");
+   if (sceGxmShaderPatcherCreateVertexProgram(sp, U.vid, attr, (unsigned)na,
+                                              &stream, 1, &U.vp) < 0)
+      goto fail;
+   if (sceGxmShaderPatcherCreateFragmentProgram(
+          sp, U.fid, SCE_GXM_OUTPUT_REGISTER_FORMAT_UCHAR4,
+          SCE_GXM_MULTISAMPLE_NONE, NULL, U.vgxp, &U.fp) < 0)
+      goto fail;
+   U.nvu = user_uniforms(U.vgxp, U.vu, NULL);
+   U.nfu = user_uniforms(U.fgxp, U.fu, &U.samplers);
+   snprintf(why, whylen, "ready");
+   return 1;
+fail:
+   user_release();
+   return 0;
+}
+
+static void user_set(void *buf, const user_uni *u, int n,
+                     const float val[][2], float frame)
+{
+   static const float identity[16] = { 1, 0, 0, 0, 0, 1, 0, 0,
+                                       0, 0, 1, 0, 0, 0, 0, 1 };
+   int i;
+   for (i = 0; i < n; i++)
+   {
+      float v[16] = { 0 };
+      if (u[i].kind == UU_MVP)
+         memcpy(v, identity, sizeof(v));
+      else if (u[i].kind == UU_COUNT)
+         v[0] = frame;
+      else if (u[i].kind == UU_DIR)
+         v[0] = 1.0f;
+      else if (u[i].kind != UU_ZERO)
+      {
+         v[0] = val[u[i].kind - UU_VIDEO][0];
+         v[1] = val[u[i].kind - UU_VIDEO][1];
+      }
+      if (u[i].n > 0)
+         sceGxmSetUniformDataF(buf, u[i].par, 0, (unsigned)u[i].n, v);
+   }
+}
+
+int vb_user_draw(vb_tex *t, const vb_tquad *q, float video_w, float video_h,
+                 int linear, unsigned frame)
+{
+   user_vertex *v;
+   float val[3][2], x0, y0, x1, y1, u0, v0, u1, v1;
+   const float *m = _vita2d_ortho_matrix;
+   void *buf;
+   int i;
+   if (!U.fp || g_user_drop || !t || !q || (!g_open && !g_rt) || t == g_rt)
+      return 0;
+   v = (user_vertex *)vita2d_pool_memalign(6 * sizeof(user_vertex),
+                                           sizeof(user_vertex));
+   if (!v)
+      return 0;
+   /* clip space, the same as vita2d's own vertex program makes */
+   x0 = sx(q->x0) * m[0] + m[12]; x1 = sx(q->x1) * m[0] + m[12];
+   y0 = sy(q->y0) * m[5] + m[13]; y1 = sy(q->y1) * m[5] + m[13];
+   u0 = q->u0 / (float)t->w; u1 = q->u1 / (float)t->w;
+   v0 = q->v0 / (float)t->h; v1 = q->v1 / (float)t->h;
+   for (i = 0; i < 6; i++)
+   {
+      const int right = i == 1 || i == 4 || i == 5;
+      const int low = i == 2 || i == 3 || i == 5;
+      v[i].x = right ? x1 : x0;
+      v[i].y = low ? y1 : y0;
+      v[i].z = 0.0f;
+      v[i].u = right ? u1 : u0;
+      v[i].v = low ? v1 : v0;
+      v[i].r = v[i].g = v[i].b = v[i].a = 1.0f;
+   }
+   val[0][0] = video_w;       val[0][1] = video_h;
+   val[1][0] = (float)t->w;   val[1][1] = (float)t->h;
+   val[2][0] = q->x1 - q->x0; val[2][1] = q->y1 - q->y0;
+   if (!vita2d_fragment_fence_record(&t->readers))
+      t->unfenced = 1;
+   sceGxmSetVertexProgram(_vita2d_context, U.vp);
+   sceGxmSetFragmentProgram(_vita2d_context, U.fp);
+   if (U.nvu && sceGxmReserveVertexDefaultUniformBuffer(_vita2d_context, &buf) == 0)
+      user_set(buf, U.vu, U.nvu, (const float (*)[2])val, (float)frame);
+   if (U.nfu && sceGxmReserveFragmentDefaultUniformBuffer(_vita2d_context, &buf) == 0)
+      user_set(buf, U.fu, U.nfu, (const float (*)[2])val, (float)frame);
+   sceGxmSetBackPolygonMode(_vita2d_context, SCE_GXM_POLYGON_MODE_TRIANGLE_FILL);
+   vita2d_texture_set_filters(t->t,
+      linear ? SCE_GXM_TEXTURE_FILTER_LINEAR : SCE_GXM_TEXTURE_FILTER_POINT,
+      linear ? SCE_GXM_TEXTURE_FILTER_LINEAR : SCE_GXM_TEXTURE_FILTER_POINT);
+   for (i = 0; i < 16; i++)
+      if (U.samplers & (1u << i))
+         sceGxmSetFragmentTexture(_vita2d_context, (unsigned)i, &t->t->gxm_tex);
+   sceGxmSetVertexStream(_vita2d_context, 0, v);
+   sceGxmDraw(_vita2d_context, SCE_GXM_PRIMITIVE_TRIANGLES,
+              SCE_GXM_INDEX_FORMAT_U16, vita2d_get_linear_indices(), 6);
+   return 1;
+}
+
 /* vb_term: the patcher goes with libvita2d. */
 static void prog_release(void)
 {
    SceGxmShaderPatcher *sp = vita2d_get_shader_patcher();
    int i;
    vita2d_wait_rendering_done();
+   user_release();
    for (i = 0; i < VB_PROGS; i++)
    {
       if (g_prog_state[i] > 0)

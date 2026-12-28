@@ -1885,6 +1885,10 @@ settings.help.gpu_look_lcd_rgb	LCD con franjas roja, verde y azul dentro de cada
 settings.help.gpu_look_lcd_worn	LCD usado: una estela tenue tras los píxeles en movimiento, un fondo color papel en las partes oscuras y el borde más oscuro. La calidad de imagen debe estar en No.
 # context: added with Retro Adhoc
 settings.help.gpu_look_off	Solo se dibujan los aspectos de arriba. Elige uno aquí para que lo dibuje la GPU.
+# context: set_help in ui_psp.c
+settings.help.gpu_look_own	Tu shader: un .cg de RetroArch de una pasada, o un .zip, en ux0:data/RetroAdhoc/shaders. Calidad de imagen en No.
+# context: set_help in ui_psp.c
+settings.help.gpu_look_own_failed	Este shader no ha funcionado; la imagen se dibuja sin él. log.txt dice por qué.
 # context: snprintf in ui_psp.c, set_help
 settings.help.hold_or_the_right_stick_left	Mantén %s o la palanca derecha a la izquierda para retroceder.
 # context: ui_psp.c, set_help
@@ -2262,6 +2266,8 @@ settings.value.gpu_lcd	LCD
 settings.value.gpu_lcd_rgb	LCD RGB
 # context: set_rows in ui_psp.c
 settings.value.gpu_lcd_worn	LCD usado
+# context: ui_psp.c, set_rows
+settings.value.gpu_own_none	Propios: ninguno
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.greyscale	Grises
 # context: value of the link status row: not drawn

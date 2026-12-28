@@ -3967,7 +3967,7 @@ static void settings_adjust(int id, int dir)
       ui_host_look_changed();
       break;
    case SET_GPULOOK:
-      ui_host_gpu_look_set((ui_host_gpu_look() + 6 + (dir < 0 ? -1 : 1)) % 6);
+      ui_host_gpu_look_step(dir < 0 ? -1 : 1);
       break;
    case SET_CRT:
       g_pcfg.crt = (g_pcfg.crt + 11 + (dir < 0 ? -1 : 1)) % 11;
@@ -4359,6 +4359,13 @@ static const char *set_help(int id)
          TR_KEY("settings.help.gpu_look_off"), TR_KEY("settings.help.gpu_look_lcd"),
          TR_KEY("settings.help.gpu_look_lcd_rgb"), TR_KEY("settings.help.gpu_look_lcd_worn"),
          TR_KEY("settings.help.gpu_look_crt"), TR_KEY("settings.help.gpu_look_crt_soft") };
+      if (ui_host_gpu_look() == 6)
+      {
+         char own[64];
+         return ui_host_gpu_own(own, sizeof(own)) == 2
+                   ? tr("settings.help.gpu_look_own_failed")
+                   : tr("settings.help.gpu_look_own");
+      }
       return tr(help[ui_host_gpu_look() % 6]);
    }
    case SET_CRT:      return tr("settings.help.coloured_stripes_like_a_crt_tube")
@@ -5293,6 +5300,14 @@ static ui_action screen_settings_page(unsigned edges)
                   g_pcfg.contrast ? tr("settings.value.on") : tr("settings.value.off"));
          break;
       case SET_GPULOOK:
+         if (ui_host_gpu_look() == 6)
+         {
+            char own[64];
+            const int st = ui_host_gpu_own(own, sizeof(own));
+            set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+                     st == 1 ? tr("settings.value.gpu_own_none") : own);
+            break;
+         }
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
                   tr(((const char *const[6]){ TR_KEY("settings.value.off"),
                         TR_KEY("settings.value.gpu_lcd"), TR_KEY("settings.value.gpu_lcd_rgb"),

@@ -1500,9 +1500,62 @@ static int      g_gx_always;   /* vid_set_gpu_time: every present timed    */
 static int      g_gx_sampling, g_gx_slow;
 static unsigned g_gx_mark, g_gx_samples, g_gx_avg, g_gx_max;
 
+/* The user's own shader (mode 6).  While it has not drawn GX_TRUSTED
+ * pictures, the file `marker` exists: after a crash of the compiler or the
+ * GPU the next start finds it and leaves the shader off (main_vita.c). */
+#define GX_OWN     6
+#define GX_TRUSTED 60
+static char    *g_own_text;
+static int      g_own_linear;
+static char     g_own_marker[512];
+static unsigned g_own_frames;
+
+static void own_marker(int on)
+{
+   FILE *f;
+   if (!g_own_marker[0])
+      return;
+   if (!on)
+      remove(g_own_marker);
+   else if ((f = fopen(g_own_marker, "wb")))
+      fclose(f);
+}
+
+/* Another look: it is tried afresh, a "too slow" one of before included. */
+static void gx_again(void)
+{
+   g_gx_state = 0;
+   g_gx_slow = 0;
+   g_gx_mark = g_gx_frames;
+}
+
 void vid_set_gpu_look(int mode)
 {
-   g_gx_on = mode >= 1 && mode <= 5 ? mode : 0;
+   mode = mode >= 1 && mode <= GX_OWN ? mode : 0;
+   if (mode == g_gx_on)
+      return;
+   VID_ENTER();
+   own_marker(0);
+   g_gx_on = mode;
+   gx_again();
+}
+
+void vid_set_user_shader(const char *text, int linear, const char *marker)
+{
+   VID_ENTER();
+   own_marker(0);
+   free(g_own_text);
+   g_own_text = text ? strdup(text) : NULL;
+   g_own_linear = linear;
+   snprintf(g_own_marker, sizeof(g_own_marker), "%s", marker ? marker : "");
+   vb_user_unload();
+   if (g_gx_on == GX_OWN)
+      gx_again();
+}
+
+int vid_user_shader_state(void)
+{
+   return g_gx_on == GX_OWN ? g_gx_state : 0;
 }
 
 void vid_set_gpu_time(int on)
@@ -1601,6 +1654,25 @@ static int gx_ready(void)
 {
    if (!g_gx_on || g_quality != 0)
       return 0;
+   if (!g_gx_state && g_gx_on == GX_OWN)
+   {
+      char why[384];
+      int rc;
+      if (!g_own_text)
+      {
+         g_gx_state = -1;
+         return 0;
+      }
+      own_marker(1);
+      g_own_frames = 0;
+      rc = vb_user_load(g_own_text, why, sizeof(why));
+      if (rc < 0)
+         return 0;
+      if (!rc)
+         own_marker(0);
+      g_gx_state = rc ? 1 : -1;
+      fe_evt("gpu_look on=%d mode=%d status=%s", rc, g_gx_on, why);
+   }
    if (!g_gx_state)
    {
       /* (the first time on a console: the compiler runs, a hitch of the
@@ -1630,8 +1702,29 @@ static int gx_draw(vb_tex *t, unsigned w, unsigned h, const vid_geo *g)
 {
    float u[VB_PROG_UNIFORMS][4];
    vb_tquad q;
-   vb_prog *p = vb_prog_get(gx_prog());
-   if (!p || !w || !h || g->sh <= 0)
+   vb_prog *p;
+   if (!w || !h || g->sh <= 0)
+      return 0;
+   q.x0 = (float)g->ox; q.y0 = (float)g->oy;
+   q.x1 = (float)(g->ox + g->dw); q.y1 = (float)(g->oy + g->dh);
+   q.u0 = 0; q.v0 = (float)g->sy0;
+   q.u1 = (float)w; q.v1 = (float)(g->sy0 + g->sh);
+   if (g_gx_on == GX_OWN)
+   {
+      backdrop_draw(geo_covers(g));
+      if (!vb_user_draw(t, &q, (float)w, (float)g->sh, g_own_linear,
+                        g_gx_frames))
+      {
+         g_gx_state = 0;          /* gone (vid_term): load it again */
+         return 0;
+      }
+      if (++g_own_frames == GX_TRUSTED)
+         own_marker(0);
+      g_gx_frames++;
+      return 1;
+   }
+   p = vb_prog_get(gx_prog());
+   if (!p)
       return 0;
    memset(u, 0, sizeof(u));
    u[0][0] = (float)w; u[0][1] = (float)h;
@@ -1643,10 +1736,6 @@ static int gx_draw(vb_tex *t, unsigned w, unsigned h, const vid_geo *g)
    u[3][0] = (float)g->sy0 / (float)h;
    u[3][1] = (float)h / (float)g->sh;
    backdrop_draw(geo_covers(g));
-   q.x0 = (float)g->ox; q.y0 = (float)g->oy;
-   q.x1 = (float)(g->ox + g->dw); q.y1 = (float)(g->oy + g->dh);
-   q.u0 = 0; q.v0 = (float)g->sy0;
-   q.u1 = (float)w; q.v1 = (float)(g->sy0 + g->sh);
    vb_pquads(p, t, NULL, &q, 1, u);
    g_gx_frames++;
    return 1;
@@ -2827,6 +2916,7 @@ int vid_dump_ge(const char *path)
 
 void vid_term(void)
 {
+   own_marker(0);
    {
       int k;
       for (k = 0; k < UPSCALE_SLOTS; k++)

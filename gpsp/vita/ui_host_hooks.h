@@ -84,10 +84,14 @@ void osd_session_chip_refresh(void);
  * Weak default: the renderer's part. */
 void ui_host_look_changed(void);
 
-/* Settings > Video > GPU look: 0 off, 1 LCD, 2 CRT, drawn by the GPU
- * (video_vita.c "the GPU looks"); kept in gpu-look.txt.  Weak default: off. */
+/* Settings > Video > GPU look: 0 off, 1-5 the built-in looks, 6 the user's
+ * own shader (<data>/shaders, shader_user.h), drawn by the GPU (video_vita.c
+ * "the GPU looks"); kept in gpu-look.txt.  step: the next or previous choice,
+ * each own shader being one.  own: the chosen shader's "3/12 name" into `out`;
+ * 0 fine, 1 the folder has none, 2 it did not work.  Weak default: off. */
 int  ui_host_gpu_look(void);
-void ui_host_gpu_look_set(int mode);
+void ui_host_gpu_look_step(int dir);
+int  ui_host_gpu_own(char *out, size_t cap);
 
 /* Settings > THIS GAME > Level (a tilt-sensor game): the way the Vita is
  * held now becomes the game's level (g_pgame.level_*).  0 = done, -1 = no

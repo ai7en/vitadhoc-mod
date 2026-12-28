@@ -209,6 +209,17 @@ int         vb_prog_probe(int n, char *out, size_t outlen);
 void        vb_pquads(vb_prog *p, vb_tex *t0, vb_tex *t1, const vb_tquad *q,
                       int n, const float uni[VB_PROG_UNIFORMS][4]);
 
+/* The user's own shader (shader_user.h): a RetroArch Cg program of one pass,
+ * main_vertex and main_fragment in one text.  One is held at a time.
+ * vb_user_load: 1 ready, 0 not (the reason in `why`), -1 ask again (a frame
+ * is open and the one before is still held).  vb_user_draw puts the texel
+ * rect of `q` on its screen rect; video_w/h is the picture's size for the
+ * program; 0 = nothing is loaded. */
+int  vb_user_load(const char *source, char *why, size_t whylen);
+void vb_user_unload(void);
+int  vb_user_draw(vb_tex *t, const vb_tquad *q, float video_w, float video_h,
+                  int linear, unsigned frame);
+
 #ifdef __cplusplus
 }
 #endif

@@ -946,6 +946,8 @@ settings.help.gpu_look_lcd_rgb	每个格子里有红、绿、蓝条纹，屏幕�
 # context: set_rows in ui_psp.c
 settings.help.gpu_look_lcd_worn	用旧的 LCD：移动像素后有淡淡拖影，暗处透出纸色底，边缘更暗。画质必须为关。
 settings.help.gpu_look_off	只绘制上面的效果。在此选择一种，则由 GPU 绘制。
+settings.help.gpu_look_own	自定义着色器：把单通道的 RetroArch .cg 或 .zip 放到 ux0:data/RetroAdhoc/shaders。画质须设为关。
+settings.help.gpu_look_own_failed	此着色器无法使用，画面未经它处理。原因见 log.txt。
 settings.help.hold_or_the_right_stick_left	按住 %s 或将右摇杆向左拨动即可后退。
 settings.help.hold_the_button_to_fast_forward	按住按键快进，或按一下切换。
 settings.help.hold_the_right_stick_left_to	将右摇杆向左拨动即可回到过去。
@@ -1138,6 +1140,7 @@ settings.value.gpu_lcd	LCD
 settings.value.gpu_lcd_rgb	LCD RGB
 # context: set_rows in ui_psp.c
 settings.value.gpu_lcd_worn	LCD 旧屏
+settings.value.gpu_own_none	自定义：无文件
 settings.value.greyscale	灰阶
 settings.value.hidden	隐藏
 settings.value.home	主屏幕

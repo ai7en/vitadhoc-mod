@@ -946,6 +946,8 @@ settings.help.gpu_look_lcd_rgb	LCD com faixas vermelha, verde e azul dentro de c
 # context: set_rows in ui_psp.c
 settings.help.gpu_look_lcd_worn	LCD usado: um rastro leve atrás dos pixels em movimento, fundo cor de papel nas partes escuras e a borda mais escura. A qualidade da imagem deve estar em Não.
 settings.help.gpu_look_off	Só os visuais acima são desenhados. Escolha um aqui para a GPU desenhá-lo.
+settings.help.gpu_look_own	Seu shader: um .cg do RetroArch de uma passagem, ou um .zip, em ux0:data/RetroAdhoc/shaders. Qualidade de imagem em Não.
+settings.help.gpu_look_own_failed	Este shader não funcionou; a imagem é desenhada sem ele. O motivo está no log.txt.
 settings.help.hold_or_the_right_stick_left	Segure %s ou o analógico direito para a esquerda para voltar.
 settings.help.hold_the_button_to_fast_forward	Segure o botão para avançar rápido, ou pressione para alternar.
 settings.help.hold_the_right_stick_left_to	Segure o analógico direito para a esquerda para voltar no tempo.
@@ -1138,6 +1140,7 @@ settings.value.gpu_lcd	LCD
 settings.value.gpu_lcd_rgb	LCD RGB
 # context: set_rows in ui_psp.c
 settings.value.gpu_lcd_worn	LCD usado
+settings.value.gpu_own_none	Próprios: nenhum
 settings.value.greyscale	Tons de cinza
 settings.value.hidden	Oculto
 settings.value.home	Início

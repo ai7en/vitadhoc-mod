@@ -592,3 +592,20 @@ void vb_pquads(vb_prog *p, vb_tex *t0, vb_tex *t1, const vb_tquad *q, int n,
       }
    }
 }
+
+/* The user's shaders are Cg: only the console has a compiler for them. */
+int vb_user_load(const char *source, char *why, size_t whylen)
+{
+   (void)source;
+   snprintf(why, whylen, "no_compiler");
+   return 0;
+}
+
+void vb_user_unload(void) { }
+
+int vb_user_draw(vb_tex *t, const vb_tquad *q, float video_w, float video_h,
+                 int linear, unsigned frame)
+{
+   (void)t; (void)q; (void)video_w; (void)video_h; (void)linear; (void)frame;
+   return 0;
+}

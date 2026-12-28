@@ -946,6 +946,8 @@ settings.help.gpu_look_lcd_rgb	LCD mit roten, grünen und blauen Streifen in jed
 # context: set_rows in ui_psp.c
 settings.help.gpu_look_lcd_worn	Ein gebrauchtes LCD: schwache Schlieren hinter bewegten Pixeln, papierfarbener Hintergrund in dunklen Teilen und dunklerer Rand. Bildqualität muss Aus sein.
 settings.help.gpu_look_off	Nur die obigen Looks werden gezeichnet. Hier einen Look wählen, damit ihn die GPU zeichnet.
+settings.help.gpu_look_own	Eigener Shader: RetroArch-.cg mit einem Durchgang oder .zip in ux0:data/RetroAdhoc/shaders. Bildqualität muss Aus sein.
+settings.help.gpu_look_own_failed	Dieser Shader hat nicht funktioniert, das Bild wird ohne ihn gezeichnet. Der Grund steht in log.txt.
 settings.help.hold_or_the_right_stick_left	Halte %s oder den rechten Stick links, um zurückzugehen.
 settings.help.hold_the_button_to_fast_forward	Halte die Taste zum Vorspulen oder drücke sie zum Umschalten.
 settings.help.hold_the_right_stick_left_to	Halte den rechten Stick links, um in der Zeit zurückzugehen.
@@ -1138,6 +1140,7 @@ settings.value.gpu_lcd	LCD
 settings.value.gpu_lcd_rgb	LCD RGB
 # context: set_rows in ui_psp.c
 settings.value.gpu_lcd_worn	LCD gebraucht
+settings.value.gpu_own_none	Eigene: keine
 settings.value.greyscale	Graustufen
 settings.value.hidden	Versteckt
 settings.value.home	Start

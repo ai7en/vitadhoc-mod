@@ -9,6 +9,7 @@ Retro Adhoc 2.0.4.1 is the first release of this fork of [VitAdhoc](https://gith
 - **Settings > About > Check for updates**: a newer release can be downloaded and installed from inside the app. Saves and settings stay.
 - **Settings > Video > GPU look**: LCD, LCD RGB, LCD worn, CRT, CRT soft. Needs `ur0:data/libshacccg.suprx` and Image quality Off.
 - **Home screen**: tab icons, larger game tiles; L / R switch consoles, Triangle scrapes the selected game.
+- **Your own shaders**: copy them to `ux0:data/RetroAdhoc/shaders`, then step past "CRT soft" in the GPU look row. Taken: RetroArch Cg shaders of one pass (`.cg`, and `.cgp` presets with `shaders = 1`), loose or as a `.zip`. Not taken: GLSL (`.glsl`), presets of several passes, lookup textures. A shader that is too heavy switches itself off; one that crashed the app is off at the next start.
 
 ## Changed
 

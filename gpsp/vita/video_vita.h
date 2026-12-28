@@ -189,6 +189,11 @@ const char *vid_smooth_note(void);
  * mode 0 off, 1 LCD, 2 LCD RGB, 3 LCD worn, 4 CRT, 5 CRT soft.  vid_gpu_look: is it the GPU's now, and the
  * pictures it has drawn so far. */
 void vid_set_gpu_look(int mode);
+/* Mode 6, the user's own shader: its Cg text (copied; NULL none), filtering,
+ * and the crash marker's path (video_vita.c).  State: 0 untried or another
+ * mode, 1 drawing, -1 did not compile, -2 too slow. */
+void vid_set_user_shader(const char *text, int linear, const char *marker);
+int  vid_user_shader_state(void);
 int  vid_gpu_look(unsigned *frames);
 /* on = 1: every present waits for the GPU and is timed (measuring only);
  * vid_gpu_time_stats: timed samples so far, the GPU's time over a frame

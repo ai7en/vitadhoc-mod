@@ -19,8 +19,15 @@
   and darkens the screen edge. The shaders are new and original to Retro Adhoc (MIT). Need Image quality Off
   and `ur0:data/libshacccg.suprx`; the look switches itself off when the GPU takes over 10 ms a frame. Kept in
   `gpu-look.txt`. Not yet confirmed on hardware.
+- **Your own shaders** (Settings > Video > GPU look, past "CRT soft"): RetroArch Cg shaders of one pass from
+  `ux0:data/RetroAdhoc/shaders`, as `.cg` files, `.cgp` presets with `shaders = 1` (their `filter_linear0` is
+  used), with their `#include` files, or all of that in a `.zip` that is unpacked once into a folder of its name.
+  Not taken: GLSL, presets of several passes, lookup textures. A shader that did not compile says so under the
+  row; one that is too heavy switches itself off; one that crashed the app is off at the next start. Not yet
+  confirmed on hardware.
 - Home: tab icons, glass plates under the status block and the key hints, larger game tiles; L / R switch
   consoles, Triangle scrapes the game; the key line says Scrape and Console.
+
 ## Unreleased
 
 - Video previews read the chroma plane as UV: with VU the colours came out blue (`video_uv_swap`

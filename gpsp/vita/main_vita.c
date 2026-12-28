@@ -139,6 +139,7 @@
 #include "clip_export.h"
 #include "online_vita.h"    /* ONLINE_APP_VERSION: the app's version */
 #include "radh_version.h"   /* RADH_VERSION: the release the update check compares */
+#include "shader_user.h"    /* the user's own GPU shaders */
 #include "ss_client.h"
 #include "ra_vita.h"
 #include "net_vita.h"
@@ -4969,25 +4970,102 @@ int ui_host_gpu_look(void)
    return g_sw.gpu_look;
 }
 
-void ui_host_gpu_look_set(int mode)
+/* The user's own shaders (<data>/shaders): listed when the Settings row
+ * reaches them, so files copied since the start are seen. */
+#define GPU_OWN 6
+static ushd_list g_shaders;
+static char      g_shader[USHD_NAME];      /* the chosen one, "" none */
+static int       g_shader_bad;             /* its files could not be read */
+
+static void gpu_shaders_scan(void)
+{
+   char dir[APP_PATH_CAP];
+   if (path_fmt(dir, sizeof(dir), "%s/shaders", g_app_root) != 0)
+      return;
+   ushd_scan(dir, &g_shaders);
+   fe_evt("shader_scan files=%d unpacked=%d bad_zips=%d skipped=%d",
+          g_shaders.count, g_shaders.unpacked, g_shaders.bad_zips,
+          g_shaders.skipped);
+}
+
+/* The setting onto the renderer. */
+static void gpu_look_apply(void)
+{
+   char dir[APP_PATH_CAP], marker[APP_PATH_CAP], why[64];
+   char *text = NULL;
+   int linear = 0;
+   g_shader_bad = 0;
+   if (g_sw.gpu_look == GPU_OWN && g_shader[0] &&
+       path_fmt(dir, sizeof(dir), "%s/shaders", g_app_root) == 0 &&
+       path_fmt(marker, sizeof(marker), "%s/shader-trying.txt", g_app_root) == 0)
+   {
+      text = ushd_load(dir, g_shader, &linear, why, sizeof(why));
+      if (!text)
+      {
+         g_shader_bad = 1;
+         fe_evt("shader_load ok=0 name=%s why=%s", g_shader, why);
+      }
+   }
+   vid_set_user_shader(text, linear, text ? marker : NULL);
+   vid_set_gpu_look(g_sw.gpu_look);
+   free(text);
+}
+
+void ui_host_gpu_look_step(int dir)
 {
    char path[APP_PATH_CAP];
    FILE *f;
-   g_sw.gpu_look = mode >= 1 && mode <= 5 ? mode : 0;
-   vid_set_gpu_look(g_sw.gpu_look);
+   int own, total, at;
+   if (g_sw.gpu_look != GPU_OWN || !g_shaders.count)
+      gpu_shaders_scan();
+   own = g_shaders.count ? g_shaders.count : 1;   /* one place says "none" */
+   total = GPU_OWN + own;
+   at = g_sw.gpu_look;
+   if (at == GPU_OWN)
+   {
+      int k = ushd_find(&g_shaders, g_shader);
+      at += k < 0 ? 0 : k;
+   }
+   at = (at + total + dir) % total;
+   g_sw.gpu_look = at < GPU_OWN ? at : GPU_OWN;
+   if (at >= GPU_OWN)
+      snprintf(g_shader, sizeof(g_shader), "%s",
+               g_shaders.count ? g_shaders.item[at - GPU_OWN].name : "");
+   gpu_look_apply();
    if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
       return;
    f = fopen(path, "wb");
    if (f)
    {
-      fprintf(f, "gpu_look=%d\n", g_sw.gpu_look);
+      fprintf(f, "gpu_look=%d\nshader=%s\n", g_sw.gpu_look, g_shader);
       fclose(f);
    }
 }
 
+int ui_host_gpu_own(char *out, size_t cap)
+{
+   const char *base;
+   const int k = ushd_find(&g_shaders, g_shader);
+   int len;
+   if (!g_shader[0])
+   {
+      snprintf(out, cap, "%s", "");
+      return 1;
+   }
+   base = strrchr(g_shader, '/');
+   base = base ? base + 1 : g_shader;
+   len = (int)strlen(base);
+   if (strrchr(base, '.'))
+      len = (int)(strrchr(base, '.') - base);
+   if (len > 22)
+      len = 22;
+   snprintf(out, cap, "%d/%d %.*s", k + 1, g_shaders.count, len, base);
+   return g_shader_bad || vid_user_shader_state() < 0 ? 2 : 0;
+}
+
 static void gpu_look_load(void)
 {
-   char path[APP_PATH_CAP], line[64];
+   char path[APP_PATH_CAP], line[64 + USHD_NAME];
    FILE *f;
    int v;
    if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
@@ -4996,9 +5074,29 @@ static void gpu_look_load(void)
    if (!f)
       return;
    if (fgets(line, sizeof(line), f) && sscanf(line, "gpu_look=%d", &v) == 1 &&
-       v >= 0 && v <= 5)
+       v >= 0 && v <= GPU_OWN)
       g_sw.gpu_look = v;
+   if (fgets(line, sizeof(line), f) && !strncmp(line, "shader=", 7))
+   {
+      line[strcspn(line, "\r\n")] = '\0';
+      snprintf(g_shader, sizeof(g_shader), "%s", line + 7);
+   }
    fclose(f);
+   if (g_sw.gpu_look != GPU_OWN)
+      return;
+   /* the last start did not get through this shader: off */
+   if (path_fmt(path, sizeof(path), "%s/shader-trying.txt", g_app_root) != 0)
+      return;
+   f = fopen(path, "rb");
+   if (f)
+   {
+      fclose(f);
+      remove(path);
+      g_sw.gpu_look = 0;
+      fe_evt("shader_off reason=crashed_last_time name=%s", g_shader);
+      return;
+   }
+   gpu_shaders_scan();
 }
 
 void ui_host_look_changed(void)
@@ -8141,7 +8239,7 @@ int main(int argc, char **argv)
    vid_set_tex_mem(g_sw.tex_mem);
    av_set_options(g_sw.video_uv_swap, g_sw.video_stride);
    gpu_look_load();
-   vid_set_gpu_look(g_sw.gpu_look);
+   gpu_look_apply();
    vid_set_gpu_time(g_sw.gpu_time);
    upscale_fade_drop(g_sw.fade_drop);
    /* The fourth CPU core (docs/FOURTH-CORE.md): probed once, here, before
