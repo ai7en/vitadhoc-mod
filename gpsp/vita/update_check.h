@@ -84,7 +84,11 @@ const char *upd_latest(void);
 /* The newer release's package (the asset RetroAdhoc.vpk: https url, size,
  * SHA-256) while a newer version is known: 1 = *out filled.  0 when the
  * release lists none, or the answer predates it. */
+#ifdef RADH_CLEAN              /* a clean build updates to a clean package only */
+#define UPD_ASSET_NAME "RetroAdhoc-clean.vpk"
+#else
 #define UPD_ASSET_NAME "RetroAdhoc.vpk"
+#endif
 int  upd_asset_get(upd_asset *out);
 
 /* 1 = the answer of a check the player asked for (or one made in the

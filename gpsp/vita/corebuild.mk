@@ -303,8 +303,21 @@ GB_OBJS += $(NES_OBJS)
 include $(GP)/vita/wswancore.mk
 GB_OBJS += $(WS_OBJS)
 # ---- the Accurate Game Boy core (Gambatte), in-process the same way: gambattecore.mk
+# CLEAN_BUILD=1: the build without parts whose licence limits what may be
+# shipped with them: no Gambatte (GPL-2.0 only; a stand-in refuses, so Game Boy
+# games run on TGB Dual), and in gpsp/vita/Makefile no snes.bin and no md.bin.
+CLEAN_BUILD ?= 0
+ifeq ($(CLEAN_BUILD),1)
+FE_FLAGS += -DRADH_CLEAN
+APP_DEFS += -DRADH_CLEAN
+$(B)/gbcore/gambatte_absent.o: $(GP)/gbcore/gambatte_absent.c $(GP)/gbcore/gambatte_host.h $(FE_STAMP)
+	@mkdir -p $(dir $@)
+	$(CC) $(FE_FLAGS) -c -o $@ $<
+GB_OBJS += $(B)/gbcore/gambatte_absent.o
+else
 include $(GP)/vita/gambattecore.mk
 GB_OBJS += $(GAM_OBJS)
+endif
 ifeq ($(HOST_OS),macos)
 MACHO_ARCHIVES += $(NES_PRIV) $(WS_PRIV) $(GAM_PRIV)
 endif

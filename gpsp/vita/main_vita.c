@@ -6759,7 +6759,11 @@ static int game_boot(const char *rom_path, fe_console_t console)
    cfg.gb_palette     = g_pcfg.gb_palette;
    cfg.gbc_raw_colors = !g_pcfg.gbc_color_correction;
    /* the Game Boy core: this game's own choice, else Settings > Gameplay > Game Boy core */
+#ifdef RADH_CLEAN
+   cfg.gb_accurate    = 0;                       /* no Gambatte in this build */
+#else
    cfg.gb_accurate    = g_pgame.on && g_pgame.gb_core >= 0 ? g_pgame.gb_core : g_pcfg.gb_core;
+#endif
    cfg.boot_status    = loading_stage;
 
    if (console == FE_CONSOLE_GBA)
@@ -8432,6 +8436,15 @@ int main(int argc, char **argv)
                     NULL, 2000);
          continue;
       }
+#ifdef RADH_CLEAN
+      if (console == FE_CONSOLE_SNES || ui_console_is_sega(console))
+      {
+         g_join_pending = 0;
+         app_notice(tr("notice.this_game_could_not_be_started"), base_name(rom_path),
+                    "This build has no SNES or Sega player.", 6000);
+         continue;
+      }
+#endif
       if (console == FE_CONSOLE_SNES)
       {
          /* Two players: Join online chose this game for a room (guest), or the list's Settings > Two players did (host or guest),

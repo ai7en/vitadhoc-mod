@@ -237,6 +237,10 @@ ifneq ($(strip $(BIOS)),)
 VPK_EXTRA += $(BIOS)=gba_bios.bin
 endif
 DIST_NOTICES := $(wildcard ../../licenses/*) $(wildcard ../../notices/*)
+ifeq ($(CLEAN_BUILD),1)
+DIST_NOTICES := $(filter-out %Gambatte-GPL-2.0.txt %GB-Gambatte.md %GenesisPlusGX-LICENSE.txt \
+                  %MD-GenesisPlusGX.md %SNES-Snes9x.md %SegaCD-disc-readers.txt,$(DIST_NOTICES))
+endif
 VPK_EXTRA += $(foreach f,$(DIST_NOTICES),$(f)=$(patsubst ../../%,%,$(f)))
 # ---- Retro Adhoc Updater (the in-app update) --------------------------------
 # updater/ is a SEPARATE PROGRAM (GPL-3.0, own bubble RADHUPDR): the system's
@@ -254,6 +258,8 @@ $(UPD_PKG)/eboot.bin: $(wildcard ../../updater/*.c ../../updater/*.h \
 	PATH="$(VITASDK)/bin:$$PATH" VITASDK="$(VITASDK)" $(MAKE) -C ../../updater
 	python3 ../../tools/updater/layout.py ../../.build/updater $(UPD_PKG) sce_sys/icon0.png
 $(addprefix $(UPD_PKG)/,$(filter-out eboot.bin,$(UPD_FILES))): $(UPD_PKG)/eboot.bin ;
+# (CLEAN_BUILD=1, corebuild.mk: neither player is packed)
+ifneq ($(CLEAN_BUILD),1)
 # ---- SNES (VitAdhoc 1.3) ---------------------------------------------------
 # snes.bin is a SEPARATE PROGRAM (../../snes: Snes9x core, own MIT frontend)
 # launched by VitAdhoc through plat_exec_program.  It is built by its own
@@ -282,6 +288,7 @@ VPK_EXTRA += $(MD_BIN)=md.bin \
              ../../md/core/PROVENANCE.md=licenses/GenesisPlusGX-PROVENANCE.md
 $(MD_BIN): FORCE
 	+$(MAKE) -C ../../md/vita
+endif
 FORCE:
 # The players' language catalogues (playerkit loads app0:lang/pk_<code>.txt; English is compiled in, so a missing one only means English).
 PK_LANG_FILES := $(wildcard ../../lang/pk_*.txt)

@@ -36,7 +36,11 @@
 extern "C" {
 #endif
 
+#ifdef RADH_CLEAN              /* a clean build updates to a clean package only */
+#define SU_ASSET_NAME "RetroAdhoc-clean.vpk"
+#else
 #define SU_ASSET_NAME "RetroAdhoc.vpk"
+#endif
 #define SU_HELPER_ID  "RADHUPDR"
 
 enum { SU_IDLE = 0, SU_DOWNLOAD, SU_PREPARE, SU_READY, SU_FAILED };

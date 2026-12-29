@@ -2911,6 +2911,10 @@ static int set_row_shown(int idx)
       return g_ov_browse || (g_pgame.on && app_quick_supported(g_pgame.console));
    if (idx == SET_QUICKGAME)
       return !g_ov_browse && g_pgame.on && app_quick_supported(g_pgame.console);
+#ifdef RADH_CLEAN
+   if (idx == SET_GBCORE || idx == SET_GBCOREGAME)   /* one Game Boy core: nothing to choose */
+      return 0;
+#endif
    if (idx == SET_GBCORE || idx == SET_GBCOREGAME)   /* the game list: the setting for every Game Boy game; a running game: its own */
       return idx == SET_GBCORE ? g_ov_browse || (g_pgame.on && (g_pgame.console == FE_CONSOLE_GB || g_pgame.console == FE_CONSOLE_GBC))
                                : !g_ov_browse && g_pgame.on && (g_pgame.console == FE_CONSOLE_GB || g_pgame.console == FE_CONSOLE_GBC);

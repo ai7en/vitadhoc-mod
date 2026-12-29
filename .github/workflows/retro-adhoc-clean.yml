@@ -1,0 +1,57 @@
+name: Retro Adhoc clean build
+
+# RetroAdhoc-clean.vpk: CLEAN_BUILD=1 leaves out the parts whose licence
+# limits what may be shipped with them (Snes9x, Genesis Plus GX, Gambatte).
+# The rest is as in retro-adhoc-build.yml.
+
+on:
+  push:
+    branches: [feat/user-cores]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vpk:
+    runs-on: ubuntu-latest
+    container:
+      image: vitasdk/vitasdk:latest
+    env:
+      VITASDK: /usr/local/vitasdk
+      PATH: /usr/local/vitasdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    steps:
+      - name: Tools
+        run: |
+          apt-get update -q
+          apt-get install -y -q python3 git cmake make zip
+      - uses: actions/checkout@v4
+      - name: Mbed TLS for the Vita
+        run: python3 tools/online/build-mbedtls.py --target vita --work /tls
+      - name: Libraries of the Updater (vita2d and what it links)
+        run: |
+          for p in vita2d libpng libjpeg-turbo freetype zlib bzip2; do
+            vdpm $p || true
+          done
+          ls $VITASDK/arm-vita-eabi/lib/libvita2d.a
+      - name: VPK
+        env:
+          SS_DEVID: ${{ secrets.SS_DEVID }}
+          SS_DEVPASS: ${{ secrets.SS_DEVPASS }}
+        run: |
+          make -C gpsp/vita -j4 vpk CLEAN_BUILD=1 BIOS= VITASDK=$VITASDK \
+            MBEDTLS=/tls/mbedtls/vita GIT_VERSION=2.0.4.1-retro
+          mv gpsp/vita/RetroAdhoc.vpk gpsp/vita/RetroAdhoc-clean.vpk
+          python3 - <<'PY'
+          import sys, zipfile
+          names = zipfile.ZipFile("gpsp/vita/RetroAdhoc-clean.vpk").namelist()
+          bad = [n for n in names if n in ("snes.bin", "md.bin") or "Gambatte" in n or "Snes9x" in n or "GenesisPlus" in n]
+          if bad or "eboot.bin" not in names:
+              sys.exit("not a clean package: %s" % bad)
+          PY
+          ls -l gpsp/vita/RetroAdhoc-clean.vpk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RetroAdhoc-clean-vpk
+          path: gpsp/vita/RetroAdhoc-clean.vpk
+          if-no-files-found: error

@@ -42,3 +42,12 @@ A core keeps its own licence. Check it before passing a module on.
 Save states, settings of a core, zipped games, hardware-rendered (OpenGL)
 cores, cores with threads of their own (untested), and the entry in Retro
 Adhoc's game list.
+
+## The clean build
+
+`make -C gpsp/vita vpk CLEAN_BUILD=1` (the workflow *Retro Adhoc clean build*)
+makes Retro Adhoc without Snes9x and Genesis Plus GX (non-commercial licences)
+and without Gambatte (GPL-2.0 only). GBA, Game Boy (TGB Dual), NES and
+WonderSwan stay; SNES and Sega games do not start. What is left is
+GPL-2.0-or-later, so GPL-3.0 shaders of your own can be used with it. Its
+in-app update looks for `RetroAdhoc-clean.vpk` in a release.
