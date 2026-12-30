@@ -1143,6 +1143,7 @@ settings.value.gpu_lcd_worn	LCD usado
 settings.value.gpu_own_none	Próprios: nenhum
 settings.value.greyscale	Tons de cinza
 settings.value.hidden	Oculto
+settings.value.cartridges	Cartuchos
 settings.value.home	Início
 settings.value.host_or_join	criar ou entrar
 settings.value.host_saves_and_states_on	salvar estados em %s

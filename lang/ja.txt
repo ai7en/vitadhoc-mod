@@ -1143,6 +1143,7 @@ settings.value.gpu_lcd_worn	LCD 使用感
 settings.value.gpu_own_none	自分: なし
 settings.value.greyscale	グレースケール
 settings.value.hidden	非表示
+settings.value.cartridges	カートリッジ
 settings.value.home	ホーム
 settings.value.host_or_join	ホストか参加
 settings.value.host_saves_and_states_on	%sでセーブデータとステートをホスト

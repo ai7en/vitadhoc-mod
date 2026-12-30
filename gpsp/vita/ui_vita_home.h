@@ -44,9 +44,11 @@
 #include "clip_vita.h"
 #include "gamedb.h"
 #include "artfetch.h"
+#include "cartart.h"
 #include "menu_load.h"
 #include "menu_files_private.h"
 #include "plat.h"
+#include "ss_client.h"
 
 #define UI_VITA_HOME_ASYNC 1
 
@@ -375,7 +377,10 @@ typedef struct
    unsigned epoch, attempts;
    uint64_t retry_us;
    unsigned art_epoch; /* hm_art_epoch when the picture was made           */
+   unsigned char blank, wanted; /* cartridge tiles: menu_load_result        */
 } hm_tile;
+/* whether the tiles held were made as cartridges */
+static int g_hm_carts_made = -1;
 
 static hm_tile g_hm_tile[HM_TILES];
 static vs_img *g_hm_tile_pool[HM_TILES];
@@ -550,6 +555,42 @@ static void hm_card(float x, float y, float s, int rom, uint32_t a)
    vs_text_fit(VS_CAPTION, name, s - (s >= 110 ? 20 : 12));
    vs_text_c(VS_CAPTION, x + s * 0.5f, y + s * 0.65f, name,
              VS_HEX(0xFFFFFF, (a * 230) / 255));
+}
+
+/* The name on a shell that has no picture: one line, or two where the
+ * label is tall enough. */
+static void hm_cart_name(float x, float y, float s, int rom, uint32_t a)
+{
+   const cart_shell *c = cartart_shell(g_pcfg.console);
+   char name[64], first[64];
+   float k = s / CART_EDGE, room, cx, cy;
+   uint32_t col;
+   int cut = 0, i;
+   if (!c)
+      return;
+   room = c->disc ? c->w * k * 0.6f : c->w * k - 8;
+   cx = x + (c->x + c->w * 0.5f) * k;
+   cy = y + (c->y + c->h * (c->disc ? 0.75f : 0.5f)) * k;
+   col = VS_HEX(c->disc ? 0x14161F : 0xFFFFFF, (a * 235) / 255);
+   rom_display_name(&g_roms[rom], name, sizeof(name), 1);
+   if (!c->disc && c->h * k >= 40 && vs_text_w(VS_CAPTION, name) > room)
+      /* the last space the first line still fits at */
+      for (i = 1; name[i]; i++)
+         if (name[i] == ' ')
+         {
+            snprintf(first, sizeof(first), "%.*s", i, name);
+            if (vs_text_w(VS_CAPTION, first) <= room)
+               cut = i;
+         }
+   if (cut)
+   {
+      snprintf(first, sizeof(first), "%.*s", cut, name);
+      vs_text_c(VS_CAPTION, cx, cy - 20, first, col);
+      memmove(name, name + cut + 1, strlen(name + cut + 1) + 1);
+      cy += 9;
+   }
+   vs_text_fit(VS_CAPTION, name, room);
+   vs_text_c(VS_CAPTION, cx, cy - 11, name, col);
 }
 
 /* ---- the focused game's picture ---------------------------------------- */
@@ -1570,16 +1611,21 @@ static void hm_row(const char *rom_dir, int cur, int n, float dy, int idle)
          int a = k < 0 ? 110 : 255;
          if (x > VS_W)
             break;
-         if (k == 0)
+         /* (the glow would fill the see-through corners of a cartridge) */
+         if (k == 0 && !g_pcfg.ui_carts)
          {
             vs_shadow(x - 6, y - 6, t->s + 12, t->s + 12, 22, 16,
                       VS_HEX(0xFFFFFF, 54));
          }
          if (t->state == 1 && t->img)
          {
-            vs_shadow(x, y + 6, t->s, t->s, t->s * 0.125f, 10,
-                      VS_HEX(0x000000, 90));
+            /* a cartridge's picture carries its own shadow */
+            if (!g_pcfg.ui_carts)
+               vs_shadow(x, y + 6, t->s, t->s, t->s * 0.125f, 10,
+                         VS_HEX(0x000000, 90));
             vs_img_draw(t->img, x, y, t->s, t->s, VS_HEX(0xFFFFFF, a), 1);
+            if (g_pcfg.ui_carts && t->blank)
+               hm_cart_name(x, y, t->s, rom, (uint32_t)a);
          }
          else
             hm_card(x, y, t->s, rom, (uint32_t)a);
@@ -2060,6 +2106,7 @@ static int hm_job(const char *rom_dir, int rom, menu_load_job *j)
    memcpy(j->stem, g_roms[rom].base, stem);
    strcpy(j->root, g_dir_base);
    j->console = g_pcfg.console;
+   j->cart = g_pcfg.ui_carts;
    j->generation = g_hm_generation;
    j->epoch = hm_epoch(rom);
    j->art_epoch = hm_art_epoch(rom);
@@ -2137,12 +2184,19 @@ static void hm_adopt_image(int rom, menu_load_result *r)
             }
             else status = ML_ERROR;
          }
-         if (im) t->state = 1;
+         if (im)
+         {
+            t->state = 1;
+            t->blank = r->job.cart && r->cart_blank;
+            t->wanted = r->job.cart && r->cart_wanted;
+         }
       }
       if (!im && !t->img) t->state = -1;
       t->epoch = r->job.epoch;
       t->art_epoch = r->job.art_epoch;
       t->retry_us = hm_retry(status, &t->attempts);
+      /* art may still come for a bare shell (put there by hand) */
+      if (im && t->blank) t->retry_us = plat_time_us() + 30000000u;
       return;
    }
    else if (r->kind == ML_STILL)
@@ -2240,6 +2294,20 @@ static void hm_load_pump(const char *rom_dir, int cur, int n, int n_scan, int id
    unsigned count = 1, total = 0;
    uint64_t now = plat_time_us();
    g_hm_uploaded = 0;
+   if (g_hm_carts_made != g_pcfg.ui_carts)
+   {
+      /* the look changed in Settings: no tile of the other kind stays */
+      for (int i = 0; i < HM_TILES; i++)
+      {
+         if (g_hm_tile[i].img)
+            vs_img_free(g_hm_tile[i].img);
+         memset(&g_hm_tile[i], 0, sizeof(g_hm_tile[i]));
+         g_hm_tile[i].rom = -1;
+      }
+      g_hm_carts_made = g_pcfg.ui_carts;
+      g_hm_art_all = g_hm_art_any = 1;
+      g_hm_load_dirty = 1;
+   }
    if (idle < IDLE_SELECTED || g_hm_load_rom != rom || g_hm_load_dirty ||
        g_hm_load_open != g_browser_state_open)
    {
@@ -2373,6 +2441,71 @@ static void home_modal_leave(int artwork_may_change)
    g_hm_load_dirty = 1;
 }
 
+/* ---- cartridge pictures from ScreenScraper ------------------------------
+ * With the player's own ScreenScraper account signed in, the game the
+ * "Cartridges" view rests on is asked about once, quietly (ss_cart).  The
+ * answer is a picture or a note that there is none, both kept on the card. */
+
+#define HM_CART_REST_US 1500000u
+
+static char g_hm_cart_asked[PSP_FILE_PATH_CAP];
+static int g_hm_cart_rom = -1, g_hm_cart_rest_rom = -1;
+static uint64_t g_hm_cart_since, g_hm_cart_wait;
+
+/* The job's stem, as hm_job makes it. */
+static void hm_cart_stem(int rom, char *out, size_t cap)
+{
+   size_t n = ui_rom_stem_length(g_roms[rom].base);
+   snprintf(out, cap, "%.*s", (int)n, g_roms[rom].base);
+}
+
+static void hm_cart_fetch(const char *rom_dir, int rom)
+{
+   extern char g_dir_base[];
+   char path[PSP_FILE_PATH_CAP], stem[256], user[48];
+   uint64_t now = plat_time_us();
+   hm_tile *t;
+   if (rom != g_hm_cart_rest_rom)
+   {
+      g_hm_cart_rest_rom = rom;
+      g_hm_cart_since = now;
+      return;
+   }
+   if (!g_pcfg.ui_carts || g_browser_state_open || g_shelf_del ||
+       now - g_hm_cart_since < HM_CART_REST_US || now < g_hm_cart_wait ||
+       ss_busy())
+      return;
+   t = hm_tile_peek(rom);
+   if (!t || t->state != 1 || !t->wanted || !ss_configured() ||
+       !ss_login_name(user, sizeof(user)) ||
+       psp_rom_path_join(path, sizeof(path), rom_dir, g_roms[rom].name) ||
+       !strcmp(path, g_hm_cart_asked))
+      return;
+   t->wanted = 0;
+   if (ss_cart(g_dir_base, path, g_roms[rom].base, g_pcfg.console) != 0)
+      return;
+   hm_cart_stem(rom, stem, sizeof(stem));
+   ss_cart_name(stem);
+   snprintf(g_hm_cart_asked, sizeof(g_hm_cart_asked), "%s", path);
+   g_hm_cart_rom = rom;
+}
+
+/* A quiet job ended (`r` = SS_DONE or SS_FAILED). */
+static void hm_cart_done(int r)
+{
+   if (r == SS_DONE && ss_cart_file()[0])
+   {
+      menu_files_art_added(ss_cart_file());
+      if (g_hm_cart_rom >= 0 && g_hm_cart_rom < BROWSER_MAX)
+         g_hm_art_dirty[g_hm_cart_rom] = 1, g_hm_art_any = 1;
+   }
+   else if (!ss_answered())
+      /* no network: not before five minutes; refused: not this time */
+      g_hm_cart_wait = ss_refused() ? ~0ull : plat_time_us() + 300000000u;
+   fe_evt("ss_cart result=%d answered=%d %s", r, ss_answered(), ss_detail());
+   g_hm_cart_rom = -1;
+}
+
 /* ---- the whole page ---------------------------------------------------- */
 
 static float g_hm_lift;               /* 0 = the row, 1 = the states        */
@@ -2387,6 +2520,8 @@ static void shell_home(const char *rom_dir, int cur, int n, int n_scan,
    hm_art_poll(rom_dir, n_scan, idle);
    hm_art_focus(rom_dir, rom, idle);
    hm_load_pump(rom_dir, cur, n, n_scan, idle);
+   if (n > 0)
+      hm_cart_fetch(rom_dir, rom);
    g_thm = &THM_DARK;
    g_hm_frame++;
    hm_ease(&g_hm_lift, g_browser_state_open ? 1.0f : 0.0f, 0.22f);
@@ -2734,6 +2869,9 @@ static unsigned home_remap(unsigned e)
 static void home_free(void)
 {
    int i;
+   /* a game may be starting: nobody would take a quiet job's answer */
+   ss_drop_quiet();
+   g_hm_cart_rom = g_hm_cart_rest_rom = -1;
    menu_load_pause();
    artfetch_nav_busy(0);
    if (++g_hm_generation == 0) ++g_hm_generation;

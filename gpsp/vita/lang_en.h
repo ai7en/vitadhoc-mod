@@ -1111,6 +1111,7 @@ static const struct { const char *key, *val; } i18n_en[] = {
    { "settings.value.auto", "Auto" },
    { "settings.value.automatic", "Automatic" },
    { "settings.value.by_name", "by name" },
+   { "settings.value.cartridges", "Cartridges" },
    { "settings.value.checking_of_have_covers", "Checking %d of %d - %d have covers" },
    { "settings.value.circle_is_a", "Circle is A" },
    { "settings.value.classic_lcd_tint", "Classic LCD tint" },

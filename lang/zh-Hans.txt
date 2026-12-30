@@ -1143,6 +1143,7 @@ settings.value.gpu_lcd_worn	LCD 旧屏
 settings.value.gpu_own_none	自定义：无文件
 settings.value.greyscale	灰阶
 settings.value.hidden	隐藏
+settings.value.cartridges	卡带
 settings.value.home	主屏幕
 settings.value.host_or_join	创建或加入
 settings.value.host_saves_and_states_on	在 %s 上共享存档和即时存档

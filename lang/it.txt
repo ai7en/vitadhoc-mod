@@ -1143,6 +1143,7 @@ settings.value.gpu_lcd_worn	LCD usurato
 settings.value.gpu_own_none	Tuoi: nessuno
 settings.value.greyscale	Scala di grigi
 settings.value.hidden	Nascosto
+settings.value.cartridges	Cartucce
 settings.value.home	Home
 settings.value.host_or_join	ospita o unisciti
 settings.value.host_saves_and_states_on	ospita salvataggi e stati su %s

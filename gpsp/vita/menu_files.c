@@ -3,6 +3,7 @@
 #endif
 #include "menu_load.h"
 #include "menu_files_private.h"
+#include "cartart.h"
 #include "gamedb.h"
 #include "i18n.h"
 #include "plat.h"
@@ -34,6 +35,12 @@ _Static_assert(ML_STATE_SLOTS == PSP_STATE_SLOT_COUNT,
 #define MF_SET(x, v) __atomic_store_n(&(x), (v), __ATOMIC_RELAXED)
 #define MF_ADD(x, v) __atomic_add_fetch(&(x), (v), __ATOMIC_RELAXED)
 static menu_files_diag g_diag;
+/* What a tile's pixels become (the worker's, set per call): a square crop,
+ * a whole cartridge picture, or a label on the shell in g_shell. */
+enum { MF_SQUARE = 0, MF_WHOLE, MF_LABEL };
+static int g_mode, g_mode_console, g_mode_region;
+static uint32_t g_shell[CART_EDGE * CART_EDGE];
+static int g_shell_console = -1;
 /* One dedicated menu worker owns the decoder and its accounting. */
 static int g_busy;
 static size_t g_used, g_output_bytes, g_limit = MENU_FILES_BUDGET;
@@ -292,6 +299,7 @@ static int mf_stat(const char *path, char *stamp)
  * are read again (at most every 5 s), and the opens are made as before. */
 #define PIX_N 32768u                     /* a power of two */
 static const char *const k_pix_dirs[] = { "boxart", "hero", "scenes", "titles",
+                                          "carts", "carts/ss",
                                           SIDECAR_THUMB_DIR,
                                           SIDECAR_ART_CACHE "/boxart",
                                           SIDECAR_ART_CACHE "/hero" };
@@ -487,14 +495,15 @@ static int pix_absent(const char *path)
    return 1;
 }
 
-static int mf_whole(const char *path, unsigned char **out, size_t *len)
+static int mf_whole_at(const char *path, int indexed, unsigned char **out,
+                       size_t *len)
 {
    int fd, rc;
    struct stat st;
    unsigned char *p = NULL;
    *out = NULL; *len = 0;
    if (mf_cancelled()) return ML_CANCELLED;
-   if (pix_absent(path))
+   if (indexed && pix_absent(path))
    {
       errno = ENOENT;            /* what the open would have said */
       return mf_missing();
@@ -519,6 +528,11 @@ static int mf_whole(const char *path, unsigned char **out, size_t *len)
    if (rc == ML_OK) *out = p;
    else { mf_free(p); *len = 0; }
    return rc;
+}
+
+static int mf_whole(const char *path, unsigned char **out, size_t *len)
+{
+   return mf_whole_at(path, 1, out, len);
 }
 
 static unsigned mf_u16(const unsigned char *p) { return p[0] | (unsigned)p[1] << 8; }
@@ -559,7 +573,7 @@ static int mf_raw(const unsigned char *file, size_t len, int shot,
    return ML_OK;
 }
 static int mf_decode(const unsigned char *file, size_t len, int title,
-                       uint32_t **pixels, unsigned *ow, unsigned *oh)
+                       int alpha, uint32_t **pixels, unsigned *ow, unsigned *oh)
 {
    int w = 0, h = 0, channels, x, y;
    unsigned char *src;
@@ -596,7 +610,8 @@ static int mf_decode(const unsigned char *file, size_t len, int title,
       for (x = 0; x < w; x++)
       {
          const unsigned char *s = src + ((size_t)y * w + x) * 4;
-         p[(size_t)y * w + x] = 0xff000000u | (uint32_t)s[2] << 16 |
+         p[(size_t)y * w + x] = (alpha ? (uint32_t)s[3] << 24 : 0xff000000u) |
+                                 (uint32_t)s[2] << 16 |
                                  (uint32_t)s[1] << 8 | s[0];
       }
    }
@@ -657,7 +672,7 @@ static int mf_output(const uint32_t *src, unsigned w, unsigned h,
    uint32_t *p;
    uint64_t t = plat_time_us();
    size_t bytes;
-   if (tile) ow = oh = ML_TILE_EDGE;
+   if (tile) ow = oh = g_mode == MF_SQUARE ? ML_TILE_EDGE : CART_EDGE;
    else
    {
       unsigned bw = title ? 240 : ML_IMAGE_MAX_W, bh = title ? 160 : ML_IMAGE_MAX_H;
@@ -675,7 +690,15 @@ static int mf_output(const uint32_t *src, unsigned w, unsigned h,
    if (bytes > g_limit || g_used > g_limit - bytes || !(p = (uint32_t *)malloc(bytes)))
       return ML_ERROR;
    g_used += bytes; g_output_bytes = bytes; mf_memory();
-   if (tile)
+   if (tile && g_mode == MF_WHOLE)
+      cartart_contain(src, (int)w, (int)h, p);
+   else if (tile && g_mode == MF_LABEL)
+   {
+      memcpy(p, g_shell, bytes);
+      cartart_label(p, g_mode_console, src, (int)w, (int)h);
+      cartart_tag(p, g_mode_console, g_mode_region);
+   }
+   else if (tile)
    {
       if (mf_square(src, (int)w, (int)h, p) == ML_CANCELLED)
       { free(p); g_used -= bytes; g_output_bytes = 0; mf_memory(); return ML_CANCELLED; }
@@ -702,7 +725,8 @@ static int mf_image(const char *path, int raw, int shot, int tile,
    int rc = mf_whole(path, &file, &len);
    if (rc != ML_OK) return rc;
    rc = raw || shot ? mf_raw(file, len, shot, &pixels, &w, &h) :
-                     mf_decode(file, len, title, &pixels, &w, &h);
+                     mf_decode(file, len, title, tile && g_mode == MF_WHOLE,
+                               &pixels, &w, &h);
    mf_free(file);
    if (rc == ML_OK) rc = mf_output(pixels, w, h, tile, title, out);
    mf_free(pixels);
@@ -789,6 +813,85 @@ static int mf_art(const menu_load_job *job, unsigned kind, menu_load_result *out
    /* Transient failures win, so the game is retried soon. */
    if (failure) return ML_ERROR;
    return invalid ? ML_INVALID : rc;
+}
+/* The app's shell for this console into g_shell. */
+static int mf_shell(int console)
+{
+   const cart_shell *s = cartart_shell(console);
+   const char *app = plat_app_dir();
+   size_t n = strlen(app), len;
+   char path[ML_PATH];
+   unsigned char *file;
+   uint32_t *pixels = NULL;
+   unsigned w = 0, h = 0;
+   int rc;
+   if (!s) return ML_ABSENT;
+   if (g_shell_console == console) return ML_OK;
+   rc = snprintf(path, sizeof(path), "%s%scarts/%s.png", app,
+                 n && app[n - 1] == ':' ? "" : "/", s->id);
+   if (rc < 0 || (size_t)rc >= sizeof(path)) return ML_ERROR;
+   rc = mf_whole_at(path, 0, &file, &len);
+   if (rc != ML_OK) return rc;
+   rc = mf_decode(file, len, 0, 1, &pixels, &w, &h);
+   mf_free(file);
+   if (rc == ML_OK && (w != CART_EDGE || h != CART_EDGE)) rc = ML_INVALID;
+   if (rc == ML_OK)
+   {
+      memcpy(g_shell, pixels, sizeof(g_shell));
+      g_shell_console = console;
+   }
+   mf_free(pixels);
+   return rc;
+}
+/* cartart.h: the player's picture, else ScreenScraper's, else a shell with
+ * the game's art on its label, else a bare shell. */
+static int mf_cart(const menu_load_job *job, menu_load_result *out)
+{
+   static const char *const dirs[] = { "carts", "carts/ss" };
+   static const char *const ext[] = { "png", "jpg", "jpeg" };
+   char path[ML_PATH];
+   unsigned d, i;
+   int rc, n;
+   g_mode_console = job->console;
+   g_mode_region = cartart_region(job->stem);
+   g_mode = MF_WHOLE;
+   for (d = 0; d < 2; d++)
+      for (i = 0; i < 3; i++)
+      {
+         n = snprintf(path, sizeof(path), "%s/%s/%s.%s", job->root, dirs[d],
+                      job->stem, ext[i]);
+         if (n < 0 || (size_t)n >= sizeof(path)) return ML_ERROR;
+         rc = mf_image(path, 0, 0, 1, 0, out);
+         if (rc == ML_OK || rc == ML_CANCELLED) return rc;
+      }
+   rc = mf_shell(job->console);
+   if (rc == ML_CANCELLED) return rc;
+   if (rc != ML_OK)
+   {
+      g_mode = MF_SQUARE;           /* no shell: the square tile */
+      return mf_art(job, ML_TILE, out);
+   }
+   n = snprintf(path, sizeof(path), "%s/carts/ss/%s.none", job->root,
+                job->stem);
+   if (n > 0 && (size_t)n < sizeof(path))
+   {
+      FILE *f = fopen(path, "rb");
+      out->cart_wanted = f == NULL;
+      if (f) fclose(f);
+   }
+   g_mode = MF_LABEL;
+   rc = mf_art(job, ML_TILE, out);
+   if (rc == ML_OK || rc == ML_CANCELLED || rc == ML_ERROR) return rc;
+   {
+      uint32_t *p = (uint32_t *)malloc(sizeof(g_shell));
+      if (!p) return ML_ERROR;
+      memcpy(p, g_shell, sizeof(g_shell));
+      cartart_tag(p, job->console, g_mode_region);
+      g_used += sizeof(g_shell); g_output_bytes = sizeof(g_shell); mf_memory();
+      out->pixels = p; out->w = out->h = CART_EDGE;
+      out->cart_blank = 1;
+   }
+   return ML_OK;
 }
 static int mf_header_blurb(const menu_load_job *job, char out[400])
 {
@@ -1124,8 +1227,11 @@ int menu_files_load(const menu_load_job *job, unsigned kind,
 #else
    MF_SET(g_diag.thread_tag, (uint32_t)(uintptr_t)pthread_self());
 #endif
-   rc = mf_cancelled() ? ML_CANCELLED : kind == ML_META ?
-                mf_metadata(job, &out->meta) : mf_art(job, kind, out);
+   g_mode = MF_SQUARE;
+   rc = mf_cancelled() ? ML_CANCELLED :
+        kind == ML_META ? mf_metadata(job, &out->meta) :
+        kind == ML_TILE && job->cart ? mf_cart(job, out) :
+                                       mf_art(job, kind, out);
    if (mf_cancelled()) rc = ML_CANCELLED;
    if (rc != ML_OK && out->pixels)
    { free(out->pixels); out->pixels = NULL; out->w = out->h = 0; }

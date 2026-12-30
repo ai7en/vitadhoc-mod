@@ -2,6 +2,16 @@
 
 ## Retro Adhoc (on VitAdhoc 2.0.4)
 
+- **Cartridges view** (Settings > Interface > Game list > Cartridges): the home screen's tiles are drawn as
+  cartridges, one shell per system (a disc for Sega CD), with USA / EUR / JPN marked from the file's name.
+  The picture on a tile is the first of: `carts/<rom name>.png` or `.jpg` in `ux0:data/RetroAdhoc/` (your own
+  picture of the cartridge, shown whole); `carts/ss/` (downloaded from ScreenScraper); a shell with the game's
+  box art on the label; a bare shell with the name. The shells are Retro Adhoc's own simplified drawings, not
+  copies of the makers' designs. With your own ScreenScraper account signed in, the game the list rests on for
+  1.5 seconds is looked up once and its cartridge picture, in the region the file's name says, is saved; a game
+  ScreenScraper has none for is noted and not asked again. Not yet confirmed on hardware.
+- **Fixed**: ScreenScraper scraping sent the wrong system for SNES and WonderSwan games and refused systems
+  after Game Boy Advance's first six.
 - **Update from inside the app** (Settings > About > Update): when the check finds a newer release, the row
   reads "Install 2.0.4.2"; X downloads `RetroAdhoc.vpk` from GitHub, checks its size and SHA-256 against what
   GitHub lists for the file, unpacks it, installs a small helper app (Retro Adhoc Updater, `RADHUPDR`) and

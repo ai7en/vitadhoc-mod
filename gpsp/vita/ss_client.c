@@ -1,5 +1,6 @@
 /* ss_client.c -- see ss_client.h. */
 #include "ss_client.h"
+#include "cartart.h"
 #include "cover_custom.h"
 
 #include <ctype.h>
@@ -26,12 +27,29 @@ static void ss_builtin_login(char *id, size_t idcap, char *pw, size_t pwcap)
 #define SS_API   "https://api.screenscraper.fr/api2/jeuInfos.php"
 #define SS_API_SEARCH "https://api.screenscraper.fr/api2/jeuRecherche.php"
 #define SS_SOFT  "RetroAdhoc"
-/* ScreenScraper's system ids, by fe_console_t: GBA 12, GB 9, GBC 10,
- * Mega Drive 1, NES 3, SNES 4. */
-static const int SS_SYSTEM[6] = { 12, 9, 10, 1, 3, 4 };
+/* ScreenScraper's system ids, by fe_console_t: GBA, GB, GBC, SNES, NES,
+ * WonderSwan (Color is 46), Mega Drive, Master System, Game Gear, SG-1000,
+ * Sega CD. */
+static const int SS_SYSTEM[] = { 12, 9, 10, 4, 3, 45, 1, 2, 21, 109, 20 };
+#define SS_CONSOLES ((int)(sizeof(SS_SYSTEM) / sizeof(SS_SYSTEM[0])))
+#define SS_CONSOLE_WSWAN 5
+#define SS_CONSOLE_SCD   10
+
+int ss_system_id(int console, const char *name)
+{
+   size_t n = name ? strlen(name) : 0;
+   if (console < 0 || console >= SS_CONSOLES)
+      return 0;
+   if (console == SS_CONSOLE_WSWAN && n > 4 && name[n - 4] == '.' &&
+       tolower((unsigned char)name[n - 3]) == 'w' &&
+       tolower((unsigned char)name[n - 2]) == 's' &&
+       tolower((unsigned char)name[n - 1]) == 'c')
+      return 46;
+   return SS_SYSTEM[console];
+}
 
 enum { ST_IDLE = 0, ST_HASH, ST_INFO, ST_NEXT, ST_DL, ST_SEARCH };
-enum { K_BOX = 0, K_TITLE, K_VIDEO, K_N };
+enum { K_BOX = 0, K_TITLE, K_VIDEO, K_CART, K_N };
 
 static struct
 {
@@ -46,6 +64,11 @@ static struct
    ss_hit hits[SS_HITS_MAX];
    int  nhits;
    char *json;                             /* the record, kept for the picks */
+   int  cart_only;                         /* ss_cart: no toasts            */
+   int  refused;                           /* quota or login: stop asking   */
+   char cart_file[1100];                   /* the cartridge picture written */
+   char cart_stem[256];                    /* the list's name for the game  */
+   int  answered;                          /* about the cartridge           */
 } S;
 
 /* The user's own login lives in <root>/screenscraper.txt (two lines). */
@@ -184,10 +207,10 @@ static int jstr(const char *a, const char *b, const char *key, char *out,
    return 1;
 }
 
-int ss_pick_media(const char *json, const char *type, char *url, size_t ucap,
-                  char *fmt, size_t fcap)
+static int pick_media(const char *json, const char *type,
+                      const char *const *REG, char *url, size_t ucap,
+                      char *fmt, size_t fcap)
 {
-   static const char *const REG[] = { "wor", "us", "eu", "ss", "jp", NULL };
    const char *m = strstr(json, "\"medias\"");
    int best = 99;
    if (!m)
@@ -231,6 +254,34 @@ int ss_pick_media(const char *json, const char *type, char *url, size_t ucap,
    return url[0] != '\0';
 }
 
+int ss_pick_media(const char *json, const char *type, char *url, size_t ucap,
+                  char *fmt, size_t fcap)
+{
+   return pick_media(json, type, cartart_ss_regions(CART_REG_NONE), url, ucap,
+                     fmt, fcap);
+}
+
+/* <root>/carts/ss/<stem>.none says the server has no cartridge picture, so
+ * the list does not ask again. */
+static void cart_note(int none)
+{
+   char path[1100];
+   snprintf(path, sizeof(path), "%s/carts", S.root);
+   mkdir(path, 0777);
+   snprintf(path, sizeof(path), "%s/carts/ss", S.root);
+   mkdir(path, 0777);
+   snprintf(path, sizeof(path), "%s/carts/ss/%s.none", S.root, S.cart_stem);
+   S.answered = 1;
+   if (none)
+   {
+      FILE *f = fopen(path, "w");
+      if (f)
+         fclose(f);
+   }
+   else
+      remove(path);
+}
+
 /* ---- the job -------------------------------------------------------------------- */
 
 static void finish(int result, const char *note)
@@ -242,36 +293,93 @@ static void finish(int result, const char *note)
    snprintf(S.note, sizeof(S.note), "%s", note);
 }
 
-int ss_start(const char *root, const char *path, const char *name,
-             int console)
+static int submit_info(void);
+
+/* What every new job clears.  `name` is the ROM's file name. */
+static void job_new(const char *root, const char *path, const char *name,
+                    int console)
 {
-   const char *dot;
-   if (S.state != ST_IDLE || !root || !path || !name || console < 0 ||
-       console > 5 || !ss_configured())
-      return -1;
+   char *dot;
    memset(S.url, 0, sizeof(S.url));
    memset(S.fmt, 0, sizeof(S.fmt));
    S.got = 0;
    S.result = 0;
    S.nhits = 0;
+   S.cart_only = 0;
+   S.refused = 0;
+   S.cart_file[0] = '\0';
+   S.answered = 0;
    S.gameid[0] = '\0';
+   S.md5[0] = '\0';
    S.console = console;
    snprintf(S.root, sizeof(S.root), "%s", root);
-   snprintf(S.path, sizeof(S.path), "%s", path);
+   snprintf(S.path, sizeof(S.path), "%s", path ? path : "");
    snprintf(S.name, sizeof(S.name), "%s", name);
    snprintf(S.stem, sizeof(S.stem), "%s", name);
    dot = strrchr(S.stem, '.');
    if (dot)
-      S.stem[dot - S.stem] = '\0';
-   S.md5[0] = '\0';
-   if (ra_http_hash_file(path) != 0)
+      *dot = '\0';
+   snprintf(S.cart_stem, sizeof(S.cart_stem), "%s", S.stem);
+}
+
+static int begin(const char *root, const char *path, const char *name,
+                 int console, int cart_only)
+{
+   if (S.state != ST_IDLE || !root || !path || !name || console < 0 ||
+       console >= SS_CONSOLES || !ss_configured())
       return -1;
-   S.state = ST_HASH;
+   job_new(root, path, name, console);
+   /* a disc image is hundreds of megabytes: it is known by its name */
+   if (console == SS_CONSOLE_SCD)
+   {
+      if (submit_info() != 0)
+         return -1;
+      S.state = ST_INFO;
+   }
+   else
+   {
+      if (ra_http_hash_file(path) != 0)
+         return -1;
+      S.state = ST_HASH;
+   }
+   S.cart_only = cart_only;
    snprintf(S.note, sizeof(S.note), "Looking the game up...");
    return 0;
 }
 
-static int submit_info(void);
+int ss_start(const char *root, const char *path, const char *name,
+             int console)
+{
+   return begin(root, path, name, console, 0);
+}
+
+int ss_cart(const char *root, const char *path, const char *name, int console)
+{
+   return begin(root, path, name, console, 1);
+}
+
+void ss_cart_name(const char *stem)
+{
+   if (stem && *stem)
+      snprintf(S.cart_stem, sizeof(S.cart_stem), "%s", stem);
+}
+
+int ss_answered(void) { return S.answered; }
+
+int ss_quiet(void) { return S.cart_only; }
+int ss_refused(void) { return S.refused; }
+const char *ss_cart_file(void) { return S.cart_file; }
+
+void ss_drop_quiet(void)
+{
+   if (S.state == ST_IDLE || !S.cart_only)
+      return;
+   ra_http_discard();
+   free(S.json);
+   S.json = NULL;
+   S.state = ST_IDLE;
+   S.result = 0;
+}
 
 /* ---- search ----------------------------------------------------------------- */
 
@@ -375,7 +483,7 @@ static int submit_search(const char *query)
    p = url + strlen(url);
    snprintf(p, sizeof(url) - (size_t)(p - url),
             "&softname=%s&output=json&systemeid=%d&recherche=%s", SS_SOFT,
-            SS_SYSTEM[S.console], q);
+            ss_system_id(S.console, S.name), q);
    if (S.user[0])
    {
       p = url + strlen(url);
@@ -390,24 +498,10 @@ static int submit_search(const char *query)
 int ss_search(const char *root, const char *path, const char *name,
               int console, const char *query)
 {
-   const char *dot;
    if (S.state != ST_IDLE || !root || !name || !query || !*query ||
-       console < 0 || console > 5 || !ss_configured())
+       console < 0 || console >= SS_CONSOLES || !ss_configured())
       return -1;
-   memset(S.url, 0, sizeof(S.url));
-   memset(S.fmt, 0, sizeof(S.fmt));
-   S.got = 0;
-   S.result = 0;
-   S.nhits = 0;
-   S.gameid[0] = '\0';
-   S.console = console;
-   snprintf(S.root, sizeof(S.root), "%s", root);
-   snprintf(S.path, sizeof(S.path), "%s", path ? path : "");
-   snprintf(S.name, sizeof(S.name), "%s", name);
-   snprintf(S.stem, sizeof(S.stem), "%s", name);
-   dot = strrchr(S.stem, '.');
-   if (dot)
-      S.stem[dot - S.stem] = '\0';
+   job_new(root, path, name, console);
    if (submit_search(query) != 0)
       return -1;
    S.state = ST_SEARCH;
@@ -435,7 +529,8 @@ int ss_pick(int i)
    return 0;
 }
 
-static const char *const DIR[K_N] = { "boxart", "titles", "videos" };
+static const char *const DIR[K_N] = { "boxart", "titles", "videos",
+                                      "carts/ss" };
 
 static int submit_info(void)
 {
@@ -451,11 +546,11 @@ static int submit_info(void)
    if (S.gameid[0])
       snprintf(p, sizeof(url) - (size_t)(p - url),
                "&softname=%s&output=json&systemeid=%d&gameid=%s", SS_SOFT,
-               SS_SYSTEM[S.console], S.gameid);
+               ss_system_id(S.console, S.name), S.gameid);
    else
       snprintf(p, sizeof(url) - (size_t)(p - url),
                "&softname=%s&output=json&systemeid=%d&romnom=%s", SS_SOFT,
-               SS_SYSTEM[S.console], nm);
+               ss_system_id(S.console, S.name), nm);
    if (S.md5[0])
    {
       p = url + strlen(url);
@@ -475,15 +570,22 @@ static int submit_info(void)
 /* The next wanted file after S.kind, or the end. */
 static void next_download(void)
 {
-   static const char *const LABEL[K_N] = { "cover", "title screen", "video" };
+   static const char *const LABEL[K_N] = { "cover", "title screen", "video",
+                                           "cartridge" };
    while (++S.kind < K_N)
    {
       char path[1100], dir[800];
       if (!S.url[S.kind][0])
          continue;
+      if (S.kind == K_CART)
+      {
+         snprintf(dir, sizeof(dir), "%s/carts", S.root);
+         mkdir(dir, 0777);
+      }
       snprintf(dir, sizeof(dir), "%s/%s", S.root, DIR[S.kind]);
       mkdir(dir, 0777);
-      snprintf(path, sizeof(path), "%s/%s.%s", dir, S.stem, S.fmt[S.kind]);
+      snprintf(path, sizeof(path), "%s/%s.%s", dir,
+               S.kind == K_CART ? S.cart_stem : S.stem, S.fmt[S.kind]);
       if (S.kind == K_BOX)
       {
          /* the cover goes through cover_custom.c (scaled, kept as the
@@ -502,6 +604,8 @@ static void next_download(void)
    }
    if (!S.got)
       finish(SS_FAILED, "ScreenScraper has nothing for this game");
+   else if (S.cart_only)
+      finish(SS_DONE, "Cartridge picture saved");
    else
       finish(SS_DONE, (S.got & 4) ? "Scraped: cover, title and video"
                                   : "Scraped from ScreenScraper");
@@ -566,14 +670,20 @@ int ss_pump(char *msg, size_t cap, int *got)
       {
          if (r.status == 200 && r.body && strstr(r.body, "\"medias\""))
          {
-            static const char *const T[K_N][2] = {
+            static const char *const T[K_CART][2] = {
                { "box-2D", NULL }, { "sstitle", NULL },
                { "video-normalized", "video" } };
             int k, i;
-            for (k = 0; k < K_N; k++)
+            for (k = 0; k < K_CART && !S.cart_only; k++)
                for (i = 0; i < 2 && T[k][i] && !S.url[k][0]; i++)
                   ss_pick_media(r.body, T[k][i], S.url[k], sizeof(S.url[k]),
                                 S.fmt[k], sizeof(S.fmt[k]));
+            /* the cartridge (or disc), in the region the file's name says */
+            if (!pick_media(r.body, "support-2D",
+                            cartart_ss_regions(cartart_region(S.cart_stem)),
+                            S.url[K_CART], sizeof(S.url[K_CART]),
+                            S.fmt[K_CART], sizeof(S.fmt[K_CART])))
+               cart_note(1);
             free(r.body);
             S.kind = -1;
             next_download();
@@ -594,6 +704,13 @@ int ss_pump(char *msg, size_t cap, int *got)
              : "ScreenScraper answered an error";
             if (r.body && strstr(r.body, "Erreur de login"))
                why = "ScreenScraper refused the login";
+            S.refused = r.status == 401 || r.status == 403 ||
+                        r.status == 426 || r.status == 429 ||
+                        r.status == 430 || r.status == 431 ||
+                        (r.body && strstr(r.body, "Erreur de login"));
+            /* the server answered: it does not know the game */
+            if (r.status == 404 || (r.status == 200 && r.body))
+               cart_note(1);
             free(r.body);
             finish(SS_FAILED, why);
          }
@@ -610,7 +727,15 @@ int ss_pump(char *msg, size_t cap, int *got)
             remove(tmp);
          }
          else if (r.status == 200)
+         {
             S.got |= 1 << S.kind;
+            if (S.kind == K_CART)
+            {
+               snprintf(S.cart_file, sizeof(S.cart_file), "%s/carts/ss/%s.%s",
+                        S.root, S.cart_stem, S.fmt[K_CART]);
+               cart_note(0);
+            }
+         }
          free(r.body);
          next_download();
       }

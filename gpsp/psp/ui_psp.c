@@ -3663,12 +3663,15 @@ static void settings_adjust(int id, int dir)
       break;
    case SET_SHELL:
 #ifdef VITA
-      /* home -> shelf -> marquee -> home (backwards with dir < 0) */
+      /* home -> cartridges -> shelf -> marquee -> home (backwards with
+       * dir < 0) */
       {
-         int k = g_pcfg.ui_home ? 0 : g_pcfg.ui_shell ? 2 : 1;
-         k = (k + (dir < 0 ? 2 : 1)) % 3;
-         g_pcfg.ui_home = k == 0;
-         g_pcfg.ui_shell = k == 2;
+         int k = g_pcfg.ui_home ? (g_pcfg.ui_carts ? 1 : 0)
+                                : g_pcfg.ui_shell ? 3 : 2;
+         k = (k + (dir < 0 ? 3 : 1)) % 4;
+         g_pcfg.ui_home = k <= 1;
+         g_pcfg.ui_carts = k == 1;
+         g_pcfg.ui_shell = k == 3;
       }
 #else
       g_pcfg.ui_shell = !g_pcfg.ui_shell;
@@ -5474,7 +5477,8 @@ static ui_action screen_settings_page(unsigned edges)
       case SET_SHELL:
          set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
 #ifdef VITA
-             g_pcfg.ui_home ? tr("settings.value.home") :
+             g_pcfg.ui_home ? (g_pcfg.ui_carts ? tr("settings.value.cartridges")
+                                               : tr("settings.value.home")) :
 #endif
              g_pcfg.ui_shell ? tr("settings.value.marquee") : tr("settings.value.shelf"));
          break;
@@ -15590,7 +15594,19 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
          static char last[160];
          char m[160];
          int got = 0, r;
-         if (ss_busy())
+         if (ss_busy() && ss_quiet())
+         {
+            /* a cartridge picture for the list: no toasts */
+            r = ss_pump(m, sizeof(m), &got);
+            if (r == SS_DONE || r == SS_FAILED)
+               hm_cart_done(r);
+            if ((edges & PSP_CTRL_TRIANGLE) && g_ssp.mode == 0)
+            {
+               osd_toast("ScreenScraper is busy, try again");
+               edges &= ~PSP_CTRL_TRIANGLE;
+            }
+         }
+         else if (ss_busy())
          {
             r = ss_pump(m, sizeof(m), &got);
             if (r != SS_IDLE && (r != SS_WORKING || strcmp(m, last)))
@@ -15608,6 +15624,8 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
                fe_evt("ss_scrape result=%d got=%d msg=%s %s", r, got, m,
                       ss_detail());
                last[0] = '\0';
+               if (got & 8)
+                  menu_files_art_added(ss_cart_file());
                if (got)
                {
                   artfetch_retry();       /* tile thumbnails are made again */

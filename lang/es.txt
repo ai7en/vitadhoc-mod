@@ -2272,6 +2272,7 @@ settings.value.gpu_own_none	Propios: ninguno
 settings.value.greyscale	Grises
 # context: value of the link status row: not drawn
 settings.value.hidden	Oculto
+settings.value.cartridges	Cartuchos
 # context: value of Game list look: tiles over your game (the home screen)
 settings.value.home	Inicio
 # context: set_item in ui_psp.c, screen_settings_page

@@ -35,6 +35,7 @@ typedef struct menu_load_job
     * its artwork key (tile, still), advanced only between batches. */
    uint32_t generation, focus, epoch, art_epoch;
    int console;
+   int cart;                  /* the tile is a cartridge (cartart.h) */
    unsigned tasks;
    char rom[ML_PATH], root[ML_PATH], stem[ML_STEM], state1[ML_PATH];
 } menu_load_job;
@@ -55,6 +56,10 @@ typedef struct menu_load_result
 {
    menu_load_job job;
    unsigned kind, slot, source;
+   /* cartridge tiles: blank = no art, the UI writes the game's name on the
+    * label; wanted = neither a picture of the cartridge nor the note that
+    * ScreenScraper has none, so it may be asked */
+   unsigned char cart_blank, cart_wanted;
    int status;
    menu_load_meta meta;
    uint32_t *pixels;

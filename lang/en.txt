@@ -2274,6 +2274,8 @@ settings.value.gpu_own_none	Own: no files
 settings.value.greyscale	Greyscale
 # context: value of the link status row: not drawn
 settings.value.hidden	Hidden
+# context: value of Game list look: the home screen with cartridges for tiles
+settings.value.cartridges	Cartridges
 # context: value of Game list look: tiles over your game (the home screen)
 settings.value.home	Home
 # context: set_item in ui_psp.c, screen_settings_page

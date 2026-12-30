@@ -9,6 +9,8 @@
  *    boxart/<name>.png|jpg    "box-2D"          (replaces the libretro one)
  *    titles/<name>.png|jpg    "sstitle"
  *    videos/<name>.mp4        "video-normalized", else "video"
+ *    carts/ss/<name>.png      "support-2D", in the file name's region: the
+ *                             cartridge itself (the "Cartridges" view)
  *
  * One request for the game's record (jeuInfos.php: the file's MD5 and name
  * identify it), then one download per picture.  ScreenScraper needs a
@@ -40,12 +42,32 @@ int  ss_login_name(char *out, size_t cap);     /* 1 = a user is set */
 /* 1 when a developer login is set (without it the server refuses). */
 int  ss_configured(void);
 /* Begin one game.  `root` = the data folder, `path` = the ROM's whole path,
- * `name` = its file name with extension, `console` 0..5 (fe_console_t:
- * GBA, GB, GBC, MD, NES, SNES).  0 = started; -1 = busy / no login / bad
+ * `name` = its file name with extension, `console` = fe_console_t (all of
+ * them).  0 = started; -1 = busy / no login / bad
  * arguments (ss_pump says why). */
 int  ss_start(const char *root, const char *path, const char *name,
               int console);
 int  ss_busy(void);
+/* The cartridge picture alone, for the game the list rests on: like ss_start,
+ * but ss_quiet() says so and the UI shows no toasts.  A game the server has
+ * no picture of gets carts/ss/<name>.none. */
+int  ss_cart(const char *root, const char *path, const char *name,
+             int console);
+int  ss_quiet(void);
+/* The list's name for the game under way (what carts/ss/ files it under);
+ * by default the file name without its last extension. */
+void ss_cart_name(const char *stem);
+/* The server said what it has of the cartridge (a picture, or nothing). */
+int  ss_answered(void);
+/* The last job was refused (login, quota): do not ask on your own again. */
+int  ss_refused(void);
+/* The cartridge picture the last job wrote, or "". */
+const char *ss_cart_file(void);
+/* Forget a quiet job under way (a game is starting): the shared HTTP slot
+ * must not wait for someone to take its answer. */
+void ss_drop_quiet(void);
+/* ScreenScraper's system id (`name`: a .wsc is WonderSwan Color); 0 = none. */
+int  ss_system_id(int console, const char *name);
 enum { SS_IDLE = 0, SS_WORKING = 1, SS_DONE = 2, SS_FOUND = 3, SS_FAILED = -1 };
 #define SS_HITS_MAX 30
 typedef struct { char id[16]; char name[96]; } ss_hit;
@@ -62,7 +84,7 @@ const char *ss_detail(void);
 int  ss_parse_search(const char *json, ss_hit *out, int max);
 /* One step.  Returns SS_*; `msg` always holds a line fit for a toast.  SS_DONE
  * and SS_FAILED are each returned once, then SS_IDLE.  `got` (may be NULL)
- * gets a bit set per thing written: 1 cover, 2 title, 4 video. */
+ * gets a bit set per thing written: 1 cover, 2 title, 4 video, 8 cartridge. */
 int  ss_pump(char *msg, size_t cap, int *got);
 
 /* Pure helpers, public for the tests. */

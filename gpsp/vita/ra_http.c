@@ -602,8 +602,24 @@ static int submit(const char *url, const char *post, const char *type,
                   int hash);
 static int g_dl_pending;       /* submit() hands this to the job: a path */
 
+/* the submitter's own: ra_http_discard() */
+static int g_discard;
+
+static void drop_discarded(void)
+{
+   if (g_discard && A_LOAD(H.state) == ST_DONE)
+   {
+      free(H.res.body);
+      H.res.body = NULL;
+      H.res.len = 0;
+      g_discard = 0;
+      A_STORE(H.state, ST_EMPTY);
+   }
+}
+
 int ra_http_submit(const char *url, const char *post, const char *type)
 {
+   drop_discarded();
    if (A_LOAD(H.state) == ST_EMPTY && H.dl)
    {
       free(H.dl);
@@ -618,6 +634,7 @@ int ra_http_download(const char *url, const char *path)
    int rc;
    if (!path || !*path)
       return -1;
+   drop_discarded();
    if (A_LOAD(H.state) != ST_EMPTY)
       return -1;
    copy = strdup(path);
@@ -653,6 +670,7 @@ int ra_http_hash_file_nes(const char *path)
 static int submit(const char *url, const char *post, const char *type,
                   int hash)
 {
+   drop_discarded();
    if (A_LOAD(H.state) != ST_EMPTY || !url)
       return -1;
    if (!H.running)
@@ -681,8 +699,16 @@ static int submit(const char *url, const char *post, const char *type,
    return 0;
 }
 
+void ra_http_discard(void)
+{
+   if (A_LOAD(H.state) != ST_EMPTY)
+      g_discard = 1;
+   drop_discarded();
+}
+
 int ra_http_take(ra_http_res *res)
 {
+   drop_discarded();
    if (A_LOAD(H.state) != ST_DONE)
       return 0;
    *res = H.res;
@@ -694,6 +720,7 @@ int ra_http_take(ra_http_res *res)
 
 int ra_http_idle(void)
 {
+   drop_discarded();
    return A_LOAD(H.state) == ST_EMPTY;
 }
 

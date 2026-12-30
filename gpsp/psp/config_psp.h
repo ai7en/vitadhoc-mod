@@ -171,6 +171,8 @@ typedef struct
    /* The Vita's home screen (vita/ui_vita_home.h) in place of ui_shell's
     * list: 1 = home (default), 0 = the shelf or marquee ui_shell says. */
    int  ui_home;
+   /* the home screen's tiles are cartridges (vita/cartart.h); with ui_home */
+   int  ui_carts;
    /* The home screen's previews (vita/clip_vita.h): 1 = the last ten
     * seconds of a game are kept when it is left, and play when the row
     * rests on it (default); 0 = nothing is recorded, the still shows. */

@@ -58,7 +58,7 @@ APP_SRCS      += update_check.c update_ver.c selfupdate.c selfup_fetch.c selfup_
 APP_SRCS      += preview_vita.c
 APP_SRCS      += avclip_vita.c
 APP_SRCS      += menu_diag.c
-APP_SRCS      += menu_load.c menu_files.c
+APP_SRCS      += menu_load.c menu_files.c cartart.c
 # names in other alphabets: kana, kanji, Hangul, accents, drawn from font files
 # on demand (vglyph.h; playerkit's glyph cache, MIT, in glyph_glue.cpp)
 APP_SRCS      += vglyph.c glyph_glue.cpp
@@ -114,6 +114,8 @@ APP_LIBS_VITA := -lSceHttp_stub -lSceSsl_stub -lSceAvPlayer_stub -lSceSysmodule_
 VPK_EXTRA     :=
 
 VPK_EXTRA     += assets/gamedb.txt=gamedb.txt
+# the "Cartridges" view's shells (tools/carts/make_shells.py)
+VPK_EXTRA     += $(foreach f,gba gb gbc snes nes ws md sms gg sg scd,assets/carts/$(f).png=carts/$(f).png)
 # the UI's fonts beyond ASCII (tools/font/make_fonts.py; SIL OFL, licenses/):
 # the CJK file is read by the app and by both players the first time a name
 # needs it; the two Latin ones are the players' (the app has Inter inside it)

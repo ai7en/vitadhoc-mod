@@ -61,6 +61,9 @@ int  ra_http_download(const char *url, const char *path);
 int  ra_http_take(ra_http_res *res);
 /* 1 = nothing in flight and nothing waiting to be taken. */
 int  ra_http_idle(void);
+/* The answer of the job in flight is nobody's: it is dropped when it comes.
+ * From the thread that submits and takes. */
+void ra_http_discard(void);
 /* At exit: the thread is told to stop and given timeout_us to do so. */
 void ra_http_stop(uint32_t timeout_us);
 
