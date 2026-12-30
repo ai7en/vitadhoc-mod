@@ -32,6 +32,7 @@ UI_WEAK int ui_host_sensor_level(void)
 
 UI_WEAK int  ui_host_gpu_look(void) { return 0; }
 UI_WEAK void ui_host_gpu_look_step(int dir) { (void)dir; }
+UI_WEAK void ui_host_gpu_look_set(int look) { (void)look; }
 UI_WEAK int  ui_host_gpu_own(char *out, size_t cap) { if (cap) out[0] = '\0'; return 1; }
 
 /* ---- section 2: the look ------------------------------------------------- */

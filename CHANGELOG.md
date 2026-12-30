@@ -2,6 +2,11 @@
 
 ## Retro Adhoc (on VitAdhoc 2.0.4)
 
+- **Settings have tabs and drop-down lists.** Each section (Display, Gameplay, This game, Controls, Library,
+  Interface, Achievements, Link setup, About) is a tab: L / R or a tap switches, and UP / DOWN past a tab's
+  end walk into the next one. A value with three or more choices is marked with a small triangle; X opens its
+  list (X chooses, O closes, a tap works too). LEFT / RIGHT still step through the values. On / Off rows are
+  as before. Not yet confirmed on hardware.
 - **Cartridges view** (Settings > Interface > Game list > Cartridges): the home screen's tiles are drawn as
   cartridges, one shell per system (a disc for Sega CD), with USA / EUR / JPN marked from the file's name.
   The picture on a tile is the first of: `carts/<rom name>.png` or `.jpg` in `ux0:data/RetroAdhoc/` (your own

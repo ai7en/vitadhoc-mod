@@ -5011,10 +5011,24 @@ static void gpu_look_apply(void)
    free(text);
 }
 
-void ui_host_gpu_look_step(int dir)
+/* Draw with the look now chosen and keep the choice (gpu-look.txt). */
+static void gpu_look_keep(void)
 {
    char path[APP_PATH_CAP];
    FILE *f;
+   gpu_look_apply();
+   if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
+      return;
+   f = fopen(path, "wb");
+   if (f)
+   {
+      fprintf(f, "gpu_look=%d\nshader=%s\n", g_sw.gpu_look, g_shader);
+      fclose(f);
+   }
+}
+
+void ui_host_gpu_look_step(int dir)
+{
    int own, total, at;
    if (g_sw.gpu_look != GPU_OWN || !g_shaders.count)
       gpu_shaders_scan();
@@ -5031,15 +5045,23 @@ void ui_host_gpu_look_step(int dir)
    if (at >= GPU_OWN)
       snprintf(g_shader, sizeof(g_shader), "%s",
                g_shaders.count ? g_shaders.item[at - GPU_OWN].name : "");
-   gpu_look_apply();
-   if (path_fmt(path, sizeof(path), "%s/gpu-look.txt", g_app_root) != 0)
+   gpu_look_keep();
+}
+
+void ui_host_gpu_look_set(int look)
+{
+   if (look < 0 || look > GPU_OWN)
       return;
-   f = fopen(path, "wb");
-   if (f)
+   if (look == GPU_OWN)
    {
-      fprintf(f, "gpu_look=%d\nshader=%s\n", g_sw.gpu_look, g_shader);
-      fclose(f);
+      /* the player's own: the one chosen before, else the first */
+      gpu_shaders_scan();
+      if (ushd_find(&g_shaders, g_shader) < 0)
+         snprintf(g_shader, sizeof(g_shader), "%s",
+                  g_shaders.count ? g_shaders.item[0].name : "");
    }
+   g_sw.gpu_look = look;
+   gpu_look_keep();
 }
 
 int ui_host_gpu_own(char *out, size_t cap)

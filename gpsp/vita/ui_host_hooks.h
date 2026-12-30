@@ -91,6 +91,7 @@ void ui_host_look_changed(void);
  * 0 fine, 1 the folder has none, 2 it did not work.  Weak default: off. */
 int  ui_host_gpu_look(void);
 void ui_host_gpu_look_step(int dir);
+void ui_host_gpu_look_set(int look);   /* 0..5 built in, 6 the player's own */
 int  ui_host_gpu_own(char *out, size_t cap);
 
 /* Settings > THIS GAME > Level (a tilt-sensor game): the way the Vita is

@@ -3076,6 +3076,27 @@ static const unsigned char set_sec_order[] = {
 static short set_disp[SET_COUNT];     /* display position -> enum row */
 static short set_pos[SET_COUNT];      /* enum row -> display position */
 
+#ifdef VITA
+/* The header of the section a row belongs to: its tab (ui_vita_settings.h). */
+static int set_sec_of(int idx)
+{
+   while (idx > 0 && !set_rows[idx].header)
+      idx--;
+   return idx;
+}
+#endif
+
+/* Drawn on the page as it stands. */
+static int set_row_listed(int idx)
+{
+#ifdef VITA
+   return !set_rows[idx].header && set_row_shown(idx) &&
+          set_sec_of(idx) == set_sec_of(g_cursor);
+#else
+   return set_row_shown(idx);
+#endif
+}
+
 static void set_order_init(void)
 {
    int n = 0, k, j;
@@ -3100,7 +3121,7 @@ static int set_last_shown(void)
    int p;
    set_order_init();
    for (p = SET_COUNT - 1; p > 0; p--)
-      if (set_row_shown(set_disp[p]))
+      if (set_row_listed(set_disp[p]))
          break;
    return set_disp[p];
 }
@@ -3132,7 +3153,7 @@ static int set_row_y(int idx)
    int y = SET_VIEW_TOP, p;
    set_order_init();
    for (p = 0; p < set_pos[idx]; p++)
-      if (set_row_shown(set_disp[p]))
+      if (set_row_listed(set_disp[p]))
          y += set_rows[set_disp[p]].header ? SET_HDR_PITCH : SET_PITCH;
    return y;
 }
@@ -4196,10 +4217,24 @@ static const char *set_cap(const char *s)
    return o;
 }
 
+#ifdef VITA
+/* Non-NULL: a row writes its value here instead of drawing itself
+ * (ui_vita_settings.h, the drop-down's labels). */
+static char *g_set_capture;
+static size_t g_set_capture_cap;
+#endif
+
 static void set_item_raw(int y, int sel, int enabled, const char *label,
                          const char *value)
 {
    char lb[96], vb[96];
+#ifdef VITA
+   if (g_set_capture)
+   {
+      snprintf(g_set_capture, g_set_capture_cap, "%s", value ? value : "");
+      return;
+   }
+#endif
 #ifdef VITA
    /* A label and its value that do not fit the row together (a long
     * translation, Text size Large, a long name): the value keeps at least two
@@ -4838,6 +4873,643 @@ static int ss_settings_typed(void)
 }
 #endif
 
+/* One row, by its kind: the label and what it is set to. */
+static void set_draw_row(int i, int y)
+{
+   switch (i)
+   {
+#ifdef VITA
+   case SET_NAME:
+      set_item_raw(y, g_cursor == i, 1, tr(set_rows[i].label), g_pcfg.nick);
+      break;
+   case SET_CONN:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               conn_name(g_pcfg.net_conn));
+      break;
+   case SET_DELAY:
+   {
+      char d[16];
+      if (g_pcfg.link_delay)
+         snprintf(d, sizeof(d), g_pcfg.link_delay == 1 ? tr("settings.value.frame")
+                  : tr("settings.value.frames"), g_pcfg.link_delay);
+      else
+         snprintf(d, sizeof(d), tr("settings.value.auto"));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), d);
+      break;
+   }
+#endif
+   case SET_ROOM:
+   {
+      char lbl[ROOM_LABEL_CAP];
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               room_label(g_pcfg.group, lbl, sizeof(lbl)));
+      break;
+   }
+   case SET_LINKMODE:
+      set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
+               linkmode_value());
+      break;
+   case SET_OSD:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.osd_wireless ? tr("settings.value.shown") : tr("settings.value.hidden"));
+      break;
+   case SET_SHARE:
+   {
+      char lbl[ROOM_LABEL_CAP], v[96];   /* a translation's bytes: Japanese is 3 a character */
+      snprintf(v, sizeof(v), tr("settings.value.host_saves_and_states_on"),
+               room_label(g_pcfg.group, lbl, sizeof(lbl)));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_JOIN:
+#ifdef VITA
+   {
+      char lbl[ROOM_LABEL_CAP], v[96];
+      snprintf(v, sizeof(v), tr("settings.value.the_one_on"),
+               room_label(g_pcfg.group, lbl, sizeof(lbl)));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+#else
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), NULL);
+      break;
+#endif
+#ifdef VITA
+   case SET_ONLINE_JOIN:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), tr("settings.value.type_a_room_code"));
+      break;
+   case SET_SNES_TWO:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), tr("settings.value.host_or_join"));
+      break;
+#endif
+   case SET_FASTLINK:
+      set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
+               !set_row_enabled(i) ? tr("settings.value.gba_link_cable_only")
+               : g_pcfg.fast_link ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_SCALE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          vid_scale_name(g_pcfg.scale));
+      break;
+   case SET_FILTER:
+#ifdef VITA
+      /* Never greyed: at the integer scales (2x, 3x, 4x crop) nearest,
+       * bilinear and sharp all draw the same exact pixels, but "LCD grid"
+       * still adds its grid, so the row always has something to choose. */
+      /* Under Original: what is drawn, not Auto's stored filter. */
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          vid_filter_name(g_pcfg.quality == PCFG_QUALITY_ORIGINAL
+                          ? VID_FILTER_SHARP : g_pcfg.filter));
+#else
+      /* 2x samples nearest whatever this says; say so. */
+      set_item(y, g_cursor == i, g_pcfg.scale != VID_SCALE_INT2,
+          tr(set_rows[i].label),
+          g_pcfg.scale == VID_SCALE_INT2 ? "sharp (2x)"
+                                         : vid_filter_name(g_pcfg.filter));
+#endif
+      break;
+   case SET_AMBIENT:
+#ifdef VITA
+   {
+      char v[8];
+      snprintf(v, sizeof(v), "%d", g_pcfg.glow);
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.glow ? v : tr("settings.value.off"));
+      break;
+   }
+#else
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          pcfg_ambient_name(g_pcfg.ambient));
+      break;
+#endif
+   case SET_FFMULT:
+#ifdef VITA
+   {
+      char v[40];
+      const int snd = ff_steps[ff_step_now()].sound;
+      snprintf(v, sizeof(v), "%s%s", pcfg_ff_name(),
+               snd == 2 ? tr("settings.value.normal_pitch") : snd ? tr("settings.value.with_sound") : "");
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+#else
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), pcfg_ff_name());
+      break;
+#endif
+   case SET_FFMODE:
+   {
+      /* Names the button it is about, which is no longer always
+       * Square; with the default binding this reads exactly as 3.0. */
+      char lbl[48], b[32];
+      unsigned ffb = g_pcfg.controls.bind[CTL_SC_FF];
+      if (ffb == CTL_SQUARE)
+         snprintf(lbl, sizeof(lbl), "%s", tr(set_rows[i].label));
+      else
+      {
+         ctl_format(ffb, b, sizeof(b), CTL_UI_NAMES, "none");
+         snprintf(lbl, sizeof(lbl), tr("settings.value.ff_button"), b);
+      }
+      set_item(y, g_cursor == i, 1, lbl,
+          g_pcfg.ff_hold ? tr("ui.hold") : tr("ui.toggle"));
+      break;
+   }
+#ifdef VITA
+   case SET_COLOR:
+      /* the NES has a television, not an LCD */
+      set_item(y, g_cursor == i, set_row_enabled(i),
+               pcfg_display_console() == FE_CONSOLE_NES ? tr("settings.value.ntsc_colours")
+                                                        : tr(set_rows[i].label),
+               pcfg_color_name(pcfg_display_console(), g_pcfg.color));
+      break;
+   case SET_SCREEN:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.screen == 1 ? tr("settings.value.oled_pch_1000")
+               : g_pcfg.screen == 2 ? tr("settings.value.lcd_pch_2000")
+               : g_pcfg.screen == 3 ? "PS TV" : tr("settings.value.auto"));
+      break;
+   case SET_LANGUAGE:
+   {
+      char v[64];
+      if (g_pcfg.language == I18N_AUTO)
+         snprintf(v, sizeof(v), "%s (%s)", tr("settings.value.automatic"), i18n_native[i18n_current()]);
+      else
+         snprintf(v, sizeof(v), "%s", i18n_native[g_pcfg.language]);
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_TEXTSIZE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.text_large ? tr("settings.value.large") : tr("settings.value.normal"));
+      break;
+   case SET_CONTRAST:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.contrast ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_GPULOOK:
+      if (ui_host_gpu_look() == 6)
+      {
+         char own[64];
+         const int st = ui_host_gpu_own(own, sizeof(own));
+         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+                  st == 1 ? tr("settings.value.gpu_own_none") : own);
+         break;
+      }
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               tr(((const char *const[6]){ TR_KEY("settings.value.off"),
+                     TR_KEY("settings.value.gpu_lcd"), TR_KEY("settings.value.gpu_lcd_rgb"),
+                     TR_KEY("settings.value.gpu_lcd_worn"), TR_KEY("settings.value.gpu_crt"),
+                     TR_KEY("settings.value.gpu_crt_soft") })[ui_host_gpu_look() % 6]));
+      break;
+   case SET_BLEND:
+   case SET_GRID:
+   case SET_LCDGRID:
+   case SET_CRT:
+   {
+      char v[8];
+      const int n = i == SET_BLEND ? g_pcfg.ghost
+                  : i == SET_GRID ? g_pcfg.scan
+                  : i == SET_CRT ? g_pcfg.crt : g_pcfg.grid;
+      snprintf(v, sizeof(v), "%d", n);
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), n ? v : tr("settings.value.off"));
+      break;
+   }
+   case SET_NESWIDE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.nes_wide == 1 ? tr("settings.value.on") : g_pcfg.nes_wide == 2 ? tr("settings.value.off") : tr("settings.value.auto"));
+      break;
+   case SET_NESPAL:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.nes_pal_smooth ? tr("settings.value.smooth_50_hz") : tr("settings.value.true_50_hz"));
+      break;
+   case SET_WSBLEND:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.ws_blend ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_WSROT:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               pcfg_ws_rotation_name(g_pgame.ws_rotation));
+      break;
+   case SET_WSVPLAY:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.ws_vplay ? tr("settings.value.turn_the_vita") : tr("settings.value.upright"));
+      break;
+   case SET_WSPAL:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.ws_palette ? tr("settings.value.classic_lcd_tint") : tr("settings.value.greyscale"));
+      break;
+   case SET_CAMERA:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               pcfg_camera_name(g_pgame.camera));
+      break;
+   case SET_PRINTER:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.gb_printer ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_GBTYPE:
+   {
+      int k = gbtype_now();
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               k == 1 ? "Game Boy" : k == 2 ? "Game Boy Color" : tr("settings.value.auto"));
+      break;
+   }
+   case SET_EXPORT:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_export_dest ? tr("settings.value.plain_sav") : tr("settings.value.for_retroarch"));
+      break;
+   case SET_ABOUT_UPDATE:
+   {
+      static char upd_val[48];
+      if (ui_host_update_percent() >= 0)
+         snprintf(upd_val, sizeof(upd_val), "%d%%", ui_host_update_percent());
+      else if (ui_host_update_ready())
+         snprintf(upd_val, sizeof(upd_val), tr("settings.value.install_version"),
+                  ui_host_update_version());
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               ui_host_update_percent() >= 0 || ui_host_update_ready() ? upd_val
+               : g_pcfg.update_check ? tr("settings.value.daily") : tr("settings.value.off"));
+      break;
+   }
+   case SET_ABOUT_CORE4:
+      /* "in use", "not available" or "off" (core4_status, handoff_glue.h) */
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), ui_host_core4_status());
+      break;
+   case SET_OVERLAY:
+   {
+      char v[64];
+      const char *n = ui_host_overlay_name();
+      if (!ui_host_overlay_on())
+         snprintf(v, sizeof(v), "%s", tr("settings.value.off"));
+      else if (n && n[0])
+         snprintf(v, sizeof(v), tr("settings.value.on_2"), n);
+      else
+         snprintf(v, sizeof(v), tr("settings.value.on_none_in_overlays"));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_SHOTDIR:
+   {
+      const char *d = ui_host_shot_dir();
+      set_item_raw(y, g_cursor == i, 1, tr(set_rows[i].label),
+                   d && d[0] ? d : "screenshots/");
+      break;
+   }
+   case SET_WIDE:
+      set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
+               pcfg_wide_modes(pcfg_display_console())
+               ? pcfg_wide_name(g_pcfg.wide) : "-");
+      break;
+   case SET_WFILL:
+      set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
+               set_row_enabled(i) ? pcfg_wide_fill_name(g_pcfg.wide_fill)
+                                  : "-");
+      break;
+   case SET_REWIND:
+   {
+      char d[16];
+      if (!g_pcfg.rewind)
+         snprintf(d, sizeof(d), "%s", tr("settings.value.off"));
+      else if (g_pcfg.rewind < 60)
+         snprintf(d, sizeof(d), "%d s", g_pcfg.rewind);
+      else
+         snprintf(d, sizeof(d), tr("settings.value.min"), g_pcfg.rewind / 60);
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), d);
+      break;
+   }
+#endif
+#ifdef VITA
+case SET_ABSWAP:
+   {
+      char v[40];
+      snprintf(v, sizeof(v), "%s%s",
+               ui_host_ab_circle() ? tr("settings.value.circle_is_a") : tr("settings.value.cross_is_a"),
+               g_pcfg.ab_buttons < 0 ? tr("settings.value.as_the_vita") : "");
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_STICKRW:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.stick_rewind ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_TAPMENU:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.tap_menu ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_SHOTCOMBO:
+   {
+      char v[40];
+      unsigned sb = g_pcfg.controls.bind[CTL_SC_SHOT];
+      if (!sb)
+         snprintf(v, sizeof(v), "%s", tr("settings.value.off"));
+      else if (sb == (CTL_L | CTL_R | CTL_SELECT))
+         snprintf(v, sizeof(v), tr("settings.value.on_l_r_select"));
+      else
+         ctl_value(sb, v, sizeof(v));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+#endif
+   case SET_CONTROLS:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          ctl_is_default(&g_pcfg.controls)
+             ? tr("settings.value.default") : tr("settings.value.custom"));
+      break;
+   case SET_THEME:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.theme ? tr("settings.value.light") : tr("settings.value.dark"));
+      break;
+   case SET_SHELL:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+#ifdef VITA
+          g_pcfg.ui_home ? (g_pcfg.ui_carts ? tr("settings.value.cartridges")
+                                            : tr("settings.value.home")) :
+#endif
+          g_pcfg.ui_shell ? tr("settings.value.marquee") : tr("settings.value.shelf"));
+      break;
+#ifdef VITA
+   case SET_PREVIEW:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.previews ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_QUALITY:
+   {
+      /* Auto says what it is doing when the look governor eased it */
+      const char *eased = g_pcfg.quality == PCFG_QUALITY_AUTO
+                          ? ui_host_look_label() : NULL;
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               eased ? eased : pcfg_quality_name(g_pcfg.quality));
+      break;
+   }
+   case SET_REFRESH:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), tr("settings.value.scan_now"));
+      break;
+   case SET_COVERS:
+   {
+      char v[80];
+      int seen = 0, total = 0, have = 0;
+      if (ui_cover_progress(&seen, &total, &have))
+         snprintf(v, sizeof(v), tr("settings.value.checking_of_have_covers"), seen, total, have);
+      else if (total)
+         snprintf(v, sizeof(v), tr("settings.value.of_games_have_covers"), have, total);
+      else
+         snprintf(v, sizeof(v), "%s", tr("settings.value.not_checking"));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+#endif
+   case SET_FPS:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.show_fps ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+#ifdef VITA
+   case SET_CPU:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          ui_host_cpu_fast() ? tr("settings.value.500_mhz_fast") : tr("settings.value.444_mhz_standard"));
+      break;
+   case SET_STEADY:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.steady_pacing ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_QUICK:
+   {
+      const int q = g_pcfg.quick_response < 0 ? app_quick_default(pcfg_display_console()) : g_pcfg.quick_response;
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               q == 0 ? tr("settings.value.off") : q == 1 ? tr("settings.value.auto") : tr("settings.value.on"));
+      break;
+   }
+   case SET_REARTOUCH:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.rear_touch ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_REARGAME:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.rear < 0 ? tr("settings.value.settings") : g_pgame.rear ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_PORT2:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.nes_port2 == PCFG_PORT2_ZAPPER ? tr("settings.value.zapper")
+               : g_pgame.nes_port2 == PCFG_PORT2_PAD ? tr("settings.value.controller") : tr("settings.value.auto"));
+      break;
+   case SET_BTNTEST:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), "");
+      break;
+   case SET_GBCORE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.gb_core ? tr("settings.value.accurate") : tr("settings.value.standard"));
+      break;
+   case SET_GBCOREGAME:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.gb_core < 0 ? tr("settings.value.settings") : g_pgame.gb_core ? tr("settings.value.accurate") : tr("settings.value.standard"));
+      break;
+   case SET_QUICKGAME:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.quick < 0 ? tr("settings.value.settings") : g_pgame.quick == 0 ? tr("settings.value.off")
+               : g_pgame.quick == 1 ? tr("settings.value.auto") : tr("settings.value.on"));
+      break;
+   case SET_HANDOFF:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.smooth_handoff ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_CORE4:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.core4_off ? tr("settings.value.off") : tr("settings.value.auto"));
+      break;
+   case SET_SPEED:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.full_speed ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_SGB:
+   {
+      int en = set_row_enabled(i);
+      set_item(y, g_cursor == i, en, tr(set_rows[i].label),
+               !en ? tr("settings.value.gb_only") : g_pcfg.sgb_border ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   }
+   case SET_RA_ACCOUNT:
+   {
+      char nm[64], v[80];
+      int st = ra_account(nm, sizeof(nm));
+      if (st == RA_ACCT_IN)
+         snprintf(v, sizeof(v), "%s", nm);
+      else if (st == RA_ACCT_BUSY)
+         snprintf(v, sizeof(v), tr("settings.value.signing_in"));
+      else
+         snprintf(v, sizeof(v), tr("settings.value.sign_in"));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_RA_HARDCORE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               ra_hardcore_pref() ? tr("settings.value.on_from_the_next_game") : tr("settings.value.off"));
+      break;
+   case SET_RA_OFFLINE:
+   {
+      char v[48];
+      if (ra_offline_pref() && ra_offline_waiting())
+         snprintf(v, sizeof(v), tr("settings.value.on_n_waiting"),
+                  ra_offline_waiting());
+      else
+         snprintf(v, sizeof(v), "%s", ra_offline_pref()
+                  ? tr("settings.value.on") : tr("settings.value.off"));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_RA_INDIC:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               ra_indicators_pref() ? tr("settings.value.on") : tr("settings.value.off"));
+      break;
+   case SET_RA_LIST:
+   {
+      unsigned have = 0, total = 0;
+      char v[32];
+      ra_summary(&have, &total, NULL, NULL, NULL);
+      snprintf(v, sizeof(v), tr("settings.value.of"), have, total);
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_COVERPIC:
+      set_item(y, g_cursor == i, g_cover_row != 0, tr(set_rows[i].label),
+               g_cover_row == 2 ? tr("settings.value.your_own") :
+               g_cover_row == 1 ? tr("settings.value.automatic") : tr("settings.value.no_game"));
+      set_row_trace(g_cursor == i, "cover", tr(set_rows[i].label));
+      break;
+   case SET_SS:
+   {
+      char nm[48];
+      set_item(y, g_cursor == i, 1, set_rows[i].label,
+               ss_login_name(nm, sizeof(nm)) ? nm : "sign in");
+      break;
+   }
+   case SET_FOLDERS:
+   {
+      char v[96];
+      int k, n = ui_host_extra_roots();
+      if (!n)
+         snprintf(v, sizeof(v), tr("settings.value.only_roms"));
+      else
+      {
+         size_t u = (size_t)snprintf(v, sizeof(v), "roms/");
+         for (k = 0; k < n && u < sizeof(v); k++)
+            u += (size_t)snprintf(v + u, sizeof(v) - u, ", %s",
+                                  ui_host_extra_root(k));
+      }
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_SYNCRA:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               ui_host_sync_ra_on() ? tr("settings.value.on") : tr("settings.value.off"));
+      set_row_trace(g_cursor == i, "sync", tr(set_rows[i].label));
+      break;
+   case SET_NAMES:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pcfg.lib_names ? tr("settings.value.file_name") : tr("settings.value.game_title"));
+      break;
+   case SET_SORT:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.lib_sort == 1 ? tr("settings.value.last_played_first") :
+          g_pcfg.lib_sort == 2 ? tr("settings.value.most_played_first") : tr("settings.value.by_name"));
+      break;
+   case SET_OWN_LOOK:
+   {
+      char v[48];
+      if (g_pgame.override)
+         snprintf(v, sizeof(v), tr("settings.value.just_this_game"));
+      else
+         snprintf(v, sizeof(v), tr("settings.value.all_games"),
+                  pcfg_console_tag(pcfg_display_console()));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_MOTION:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               pcfg_sensor_mode_name(g_pgame.sensor_mode));
+      break;
+   case SET_SENS:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               pcfg_sens_name(g_pgame.sensor_sens));
+      break;
+   case SET_REVERSE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               g_pgame.sensor_rev ? tr("settings.value.reversed") : tr("settings.value.normal"));
+      break;
+   case SET_LEVEL:
+      set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
+               g_pgame.level_set ? tr("settings.value.set") : tr("settings.value.as_held_at_the_start"));
+      break;
+   case SET_SUN:
+   {
+      char v[40];
+      if (g_pgame.sunlight == PCFG_SUN_CLOCK)
+         snprintf(v, sizeof(v), tr("settings.value.follows_the_clock"));
+      else if (g_pgame.sunlight == 0)
+         snprintf(v, sizeof(v), tr("settings.value.none_shade"));
+      else
+         snprintf(v, sizeof(v), tr("settings.value.of_10"), g_pgame.sunlight,
+                  g_pgame.sunlight == 10 ? tr("settings.value.full_sun") : "");
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
+      break;
+   }
+   case SET_SAVETYPE:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               pcfg_save_type_name(g_pgame.save_type));
+      break;
+   case SET_CLOCK:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+               pcfg_rtc_mode_name(g_pgame.rtc_mode));
+      break;
+#endif
+#ifdef REWIND
+   case SET_REWIND:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.rewind ? tr("settings.value.on_from_the_next_game")
+                        : "off");
+      break;
+   case SET_REWIND_MB:
+   {
+      /* A name, not a number of seconds: the history target is off in
+       * this build (psp_rewind_product), so how far back a megabyte
+       * reaches depends on the scene.  The megabytes are in the footer
+       * while the cursor is here. */
+      set_item(y, g_cursor == i, g_pcfg.rewind, tr(set_rows[i].label),
+               pcfg_rewind_mb_name(g_pcfg.rewind_mb));
+      break;
+   }
+#endif
+   case SET_STICK:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+#ifdef VITA
+          g_pcfg.stick == CTL_STICK_MOVE ? "D-pad" :
+          g_pcfg.stick == CTL_STICK_CUSTOM ? "Custom"
+                                           : tr("settings.value.off"));
+#else
+          g_pcfg.stick == CTL_STICK_MOVE ? "moves (as the d-pad)" :
+          g_pcfg.stick == CTL_STICK_CUSTOM ? "custom (see Button mapping)"
+                                           : "off");
+#endif
+      break;
+   case SET_GBPAL:
+   {
+      int gp = g_pcfg.gb_palette < fe_host_gb_palette_count()
+               ? g_pcfg.gb_palette : 0;
+      int en = set_row_enabled(i);
+      set_item(y, g_cursor == i, en, tr(set_rows[i].label),
+          en ? fe_host_gb_palette_name(gp) : tr("settings.value.gb_gbc_only"));
+      if (en
+#ifdef VITA
+          && !g_set_capture
+#endif
+          )
+         gbpal_swatch(440 - vid_text_w(fe_host_gb_palette_name(gp)) - 8,
+                      y, gp);
+      break;
+   }
+   }
+}
+
+#ifdef VITA
+#include "ui_vita_settings.h"
+#endif
+
 static ui_action screen_settings(unsigned edges)
 {
 #ifdef VITA
@@ -4859,6 +5531,10 @@ static ui_action screen_settings_page(unsigned edges)
    {
       g_set_fresh = 0;
       g_cursor = set_start_row();
+#ifdef VITA
+      g_dd_row = 0;
+      g_set_tab_last = -1;
+#endif
    }
    if (set_rows[g_cursor].header || !set_row_enabled(g_cursor))
       g_cursor = set_start_row();
@@ -4892,8 +5568,32 @@ static ui_action screen_settings_page(unsigned edges)
          g_settings_dirty = 1;
          fe_evt("nick set len=%d", (int)strlen(g_pcfg.nick));
       }
-      if (tch_rows(&g_cursor, &edges) || g_tch.hover_row != TCH_NONE)
-         g_set_free = 1;
+      if (g_dd_row)
+         set_dd_input(&edges);
+      else
+      {
+         const int was = g_cursor;
+         const int tapped = tch_rows(&g_cursor, &edges);
+         if (g_cursor >= SET_COUNT)
+         {
+            /* a tab */
+            const int hdr = g_cursor - SET_COUNT;
+            g_cursor = was;
+            if (tapped)
+            {
+               edges &= ~(unsigned)PSP_CTRL_CROSS;
+               set_tab_open(hdr);
+               set_touch_reset();
+            }
+         }
+         else if (tapped || g_tch.hover_row != TCH_NONE)
+            g_set_free = 1;
+      }
+      if (edges & (PSP_CTRL_LTRIGGER | PSP_CTRL_RTRIGGER))
+      {
+         set_tab_step(edges & PSP_CTRL_LTRIGGER ? -1 : 1);
+         set_touch_reset();
+      }
       if ((edges & (PSP_CTRL_UP | PSP_CTRL_DOWN)) && g_set_free)
       {
          /* The finger scrolled the cursor's row out of sight: the d-pad
@@ -4907,7 +5607,7 @@ static ui_action screen_settings_page(unsigned edges)
                int ry;
                k = set_disp[j];
                ry = set_row_y(k) - g_set_scroll;
-               if (set_rows[k].header || !set_row_enabled(k) ||
+               if (!set_row_listed(k) || !set_row_enabled(k) ||
                    ry < SET_VIEW_TOP || ry + FE_FONT_H > SET_VIEW_BOT)
                   continue;
                pick = k;
@@ -5041,7 +5741,14 @@ static ui_action screen_settings_page(unsigned edges)
       g_share_req = g_cursor == SET_SHARE ? 1 : g_cursor == SET_JOIN ? 2
                     : g_cursor == SET_ONLINE_JOIN ? 3 : 4;
    else if (edges & PSP_CTRL_CROSS)
-      settings_adjust(g_cursor, +1);
+   {
+#ifdef VITA
+      if (set_opt_count(g_cursor))
+         set_dd_open(g_cursor);
+      else
+#endif
+         settings_adjust(g_cursor, +1);
+   }
    if (edges & PSP_CTRL_CIRCLE)
    {
       /* ADR-0071: leaving SETTINGS after changing the profile is the commit
@@ -5059,6 +5766,22 @@ static ui_action screen_settings_page(unsigned edges)
    ov_backdrop(OV_SCRIM_DENSE);
    ov_head(NULL, tr("ui.settings"));
 #ifdef VITA
+   /* a new tab starts from its top, and the list follows the cursor again */
+   if (set_sec_of(g_cursor) != g_set_tab_last)
+   {
+      g_set_scroll = 0;
+      g_set_free = 0;
+   }
+   set_tabs_draw();
+   g_set_tab_last = set_sec_of(g_cursor);
+   g_set_tab_row[g_set_tab_last] = g_cursor;
+   /* Whose look the Display tab edits, when it is the running game's own
+    * (This game > Display settings): the title's chip says the console. */
+   if (g_set_tab_last == SET_HDR_VID && g_pgame.on && g_pgame.override &&
+       pcfg_display_console() == g_pgame.console)
+      hm_chip(48.0f + vs_text_w(VS_SUB, tr("ui.settings")), 18.0f,
+              tr("settings.value.this_game"),
+              VS_ALPHA(hm_tint(pcfg_display_console(), 255), 80), HC_TEXT);
    if (tch_scroll(&g_set_ts, &g_set_scroll,
                   set_row_bot(set_row_y(set_last_shown())) - SET_VIEW_BOT, 0,
                   SET_VIEW_TOP, VID_SCR_W, SET_VIEW_BOT - SET_VIEW_TOP))
@@ -5071,40 +5794,15 @@ static ui_action screen_settings_page(unsigned edges)
    vid_clip(0, SET_VIEW_TOP - 2, VID_SCR_W, SET_VIEW_BOT - SET_VIEW_TOP + 4);
    for (i = 0; i < SET_COUNT; i++)
    {
-      int y = set_row_y(i) - g_set_scroll;
-      if (!set_row_shown(i))
-         continue;                /* a browser-only row, in game */
+      int y;
+      if (!set_row_listed(i))
+         continue;                /* another tab's, or a browser-only row in game */
+      y = set_row_y(i) - g_set_scroll;
       if (y + FE_FONT_H <= SET_VIEW_TOP - 2 || y >= SET_VIEW_BOT + 2)
          continue;                /* wholly outside the scissor */
       if (set_rows[i].header)
       {
          int lx = 20 + vid_text_w(tr(set_rows[i].label)) + FE_FONT_W;
-#ifdef VITA
-         if (g_pcfg.theme != 1)
-         {
-            /* a section: its name in sentence case, quiet, no rule */
-            char t[40];
-            hm_sentence(t, sizeof(t), tr(set_rows[i].label));
-            if (i == SET_HDR_RA)
-               snprintf(t, sizeof(t), "RetroAchievements");   /* its name */
-            vs_text(VS_LABEL, 40, (float)(y * 2) - 2, t, HC_TEXT3);
-            if (i == SET_HDR_VID)
-            {
-               char tag[16];
-               /* Whose look these rows edit: the console's, or the
-                * running game's own (THIS GAME > Display settings). */
-               snprintf(tag, sizeof(tag), "%s",
-                        g_pgame.on && g_pgame.override &&
-                        pcfg_display_console() == g_pgame.console
-                        ? tr("settings.value.this_game")
-                        : pcfg_console_tag(pcfg_display_console()));
-               hm_chip(40 + vs_text_w(VS_LABEL, t) + 12, (float)(y * 2) - 6,
-                       tag, VS_ALPHA(hm_tint(pcfg_display_console(), 255),
-                                     80), HC_TEXT);
-            }
-            continue;
-         }
-#endif
          vid_text(20, y, tr(set_rows[i].label), C_ACCENT);
          if (i == SET_HDR_VID)
          {
@@ -5133,630 +5831,11 @@ static ui_action screen_settings_page(unsigned edges)
          UI_TCH_ROW(i, 0, ty, SET_BAND_W, th);
       }
 #endif
-      switch (i)
-      {
+      set_draw_row(i, y);
 #ifdef VITA
-      case SET_NAME:
-         set_item_raw(y, g_cursor == i, 1, tr(set_rows[i].label), g_pcfg.nick);
-         break;
-      case SET_CONN:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  conn_name(g_pcfg.net_conn));
-         break;
-      case SET_DELAY:
-      {
-         char d[16];
-         if (g_pcfg.link_delay)
-            snprintf(d, sizeof(d), g_pcfg.link_delay == 1 ? tr("settings.value.frame")
-                     : tr("settings.value.frames"), g_pcfg.link_delay);
-         else
-            snprintf(d, sizeof(d), tr("settings.value.auto"));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), d);
-         break;
-      }
+      if (set_opt_count(i))
+         set_dd_mark(y, g_cursor == i);
 #endif
-      case SET_ROOM:
-      {
-         char lbl[ROOM_LABEL_CAP];
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  room_label(g_pcfg.group, lbl, sizeof(lbl)));
-         break;
-      }
-      case SET_LINKMODE:
-         set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
-                  linkmode_value());
-         break;
-      case SET_OSD:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.osd_wireless ? tr("settings.value.shown") : tr("settings.value.hidden"));
-         break;
-      case SET_SHARE:
-      {
-         char lbl[ROOM_LABEL_CAP], v[96];   /* a translation's bytes: Japanese is 3 a character */
-         snprintf(v, sizeof(v), tr("settings.value.host_saves_and_states_on"),
-                  room_label(g_pcfg.group, lbl, sizeof(lbl)));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_JOIN:
-#ifdef VITA
-      {
-         char lbl[ROOM_LABEL_CAP], v[96];
-         snprintf(v, sizeof(v), tr("settings.value.the_one_on"),
-                  room_label(g_pcfg.group, lbl, sizeof(lbl)));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-#else
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), NULL);
-         break;
-#endif
-#ifdef VITA
-      case SET_ONLINE_JOIN:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), tr("settings.value.type_a_room_code"));
-         break;
-      case SET_SNES_TWO:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), tr("settings.value.host_or_join"));
-         break;
-#endif
-      case SET_FASTLINK:
-         set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
-                  !set_row_enabled(i) ? tr("settings.value.gba_link_cable_only")
-                  : g_pcfg.fast_link ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_SCALE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             vid_scale_name(g_pcfg.scale));
-         break;
-      case SET_FILTER:
-#ifdef VITA
-         /* Never greyed: at the integer scales (2x, 3x, 4x crop) nearest,
-          * bilinear and sharp all draw the same exact pixels, but "LCD grid"
-          * still adds its grid, so the row always has something to choose. */
-         /* Under Original: what is drawn, not Auto's stored filter. */
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             vid_filter_name(g_pcfg.quality == PCFG_QUALITY_ORIGINAL
-                             ? VID_FILTER_SHARP : g_pcfg.filter));
-#else
-         /* 2x samples nearest whatever this says; say so. */
-         set_item(y, g_cursor == i, g_pcfg.scale != VID_SCALE_INT2,
-             tr(set_rows[i].label),
-             g_pcfg.scale == VID_SCALE_INT2 ? "sharp (2x)"
-                                            : vid_filter_name(g_pcfg.filter));
-#endif
-         break;
-      case SET_AMBIENT:
-#ifdef VITA
-      {
-         char v[8];
-         snprintf(v, sizeof(v), "%d", g_pcfg.glow);
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.glow ? v : tr("settings.value.off"));
-         break;
-      }
-#else
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             pcfg_ambient_name(g_pcfg.ambient));
-         break;
-#endif
-      case SET_FFMULT:
-#ifdef VITA
-      {
-         char v[40];
-         const int snd = ff_steps[ff_step_now()].sound;
-         snprintf(v, sizeof(v), "%s%s", pcfg_ff_name(),
-                  snd == 2 ? tr("settings.value.normal_pitch") : snd ? tr("settings.value.with_sound") : "");
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-#else
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), pcfg_ff_name());
-         break;
-#endif
-      case SET_FFMODE:
-      {
-         /* Names the button it is about, which is no longer always
-          * Square; with the default binding this reads exactly as 3.0. */
-         char lbl[48], b[32];
-         unsigned ffb = g_pcfg.controls.bind[CTL_SC_FF];
-         if (ffb == CTL_SQUARE)
-            snprintf(lbl, sizeof(lbl), "%s", tr(set_rows[i].label));
-         else
-         {
-            ctl_format(ffb, b, sizeof(b), CTL_UI_NAMES, "none");
-            snprintf(lbl, sizeof(lbl), tr("settings.value.ff_button"), b);
-         }
-         set_item(y, g_cursor == i, 1, lbl,
-             g_pcfg.ff_hold ? tr("ui.hold") : tr("ui.toggle"));
-         break;
-      }
-#ifdef VITA
-      case SET_COLOR:
-         /* the NES has a television, not an LCD */
-         set_item(y, g_cursor == i, set_row_enabled(i),
-                  pcfg_display_console() == FE_CONSOLE_NES ? tr("settings.value.ntsc_colours")
-                                                           : tr(set_rows[i].label),
-                  pcfg_color_name(pcfg_display_console(), g_pcfg.color));
-         break;
-      case SET_SCREEN:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.screen == 1 ? tr("settings.value.oled_pch_1000")
-                  : g_pcfg.screen == 2 ? tr("settings.value.lcd_pch_2000")
-                  : g_pcfg.screen == 3 ? "PS TV" : tr("settings.value.auto"));
-         break;
-      case SET_LANGUAGE:
-      {
-         char v[64];
-         if (g_pcfg.language == I18N_AUTO)
-            snprintf(v, sizeof(v), "%s (%s)", tr("settings.value.automatic"), i18n_native[i18n_current()]);
-         else
-            snprintf(v, sizeof(v), "%s", i18n_native[g_pcfg.language]);
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_TEXTSIZE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.text_large ? tr("settings.value.large") : tr("settings.value.normal"));
-         break;
-      case SET_CONTRAST:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.contrast ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_GPULOOK:
-         if (ui_host_gpu_look() == 6)
-         {
-            char own[64];
-            const int st = ui_host_gpu_own(own, sizeof(own));
-            set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                     st == 1 ? tr("settings.value.gpu_own_none") : own);
-            break;
-         }
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  tr(((const char *const[6]){ TR_KEY("settings.value.off"),
-                        TR_KEY("settings.value.gpu_lcd"), TR_KEY("settings.value.gpu_lcd_rgb"),
-                        TR_KEY("settings.value.gpu_lcd_worn"), TR_KEY("settings.value.gpu_crt"),
-                        TR_KEY("settings.value.gpu_crt_soft") })[ui_host_gpu_look() % 6]));
-         break;
-      case SET_BLEND:
-      case SET_GRID:
-      case SET_LCDGRID:
-      case SET_CRT:
-      {
-         char v[8];
-         const int n = i == SET_BLEND ? g_pcfg.ghost
-                     : i == SET_GRID ? g_pcfg.scan
-                     : i == SET_CRT ? g_pcfg.crt : g_pcfg.grid;
-         snprintf(v, sizeof(v), "%d", n);
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), n ? v : tr("settings.value.off"));
-         break;
-      }
-      case SET_NESWIDE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.nes_wide == 1 ? tr("settings.value.on") : g_pcfg.nes_wide == 2 ? tr("settings.value.off") : tr("settings.value.auto"));
-         break;
-      case SET_NESPAL:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.nes_pal_smooth ? tr("settings.value.smooth_50_hz") : tr("settings.value.true_50_hz"));
-         break;
-      case SET_WSBLEND:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.ws_blend ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_WSROT:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  pcfg_ws_rotation_name(g_pgame.ws_rotation));
-         break;
-      case SET_WSVPLAY:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.ws_vplay ? tr("settings.value.turn_the_vita") : tr("settings.value.upright"));
-         break;
-      case SET_WSPAL:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.ws_palette ? tr("settings.value.classic_lcd_tint") : tr("settings.value.greyscale"));
-         break;
-      case SET_CAMERA:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  pcfg_camera_name(g_pgame.camera));
-         break;
-      case SET_PRINTER:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.gb_printer ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_GBTYPE:
-      {
-         int k = gbtype_now();
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  k == 1 ? "Game Boy" : k == 2 ? "Game Boy Color" : tr("settings.value.auto"));
-         break;
-      }
-      case SET_EXPORT:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_export_dest ? tr("settings.value.plain_sav") : tr("settings.value.for_retroarch"));
-         break;
-      case SET_ABOUT_UPDATE:
-      {
-         static char upd_val[48];
-         if (ui_host_update_percent() >= 0)
-            snprintf(upd_val, sizeof(upd_val), "%d%%", ui_host_update_percent());
-         else if (ui_host_update_ready())
-            snprintf(upd_val, sizeof(upd_val), tr("settings.value.install_version"),
-                     ui_host_update_version());
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  ui_host_update_percent() >= 0 || ui_host_update_ready() ? upd_val
-                  : g_pcfg.update_check ? tr("settings.value.daily") : tr("settings.value.off"));
-         break;
-      }
-      case SET_ABOUT_CORE4:
-         /* "in use", "not available" or "off" (core4_status, handoff_glue.h) */
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), ui_host_core4_status());
-         break;
-      case SET_OVERLAY:
-      {
-         char v[64];
-         const char *n = ui_host_overlay_name();
-         if (!ui_host_overlay_on())
-            snprintf(v, sizeof(v), "%s", tr("settings.value.off"));
-         else if (n && n[0])
-            snprintf(v, sizeof(v), tr("settings.value.on_2"), n);
-         else
-            snprintf(v, sizeof(v), tr("settings.value.on_none_in_overlays"));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_SHOTDIR:
-      {
-         const char *d = ui_host_shot_dir();
-         set_item_raw(y, g_cursor == i, 1, tr(set_rows[i].label),
-                      d && d[0] ? d : "screenshots/");
-         break;
-      }
-      case SET_WIDE:
-         set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
-                  pcfg_wide_modes(pcfg_display_console())
-                  ? pcfg_wide_name(g_pcfg.wide) : "-");
-         break;
-      case SET_WFILL:
-         set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
-                  set_row_enabled(i) ? pcfg_wide_fill_name(g_pcfg.wide_fill)
-                                     : "-");
-         break;
-      case SET_REWIND:
-      {
-         char d[16];
-         if (!g_pcfg.rewind)
-            snprintf(d, sizeof(d), "%s", tr("settings.value.off"));
-         else if (g_pcfg.rewind < 60)
-            snprintf(d, sizeof(d), "%d s", g_pcfg.rewind);
-         else
-            snprintf(d, sizeof(d), tr("settings.value.min"), g_pcfg.rewind / 60);
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), d);
-         break;
-      }
-#endif
-#ifdef VITA
-   case SET_ABSWAP:
-      {
-         char v[40];
-         snprintf(v, sizeof(v), "%s%s",
-                  ui_host_ab_circle() ? tr("settings.value.circle_is_a") : tr("settings.value.cross_is_a"),
-                  g_pcfg.ab_buttons < 0 ? tr("settings.value.as_the_vita") : "");
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_STICKRW:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.stick_rewind ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_TAPMENU:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.tap_menu ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_SHOTCOMBO:
-      {
-         char v[40];
-         unsigned sb = g_pcfg.controls.bind[CTL_SC_SHOT];
-         if (!sb)
-            snprintf(v, sizeof(v), "%s", tr("settings.value.off"));
-         else if (sb == (CTL_L | CTL_R | CTL_SELECT))
-            snprintf(v, sizeof(v), tr("settings.value.on_l_r_select"));
-         else
-            ctl_value(sb, v, sizeof(v));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-#endif
-      case SET_CONTROLS:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             ctl_is_default(&g_pcfg.controls)
-                ? tr("settings.value.default") : tr("settings.value.custom"));
-         break;
-      case SET_THEME:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.theme ? tr("settings.value.light") : tr("settings.value.dark"));
-         break;
-      case SET_SHELL:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-#ifdef VITA
-             g_pcfg.ui_home ? (g_pcfg.ui_carts ? tr("settings.value.cartridges")
-                                               : tr("settings.value.home")) :
-#endif
-             g_pcfg.ui_shell ? tr("settings.value.marquee") : tr("settings.value.shelf"));
-         break;
-#ifdef VITA
-      case SET_PREVIEW:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.previews ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_QUALITY:
-      {
-         /* Auto says what it is doing when the look governor eased it */
-         const char *eased = g_pcfg.quality == PCFG_QUALITY_AUTO
-                             ? ui_host_look_label() : NULL;
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  eased ? eased : pcfg_quality_name(g_pcfg.quality));
-         break;
-      }
-      case SET_REFRESH:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), tr("settings.value.scan_now"));
-         break;
-      case SET_COVERS:
-      {
-         char v[80];
-         int seen = 0, total = 0, have = 0;
-         if (ui_cover_progress(&seen, &total, &have))
-            snprintf(v, sizeof(v), tr("settings.value.checking_of_have_covers"), seen, total, have);
-         else if (total)
-            snprintf(v, sizeof(v), tr("settings.value.of_games_have_covers"), have, total);
-         else
-            snprintf(v, sizeof(v), "%s", tr("settings.value.not_checking"));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-#endif
-      case SET_FPS:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.show_fps ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-#ifdef VITA
-      case SET_CPU:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             ui_host_cpu_fast() ? tr("settings.value.500_mhz_fast") : tr("settings.value.444_mhz_standard"));
-         break;
-      case SET_STEADY:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.steady_pacing ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_QUICK:
-      {
-         const int q = g_pcfg.quick_response < 0 ? app_quick_default(pcfg_display_console()) : g_pcfg.quick_response;
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  q == 0 ? tr("settings.value.off") : q == 1 ? tr("settings.value.auto") : tr("settings.value.on"));
-         break;
-      }
-      case SET_REARTOUCH:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.rear_touch ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_REARGAME:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.rear < 0 ? tr("settings.value.settings") : g_pgame.rear ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_PORT2:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.nes_port2 == PCFG_PORT2_ZAPPER ? tr("settings.value.zapper")
-                  : g_pgame.nes_port2 == PCFG_PORT2_PAD ? tr("settings.value.controller") : tr("settings.value.auto"));
-         break;
-      case SET_BTNTEST:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), "");
-         break;
-      case SET_GBCORE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.gb_core ? tr("settings.value.accurate") : tr("settings.value.standard"));
-         break;
-      case SET_GBCOREGAME:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.gb_core < 0 ? tr("settings.value.settings") : g_pgame.gb_core ? tr("settings.value.accurate") : tr("settings.value.standard"));
-         break;
-      case SET_QUICKGAME:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.quick < 0 ? tr("settings.value.settings") : g_pgame.quick == 0 ? tr("settings.value.off")
-                  : g_pgame.quick == 1 ? tr("settings.value.auto") : tr("settings.value.on"));
-         break;
-      case SET_HANDOFF:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.smooth_handoff ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_CORE4:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.core4_off ? tr("settings.value.off") : tr("settings.value.auto"));
-         break;
-      case SET_SPEED:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.full_speed ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_SGB:
-      {
-         int en = set_row_enabled(i);
-         set_item(y, g_cursor == i, en, tr(set_rows[i].label),
-                  !en ? tr("settings.value.gb_only") : g_pcfg.sgb_border ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      }
-      case SET_RA_ACCOUNT:
-      {
-         char nm[64], v[80];
-         int st = ra_account(nm, sizeof(nm));
-         if (st == RA_ACCT_IN)
-            snprintf(v, sizeof(v), "%s", nm);
-         else if (st == RA_ACCT_BUSY)
-            snprintf(v, sizeof(v), tr("settings.value.signing_in"));
-         else
-            snprintf(v, sizeof(v), tr("settings.value.sign_in"));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_RA_HARDCORE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  ra_hardcore_pref() ? tr("settings.value.on_from_the_next_game") : tr("settings.value.off"));
-         break;
-      case SET_RA_OFFLINE:
-      {
-         char v[48];
-         if (ra_offline_pref() && ra_offline_waiting())
-            snprintf(v, sizeof(v), tr("settings.value.on_n_waiting"),
-                     ra_offline_waiting());
-         else
-            snprintf(v, sizeof(v), "%s", ra_offline_pref()
-                     ? tr("settings.value.on") : tr("settings.value.off"));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_RA_INDIC:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  ra_indicators_pref() ? tr("settings.value.on") : tr("settings.value.off"));
-         break;
-      case SET_RA_LIST:
-      {
-         unsigned have = 0, total = 0;
-         char v[32];
-         ra_summary(&have, &total, NULL, NULL, NULL);
-         snprintf(v, sizeof(v), tr("settings.value.of"), have, total);
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_COVERPIC:
-         set_item(y, g_cursor == i, g_cover_row != 0, tr(set_rows[i].label),
-                  g_cover_row == 2 ? tr("settings.value.your_own") :
-                  g_cover_row == 1 ? tr("settings.value.automatic") : tr("settings.value.no_game"));
-         set_row_trace(g_cursor == i, "cover", tr(set_rows[i].label));
-         break;
-      case SET_SS:
-      {
-         char nm[48];
-         set_item(y, g_cursor == i, 1, set_rows[i].label,
-                  ss_login_name(nm, sizeof(nm)) ? nm : "sign in");
-         break;
-      }
-      case SET_FOLDERS:
-      {
-         char v[96];
-         int k, n = ui_host_extra_roots();
-         if (!n)
-            snprintf(v, sizeof(v), tr("settings.value.only_roms"));
-         else
-         {
-            size_t u = (size_t)snprintf(v, sizeof(v), "roms/");
-            for (k = 0; k < n && u < sizeof(v); k++)
-               u += (size_t)snprintf(v + u, sizeof(v) - u, ", %s",
-                                     ui_host_extra_root(k));
-         }
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_SYNCRA:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  ui_host_sync_ra_on() ? tr("settings.value.on") : tr("settings.value.off"));
-         set_row_trace(g_cursor == i, "sync", tr(set_rows[i].label));
-         break;
-      case SET_NAMES:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pcfg.lib_names ? tr("settings.value.file_name") : tr("settings.value.game_title"));
-         break;
-      case SET_SORT:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.lib_sort == 1 ? tr("settings.value.last_played_first") :
-             g_pcfg.lib_sort == 2 ? tr("settings.value.most_played_first") : tr("settings.value.by_name"));
-         break;
-      case SET_OWN_LOOK:
-      {
-         char v[48];
-         if (g_pgame.override)
-            snprintf(v, sizeof(v), tr("settings.value.just_this_game"));
-         else
-            snprintf(v, sizeof(v), tr("settings.value.all_games"),
-                     pcfg_console_tag(pcfg_display_console()));
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_MOTION:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  pcfg_sensor_mode_name(g_pgame.sensor_mode));
-         break;
-      case SET_SENS:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  pcfg_sens_name(g_pgame.sensor_sens));
-         break;
-      case SET_REVERSE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  g_pgame.sensor_rev ? tr("settings.value.reversed") : tr("settings.value.normal"));
-         break;
-      case SET_LEVEL:
-         set_item(y, g_cursor == i, set_row_enabled(i), tr(set_rows[i].label),
-                  g_pgame.level_set ? tr("settings.value.set") : tr("settings.value.as_held_at_the_start"));
-         break;
-      case SET_SUN:
-      {
-         char v[40];
-         if (g_pgame.sunlight == PCFG_SUN_CLOCK)
-            snprintf(v, sizeof(v), tr("settings.value.follows_the_clock"));
-         else if (g_pgame.sunlight == 0)
-            snprintf(v, sizeof(v), tr("settings.value.none_shade"));
-         else
-            snprintf(v, sizeof(v), tr("settings.value.of_10"), g_pgame.sunlight,
-                     g_pgame.sunlight == 10 ? tr("settings.value.full_sun") : "");
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label), v);
-         break;
-      }
-      case SET_SAVETYPE:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  pcfg_save_type_name(g_pgame.save_type));
-         break;
-      case SET_CLOCK:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-                  pcfg_rtc_mode_name(g_pgame.rtc_mode));
-         break;
-#endif
-#ifdef REWIND
-      case SET_REWIND:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-             g_pcfg.rewind ? tr("settings.value.on_from_the_next_game")
-                           : "off");
-         break;
-      case SET_REWIND_MB:
-      {
-         /* A name, not a number of seconds: the history target is off in
-          * this build (psp_rewind_product), so how far back a megabyte
-          * reaches depends on the scene.  The megabytes are in the footer
-          * while the cursor is here. */
-         set_item(y, g_cursor == i, g_pcfg.rewind, tr(set_rows[i].label),
-                  pcfg_rewind_mb_name(g_pcfg.rewind_mb));
-         break;
-      }
-#endif
-      case SET_STICK:
-         set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
-#ifdef VITA
-             g_pcfg.stick == CTL_STICK_MOVE ? "D-pad" :
-             g_pcfg.stick == CTL_STICK_CUSTOM ? "Custom"
-                                              : tr("settings.value.off"));
-#else
-             g_pcfg.stick == CTL_STICK_MOVE ? "moves (as the d-pad)" :
-             g_pcfg.stick == CTL_STICK_CUSTOM ? "custom (see Button mapping)"
-                                              : "off");
-#endif
-         break;
-      case SET_GBPAL:
-      {
-         int gp = g_pcfg.gb_palette < fe_host_gb_palette_count()
-                  ? g_pcfg.gb_palette : 0;
-         int en = set_row_enabled(i);
-         set_item(y, g_cursor == i, en, tr(set_rows[i].label),
-             en ? fe_host_gb_palette_name(gp) : tr("settings.value.gb_gbc_only"));
-         if (en)
-            gbpal_swatch(440 - vid_text_w(fe_host_gb_palette_name(gp)) - 8,
-                         y, gp);
-         break;
-      }
-      }
    }
    /* The relaunch-to-apply footer went with the Media Engine row: nothing
     * sets g_profile_changed any more, so the branch could never be taken and
@@ -5768,6 +5847,12 @@ static ui_action screen_settings_page(unsigned edges)
                 set_row_bot(set_row_y(set_last_shown())) - SET_VIEW_TOP);
 #ifdef VITA
    set_help_draw(set_help(g_cursor));
+   if (g_dd_row)
+   {
+      set_dd_draw(set_row_y(g_dd_row) - g_set_scroll);
+      footer(tr("hint.x_choose_o_back"));
+      return UI_ACT_NONE;
+   }
    footer(g_cursor == SET_LEVEL
           ? tr("hint.x_set_level_now_dpad_move")
           : g_cursor == SET_EXPORT

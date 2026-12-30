@@ -7466,7 +7466,7 @@ def t_language(S):
         """two pictures alike but for the Language row's value (it names the language)"""
         a, b = r1.shot("a.png").convert("RGB"), r2.shot("a.png").convert("RGB")
         for im in (a, b):
-            im.paste((0, 0, 0), (0, 215, 960, 250))
+            im.paste((0, 0, 0), (0, 150, 960, 196))  # the first row of the Interface tab
         return a.tobytes() == b.tobytes()
 
     def walk(tag, ini, script, **kw):
@@ -10516,7 +10516,7 @@ def t_gbcam(S):
     S.check(not r.has(r"^EVT camera_game"), "an ordinary cartridge starts no camera")
     # 6. Settings > THIS GAME > Camera (26 rows up from Screen size, in a Camera game): Front, Back,
     # Picture file in turn, the game's file keeps it, and the picture follows at once
-    script = "1:camera=ramp\n" + menu_pick(4, wait=60) + set_up(26) + "+10:cross\n+10:cross\n+30:quit\n"
+    script = "1:camera=ramp\n" + menu_pick(4, wait=60) + set_up(26) + "+10:right\n+10:right\n+30:quit\n"
     r = S.run("gbcam_row", script, autoboot="cam.gb", extra={"roms/cam.gb": rom})
     S.clean(r)
     S.check([e["mode"] for e in r.evt("camera_setting")] == ["1", "2"],
