@@ -180,6 +180,10 @@ cover.now_automatic	Agora: automático
 cover.now_your_own_picture	Agora: sua própria imagem
 cover.of	%d de %d
 cover.shot	%.*s%d.shot
+cover.ss_by_file	Match by the file (automatic)
+cover.ss_by_name	Search by name...
+cover.ss_keyboard	Search ScreenScraper
+cover.ss_pick	Pick the game
 cover.take_a_screenshot_or_copy_a	Faça uma captura de tela ou copie um PNG ou JPG para ux0:data/RetroAdhoc/covers/ a partir de um computador.
 cover.that_did_not_work	Isso não funcionou.
 cover.that_game_has_no_name_to	Esse jogo não tem nome para guardar uma imagem.
@@ -976,6 +980,7 @@ settings.help.off_try_this_if_the_picture	Desligado: tente se a imagem tiver pro
 settings.help.offline_off	As conquistas são enviadas ao servidor na hora.
 settings.help.offline_on	As conquistas são ganhas no console e enviadas ao servidor uma vez por dia.
 settings.help.only_start_select_or_l_r	Só Start + Select (ou L + R + Start) abre o menu.
+settings.help.own_shaders	Add .cg, .cgp or .zip files to ux0:data/RetroAdhoc/shaders
 settings.help.pictures_a_game_prints_are_saved	As imagens que um jogo imprime são salvas em prints/. Desligado durante um link.
 settings.help.play_this_game_with_a_friend	Jogue este jogo com um amigo: um cria, o outro entra. Os dois precisam do mesmo jogo.
 settings.help.put_a_png_in_ux0_data	Ponha um PNG em ux0:data/RetroAdhoc/overlays/ para emoldurar o jogo.
@@ -1092,6 +1097,7 @@ settings.screenshot_button_combo	Atalho de captura de tela
 settings.screenshot_folder	Pasta das capturas
 settings.session_overlay	Sobreposição da sessão
 settings.sgb_border	Moldura SGB
+settings.shaders	Shaders
 settings.share_game_data	Compartilhar dados
 settings.smooth_75_hz_motion	Movimento suave a 75 Hz
 settings.smooth_hand_over	Transição suave
@@ -1112,6 +1118,7 @@ settings.value.as_the_vita	 (como o Vita)
 settings.value.auto	Auto
 settings.value.automatic	Automático
 settings.value.by_name	por nome
+settings.value.cartridges	Cartuchos
 settings.value.checking_of_have_covers	Verificando %d de %d - %d com capa
 settings.value.circle_is_a	Círculo é A
 settings.value.classic_lcd_tint	Tom LCD clássico
@@ -1143,7 +1150,6 @@ settings.value.gpu_lcd_worn	LCD usado
 settings.value.gpu_own_none	Próprios: nenhum
 settings.value.greyscale	Tons de cinza
 settings.value.hidden	Oculto
-settings.value.cartridges	Cartuchos
 settings.value.home	Início
 settings.value.host_or_join	criar ou entrar
 settings.value.host_saves_and_states_on	salvar estados em %s
@@ -1158,6 +1164,7 @@ settings.value.marquee	Vitrine
 settings.value.min	%d min
 settings.value.most_played_first	mais jogados primeiro
 settings.value.no_game	nenhum jogo
+settings.value.no_shaders	None found
 settings.value.none_shade	nenhum (tom)
 settings.value.normal	Normal
 settings.value.normal_pitch	, tom normal
@@ -1199,6 +1206,7 @@ settings.value.zapper	Zapper
 settings.vertical_play	Jogo vertical
 settings.video_filter	Filtro de vídeo
 settings.wide_view	Visão ampla
+settings.your_shader	Your shader
 share.a_vita_joined_and_is_browsing	Um Vita entrou em %s e está navegando.
 share.about_s_left	%s  -  faltam cerca de %u s
 share.an_unknown_date	uma data desconhecida
@@ -1484,6 +1492,12 @@ toast.signing_in_to_retroachievements	Entrando no RetroAchievements...
 toast.slot_1_is_locked	O Slot 1 está travado
 toast.slot_is_locked	O slot está travado
 toast.slow_connection_the_game_may_feel	Conexão lenta: o jogo pode parecer atrasado.
+toast.ss_busy	ScreenScraper is busy, try again
+toast.ss_looking	Looking the game up...
+toast.ss_no_keyboard	The keyboard is not available
+toast.ss_no_start	ScreenScraper: could not start
+toast.ss_not_set	ScreenScraper is not set up in this build
+toast.ss_searching	Searching ScreenScraper...
 toast.state_loaded	Estado carregado
 toast.state_loaded_the_second_game_is	Estado carregado: o segundo jogo é uma cópia de novo
 toast.state_loaded_your_game_only	Estado carregado: só seu jogo

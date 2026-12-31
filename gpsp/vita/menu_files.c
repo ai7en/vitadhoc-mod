@@ -696,7 +696,9 @@ static int mf_output(const uint32_t *src, unsigned w, unsigned h,
    {
       memcpy(p, g_shell, bytes);
       cartart_label(p, g_mode_console, src, (int)w, (int)h);
-      cartart_tag(p, g_mode_console, g_mode_region);
+      /* (on a sticker the picture covers the code strip too) */
+      if (cartart_shell(g_mode_console)->disc)
+         cartart_tag(p, g_mode_console, g_mode_region);
    }
    else if (tile)
    {

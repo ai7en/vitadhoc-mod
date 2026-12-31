@@ -131,7 +131,7 @@ static void set_tabs_draw(void)
 
 /* ---- the drop-down ------------------------------------------------------- */
 
-#define SET_DD_MAX 32          /* the longest list: Sunlight, the languages */
+#define SET_DD_MAX 257         /* the longest list: Off and USHD_MAX shaders */
 #define SET_DD_SEEN 7
 
 static int g_dd_row;           /* the row whose list is open, 0 = none */
@@ -184,6 +184,7 @@ static int set_opt_count(int id)
    case SET_WIDE:     n = pcfg_wide_modes(con); break;
    case SET_WFILL:    n = 3; break;
    case SET_GPULOOK:  n = 7; break;
+   case SET_USHADER:  n = ui_host_ushader_count() + 1; break;
    case SET_GBPAL:    n = fe_host_gb_palette_count(); break;
    case SET_SCREEN:   n = 4; break;
    case SET_NESWIDE:  n = 3; break;
@@ -209,7 +210,7 @@ static int set_opt_count(int id)
    }
    if (n > SET_DD_MAX)
       n = SET_DD_MAX;
-   return n >= 3 || (id == SET_FILTER && n == 2) ? n : 0;
+   return n >= 3 || ((id == SET_FILTER || id == SET_USHADER) && n == 2) ? n : 0;
 }
 
 static const int set_wfill_order[3] = { 1, 2, 0 };
@@ -249,6 +250,7 @@ static int set_opt_get(int id)
             return k;
       return 0;
    case SET_GPULOOK:  return ui_host_gpu_look();
+   case SET_USHADER:  return ui_host_ushader_now();
    case SET_GBPAL:
       n = fe_host_gb_palette_count();
       for (k = 0; k < n; k++)
@@ -357,6 +359,14 @@ static void set_opt_label(int id, int k, char *out, size_t cap)
    static psp_config keep;
    static pcfg_game keep_game;
    out[0] = '\0';
+   if (id == SET_USHADER)
+   {
+      if (k)
+         ui_host_ushader_name(k - 1, out, cap);
+      else
+         snprintf(out, cap, "%s", set_cap(tr("settings.value.off")));
+      return;
+   }
    if (id == SET_GPULOOK)
    {
       static const char *const L[6] = { TR_KEY("settings.value.off"),
@@ -394,6 +404,8 @@ static void set_opt_apply(int id, int k)
       return;
    if (id == SET_GPULOOK)
       ui_host_gpu_look_set(k);
+   else if (id == SET_USHADER)
+      ui_host_ushader_set(k);
    else
    {
       /* one before it, then the row's own RIGHT: what a change costs

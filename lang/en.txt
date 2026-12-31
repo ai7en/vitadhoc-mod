@@ -362,6 +362,14 @@ cover.now_your_own_picture	Now: your own picture
 cover.of	%d of %d
 # context: snprintf in cover_custom.c, cover_game_picture
 cover.shot	%.*s%d.shot
+# context: TRIANGLE's ScreenScraper window, first row
+cover.ss_by_file	Match by the file (automatic)
+# context: TRIANGLE's ScreenScraper window, second row
+cover.ss_by_name	Search by name...
+# context: title of the keyboard for a ScreenScraper search
+cover.ss_keyboard	Search ScreenScraper
+# context: title of the list of games a search found
+cover.ss_pick	Pick the game
 # context: vw_wrap in ui_vita_cover.h, cv_screen
 cover.take_a_screenshot_or_copy_a	Take a screenshot, or copy a PNG or JPG into ux0:data/RetroAdhoc/covers/ from a computer.
 # context: snprintf in ui_vita_cover.h, cv_automatic
@@ -1947,6 +1955,8 @@ settings.help.offline_off	Achievements are sent to the server at once.
 settings.help.offline_on	Achievements are earned on the console and sent to the server once a day.
 # context: ui_psp.c, set_help
 settings.help.only_start_select_or_l_r	Only Start + Select (or L + R + Start) opens the menu.
+# context: help under Settings > Shaders
+settings.help.own_shaders	Add .cg, .cgp or .zip files to ux0:data/RetroAdhoc/shaders
 # context: ui_psp.c, set_help
 settings.help.pictures_a_game_prints_are_saved	Pictures a game prints are saved in prints/. Off during a link.
 # context: ui_psp.c, set_help
@@ -2178,6 +2188,8 @@ settings.screenshot_folder	Screenshot folder
 settings.session_overlay	Session overlay
 # context: ui_psp.c, ff_step_now
 settings.sgb_border	SGB border
+# context: a Settings tab
+settings.shaders	Shaders
 # context: ui_psp.c, ff_step_now
 settings.share_game_data	Share game data
 # context: ui_psp.c, ff_step_now
@@ -2218,6 +2230,8 @@ settings.value.auto	Auto
 settings.value.automatic	Automatic
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.by_name	by name
+# context: value of Game list look: the home screen with cartridges for tiles
+settings.value.cartridges	Cartridges
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.checking_of_have_covers	Checking %d of %d - %d have covers
 # context: snprintf in ui_psp.c, screen_settings_page
@@ -2274,8 +2288,6 @@ settings.value.gpu_own_none	Own: no files
 settings.value.greyscale	Greyscale
 # context: value of the link status row: not drawn
 settings.value.hidden	Hidden
-# context: value of Game list look: the home screen with cartridges for tiles
-settings.value.cartridges	Cartridges
 # context: value of Game list look: tiles over your game (the home screen)
 settings.value.home	Home
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2303,6 +2315,8 @@ settings.value.min	%d min
 settings.value.most_played_first	most played first
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.no_game	no game
+# context: Settings > Shaders, the folder is empty
+settings.value.no_shaders	None found
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.none_shade	none (shade)
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2385,6 +2399,8 @@ settings.vertical_play	Vertical play
 settings.video_filter	Video filter
 # context: ui_psp.c, ff_step_now
 settings.wide_view	Wide view
+# context: Settings > Shaders row
+settings.your_shader	Your shader
 # context: snprintf in ui_share.inc, share_host_run
 share.a_vita_joined_and_is_browsing	A Vita joined %s and is browsing.
 # context: snprintf in ui_share.inc, shj_draw_modal
@@ -2953,6 +2969,18 @@ toast.slot_1_is_locked	Slot 1 is locked
 toast.slot_is_locked	Slot is locked
 # context: osd_toast in ui_vita_online.h, ui_online_connected_toast
 toast.slow_connection_the_game_may_feel	Slow connection: the game may feel delayed.
+# context: toast
+toast.ss_busy	ScreenScraper is busy, try again
+# context: toast
+toast.ss_looking	Looking the game up...
+# context: toast
+toast.ss_no_keyboard	The keyboard is not available
+# context: toast
+toast.ss_no_start	ScreenScraper: could not start
+# context: toast
+toast.ss_not_set	ScreenScraper is not set up in this build
+# context: toast
+toast.ss_searching	Searching ScreenScraper...
 # context: osd_toast in main_vita.c, menu_action
 toast.state_loaded	State loaded
 # context: osd_toast in local_vita.c, link_local_state_loaded

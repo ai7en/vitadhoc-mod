@@ -57,8 +57,10 @@
 #define HM_TILES    16           /* tiles kept                               */
 #define HM_TITLE_Y  300
 #define HM_BTN_Y    448
-#define HM_BLURB_LIFT 60         /* the name goes up for a game's lines     */
-#define HM_BLURB_W  600          /* ...which are this wide, three at most   */
+#define HM_BOX_X    552          /* the window with a game's lines, at the  */
+#define HM_BOX_Y    276          /* lower right, between the row of tiles   */
+#define HM_BOX_W    384          /* and the buttons; the name and the chips */
+#define HM_BOX_H    164          /* keep to its left                        */
 #define HM_LIFT     272          /* how far DOWN lifts the page              */
 
 typedef struct
@@ -1319,25 +1321,24 @@ static float hm_topbar(float dy, int n_scan)
       float px = x, avail = right - 106 - 8 - px, pw, tw;
       snprintf(name, sizeof(name), "%s", sk->full);
       tw = vs_text_w(VS_LABEL, name);
-      pw = 10 + 22 + 6 + tw + 8 + 12 + 12;
+      pw = 16 + tw + 8 + 12 + 16;
       if (pw > avail)
       {
          snprintf(name, sizeof(name), "%s", sk->id);
          tw = vs_text_w(VS_LABEL, name);
-         pw = 10 + 22 + 6 + tw + 8 + 12 + 12;
+         pw = 16 + tw + 8 + 12 + 16;
       }
       if (pw > avail)
       {
-         vs_text_fit(VS_LABEL, name, avail - 80);
+         vs_text_fit(VS_LABEL, name, avail - 52);
          tw = vs_text_w(VS_LABEL, name);
-         pw = 10 + 22 + 6 + tw + 8 + 12 + 12;
+         pw = 16 + tw + 8 + 12 + 16;
       }
       vs_rrect(px, y + 2, pw, 34, 17, HC_GLASS_HI);
       if (g_pick_on)
          vs_rrect_line(px, y + 2, pw, 34, 17, 2, hm_tint(g_pcfg.console, 200));
-      vs_text(VS_CAPTION, px + 10, y + 9, "L R", HC_TEXT3);
-      vs_text(VS_LABEL, px + 10 + 22 + 6, y + 7, name, HC_TEXT);
-      hm_caret(px + pw - 18, y + 19, 12, g_pick_on, HC_TEXT2);
+      vs_text(VS_LABEL, px + 16, y + 4, name, HC_TEXT);
+      hm_caret(px + pw - 22, y + 19, 12, g_pick_on, HC_TEXT2);
       UI_TCH_BTN(BROWSER_CON_BUTTON, (int)(px / 2), 0,
                  (int)((pw + 2) / 2), 48);
       g_pick_px = px;
@@ -1570,7 +1571,6 @@ static void hm_row(const char *rom_dir, int cur, int n, float dy, int idle)
 {
    int k, first = cur > 0 ? -1 : 0;
    float tx = HM_X;
-   char name[64];
    int rom_cur = view_rom(cur);
 
    if (g_hm_label_for != rom_cur)
@@ -1643,26 +1643,9 @@ static void hm_row(const char *rom_dir, int cur, int n, float dy, int idle)
             UI_TCH_ROW(vi, (int)(x / 2), (int)(y / 2), (int)(t->s / 2) + 2,
                        (int)(t->s / 2));
       }
+      /* (the focused name is under the row, once: hm_focus) */
       if (k == 0)
-      {
-         float lw;
-         rom_display_name(&g_roms[rom], name, sizeof(name), 1);
-         vs_text_fit(VS_SUB, name, 300);
-         lw = vs_text_w(VS_SUB, name);
-         {
-            const char *con = skin_of(g_pcfg.console)->full;
-            float cw = vs_text_w(VS_BODY, con);
-            int la = (int)g_hm_label_a;
-            float ly = HM_ROW_Y + dy + HM_BIG * 0.5f;
-            vs_text(VS_SUB, t->x + t->s + 24, ly - 40, name,
-                    VS_HEX(0xF5F7FC, la));
-            vs_text(VS_BODY, t->x + t->s + 24, ly + 4, con,
-                    VS_HEX(0xA7B0C6, la));
-            if (cw > lw)
-               lw = cw;
-         }
-         tx = t->x + t->s + 24 + lw + 36;
-      }
+         tx = t->x + t->s + 26;
       else if (k > 0)
          tx += HM_SMALL + HM_GAP;
    }
@@ -1693,13 +1676,41 @@ static const char *hm_blurb(const char *rom_dir, int rom)
    return g_hm_blurb_for == rom ? g_hm_blurb : "";
 }
 
+/* A chip of the lines under the name: it starts a second line rather than
+ * reach past `right`. */
+static void hm_chip_flow(float *x, float *y, float right, const char *t,
+                         uint32_t fill, uint32_t ink)
+{
+   if (*x > HM_X && *x + vs_text_w(VS_CAPTION, t) + 26 > right)
+   {
+      *x = HM_X;
+      *y += 38;
+   }
+   *x = hm_chip(*x, *y, t, fill, ink);
+}
+
+/* The window with what the game is, at the lower right: Wikipedia's lines
+ * (CC BY-SA), said so at its head. */
+static void hm_blurb_box(const char *blurb, float dy, int a)
+{
+   float y = HM_BOX_Y + dy, lh = (float)vs_line_h(VS_CAPTION) + 2.0f;
+   int lines = (int)((HM_BOX_H - 24 - lh) / lh);
+   vs_rrect(HM_BOX_X, y, HM_BOX_W, HM_BOX_H, 18, VS_HEX(0x060914, 190));
+   vs_rrect(HM_BOX_X, y, HM_BOX_W, HM_BOX_H, 18, HC_GLASS);
+   vs_text(VS_CAPTION, HM_BOX_X + 16, y + 10, tr("home.from_wikipedia"),
+           HC_TEXT3);
+   vs_text_wrap(VS_CAPTION, HM_BOX_X + 16, y + 14 + lh, HM_BOX_W - 32,
+                lines < 1 ? 1 : lines, 2, blurb, VS_HEX(0xC9CFE0, a));
+}
+
 static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
 {
    char title[80], buf[48], sub[64];
    int has_sub;
    const char *blurb = idle >= IDLE_SELECTED ? hm_blurb(rom_dir, rom)
       : g_hm_blurb_for == rom ? g_hm_blurb : "";
-   float x, y = HM_TITLE_Y + dy - (blurb[0] ? HM_BLURB_LIFT : 0);
+   float x, y = HM_TITLE_Y + dy;
+   float right = blurb[0] ? HM_BOX_X - 16.0f : (float)(VS_W - HM_X);
    int la = (int)g_hm_label_a;
 
    const hm_meta *m = hm_metadata(rom);
@@ -1717,7 +1728,7 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
    md_end(MD_META, meta_t);
 
    rom_display_name(&g_roms[rom], title, sizeof(title), 1);
-   vs_text_fit(VS_HERO, title, VS_W - 2 * HM_X);
+   vs_text_fit(VS_HERO, title, right - HM_X);
    /* Games of the list that share this name show their file name under it
     * (names_subtitle, GitHub #16); the title moves up so the chips below
     * stay where they were. */
@@ -1728,7 +1739,7 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
    UI_TCH_BTN(PSP_CTRL_CROSS, HM_X / 2, (int)(y / 2), 300, 34);
    if (has_sub)
    {
-      vs_text_fit(VS_CAPTION, sub, VS_W - 2 * HM_X);
+      vs_text_fit(VS_CAPTION, sub, right - HM_X);
       vs_text(VS_CAPTION, HM_X, y + 64, sub, VS_HEX(0xA7B0C6, la));
    }
    {
@@ -1748,20 +1759,21 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
    x = HM_X;
    y += has_sub ? 90 : 76;
    meta_line(&g_roms[rom], buf, sizeof(buf));
-   x = hm_chip(x, y, buf, HC_GLASS, HC_TEXT2);
+   hm_chip_flow(&x, &y, right, buf, HC_GLASS, HC_TEXT2);
    if (m && m->value.battery != ML_UNKNOWN)
-      x = hm_chip(x, y, m->value.battery == ML_PRESENT ? tr("home.battery_save") : tr("home.no_save_yet"),
-                  HC_GLASS, HC_TEXT2);
+      hm_chip_flow(&x, &y, right,
+                   m->value.battery == ML_PRESENT ? tr("home.battery_save") : tr("home.no_save_yet"),
+                   HC_GLASS, HC_TEXT2);
    if (g_hm_states_for == rom && g_hm_states_n)
    {
       snprintf(buf, sizeof(buf), g_hm_states_n == 1 ? tr("home.save_state")
                                                     : tr("home.save_states"),
                g_hm_states_n);
-      x = hm_chip(x, y, buf, HC_GLASS, HC_TEXT2);
+      hm_chip_flow(&x, &y, right, buf, HC_GLASS, HC_TEXT2);
    }
    if (g_roms[rom].is_fav)
-      x = hm_chip(x, y, tr("home.starred"), VS_ALPHA(hm_tint(g_pcfg.console, 255), 70),
-                  HC_TEXT);
+      hm_chip_flow(&x, &y, right, tr("home.starred"),
+                   VS_ALPHA(hm_tint(g_pcfg.console, 255), 70), HC_TEXT);
    if (g_roms[rom].play_last)
    {
       /* play_log.h: when, and for how long */
@@ -1775,21 +1787,15 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
       }
       else
          snprintf(buf, sizeof(buf), tr("home.played_2"), when);
-      x = hm_chip(x, y, buf, HC_GLASS, HC_TEXT2);
+      hm_chip_flow(&x, &y, right, buf, HC_GLASS, HC_TEXT2);
    }
    if (m && m->value.patch)
-      x = hm_chip(x, y, m->value.patch == 1 ? tr("home.patched_ips") :
-                        m->value.patch == 2 ? tr("home.patched_bps") : tr("home.patched_ups"),
-                  HC_GLASS, HC_TEXT2);
+      hm_chip_flow(&x, &y, right, m->value.patch == 1 ? tr("home.patched_ips") :
+                   m->value.patch == 2 ? tr("home.patched_bps") : tr("home.patched_ups"),
+                   HC_GLASS, HC_TEXT2);
 
-   /* what the game is, in a few lines -- Wikipedia's (CC BY-SA), said so
-    * in a chip of its own, readable over any picture */
    if (blurb[0])
-   {
-      x = hm_chip(x, y, tr("home.from_wikipedia"), HC_GLASS, HC_TEXT2);
-      vs_text_wrap(VS_CAPTION, HM_X, y + 42, HM_BLURB_W, 3, 2, blurb,
-                   VS_HEX(0xC9CFE0, la));
-   }
+      hm_blurb_box(blurb, dy, la);
 
    /* the buttons */
    y = HM_BTN_Y + dy;

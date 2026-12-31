@@ -34,7 +34,7 @@ void i18n_dir(const char *d) { (void)d; }
 void i18n_use(int l, int sys) { (void)l; (void)sys; }
 int i18n_current(void) { return 1; }
 int i18n_index(const char *code) { (void)code; return 0; }
-const char *const i18n_code[10] = { "auto", "en", "es", "fr", "de", "it", "pt-BR", "ja", "zh-Hans", "xx-long" };
+const char *const i18n_code[11] = { "auto", "en", "es", "fr", "de", "it", "pt-BR", "ja", "zh-Hans", "ru", "xx-long" };
 void vglyph_region(int sc) { (void)sc; }
 static int g_direct;                    /* vita.ini's direct connection (Internet) switch */
 int ui_host_link_direct(void) { return g_direct; }

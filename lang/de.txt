@@ -180,6 +180,10 @@ cover.now_automatic	Jetzt: automatisch
 cover.now_your_own_picture	Jetzt: dein eigenes Bild
 cover.of	%d von %d
 cover.shot	%.*s%d.shot
+cover.ss_by_file	Match by the file (automatic)
+cover.ss_by_name	Search by name...
+cover.ss_keyboard	Search ScreenScraper
+cover.ss_pick	Pick the game
 cover.take_a_screenshot_or_copy_a	Mache einen Screenshot oder kopiere ein PNG oder JPG vom Computer nach ux0:data/RetroAdhoc/covers/.
 cover.that_did_not_work	Das hat nicht geklappt.
 cover.that_game_has_no_name_to	Das Spiel hat keinen Namen für ein Bild.
@@ -976,6 +980,7 @@ settings.help.off_try_this_if_the_picture	Aus: Probiere das, falls das Bild je P
 settings.help.offline_off	Erfolge werden sofort an den Server gesendet.
 settings.help.offline_on	Erfolge werden auf der Konsole verdient und einmal am Tag an den Server gesendet.
 settings.help.only_start_select_or_l_r	Nur START + SELECT (oder L + R + START) öffnet das Menü.
+settings.help.own_shaders	Add .cg, .cgp or .zip files to ux0:data/RetroAdhoc/shaders
 settings.help.pictures_a_game_prints_are_saved	Von Spielen gedruckte Bilder landen in prints/. Aus während einer Verbindung.
 settings.help.play_this_game_with_a_friend	Spiele dieses Spiel mit einem Freund: Einer hostet, der andere tritt bei. Beide brauchen dasselbe Spiel.
 settings.help.put_a_png_in_ux0_data	Lege ein PNG in ux0:data/RetroAdhoc/overlays/, um das Spiel zu rahmen.
@@ -1092,6 +1097,7 @@ settings.screenshot_button_combo	Screenshot-Tasten
 settings.screenshot_folder	Screenshot-Ordner
 settings.session_overlay	Sitzungs-Overlay
 settings.sgb_border	SGB-Rahmen
+settings.shaders	Shaders
 settings.share_game_data	Spieldaten teilen
 settings.smooth_75_hz_motion	Weiche 75-Hz-Bewegung
 settings.smooth_hand_over	Sanfter Wechsel
@@ -1112,6 +1118,7 @@ settings.value.as_the_vita	 (wie die Vita)
 settings.value.auto	Auto
 settings.value.automatic	Automatisch
 settings.value.by_name	nach Name
+settings.value.cartridges	Module
 settings.value.checking_of_have_covers	Prüfe %d von %d - %d haben Cover
 settings.value.circle_is_a	Kreis ist A
 settings.value.classic_lcd_tint	Klassischer LCD-Ton
@@ -1143,7 +1150,6 @@ settings.value.gpu_lcd_worn	LCD gebraucht
 settings.value.gpu_own_none	Eigene: keine
 settings.value.greyscale	Graustufen
 settings.value.hidden	Versteckt
-settings.value.cartridges	Module
 settings.value.home	Start
 settings.value.host_or_join	Hosten oder Beitreten
 settings.value.host_saves_and_states_on	Spielstände + Savestates auf %s teilen
@@ -1158,6 +1164,7 @@ settings.value.marquee	Vitrine
 settings.value.min	%d Min.
 settings.value.most_played_first	meistgespielt zuerst
 settings.value.no_game	kein Spiel
+settings.value.no_shaders	None found
 settings.value.none_shade	keine (Grauton)
 settings.value.normal	Normal
 settings.value.normal_pitch	, normale Tonhöhe
@@ -1199,6 +1206,7 @@ settings.value.zapper	Zapper
 settings.vertical_play	Hochkant spielen
 settings.video_filter	Videofilter
 settings.wide_view	Breitansicht
+settings.your_shader	Your shader
 share.a_vita_joined_and_is_browsing	Eine Vita ist %s beigetreten und stöbert.
 share.about_s_left	%s  -  noch etwa %u s
 share.an_unknown_date	ein unbekanntes Datum
@@ -1484,6 +1492,12 @@ toast.signing_in_to_retroachievements	Melde bei RetroAchievements an...
 toast.slot_1_is_locked	Slot 1 ist gesperrt
 toast.slot_is_locked	Slot ist gesperrt
 toast.slow_connection_the_game_may_feel	Langsame Verbindung: Das Spiel kann verzögert wirken.
+toast.ss_busy	ScreenScraper is busy, try again
+toast.ss_looking	Looking the game up...
+toast.ss_no_keyboard	The keyboard is not available
+toast.ss_no_start	ScreenScraper: could not start
+toast.ss_not_set	ScreenScraper is not set up in this build
+toast.ss_searching	Searching ScreenScraper...
 toast.state_loaded	Savestate geladen
 toast.state_loaded_the_second_game_is	Savestate geladen: Zweites Spiel wieder eine Kopie
 toast.state_loaded_your_game_only	Savestate geladen: nur dein Spiel

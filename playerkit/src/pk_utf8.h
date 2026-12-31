@@ -289,6 +289,10 @@ static inline uint32_t pk_u8_lower(uint32_t cp)
       return cp + 32;
    if (cp >= 0xC0 && cp <= 0xDE && cp != 0xD7)       /* À..Þ, not × */
       return cp + 32;
+   if (cp >= 0x410 && cp <= 0x42F)                   /* Cyrillic capitals */
+    return cp + 32;
+   if (cp >= 0x400 && cp <= 0x40F)                   /* and Ё and its row */
+    return cp + 80;
    if (cp == 0x130)                                  /* İ */
       return 'i';
    if (cp == 0x178)                                  /* Ÿ */

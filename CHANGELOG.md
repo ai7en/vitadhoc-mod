@@ -2,6 +2,13 @@
 
 ## Retro Adhoc (on VitAdhoc 2.0.4)
 
+- **Russian** interface language (Settings > Interface > Language, or the console's own setting).
+- **Shaders** tab in Settings: your own GPU shaders from `ux0:data/RetroAdhoc/shaders` as one list.
+- Home: a game's description sits in a window at the lower right, the name is no longer repeated
+  beside the focused tile and no longer runs over it, and the console's name is alone on its pill.
+- Cartridge view: a game's picture covers the whole sticker.
+- The ScreenScraper chooser (TRIANGLE) has rounded corners and is translated.
+  Not yet confirmed on hardware.
 - **Settings have tabs and drop-down lists.** Each section (Display, Gameplay, This game, Controls, Library,
   Interface, Achievements, Link setup, About) is a tab: L / R or a tap switches, and UP / DOWN past a tab's
   end walk into the next one. A value with three or more choices is marked with a small triangle; X opens its

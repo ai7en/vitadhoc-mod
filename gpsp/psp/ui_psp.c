@@ -2619,6 +2619,9 @@ enum { SET_HDR_WL, SET_NAME, SET_CONN, SET_ROOM, SET_LINKMODE, SET_DELAY,
        /* 1.4: the running game's save as a plain file for other emulators
         * (docs/SAVES.md; ui_host_export_save) */
        SET_EXPORT,
+       /* The player's own GPU shaders: a tab of its own (set_sec_order) that
+        * L / R or a tap open; UP / DOWN from other tabs pass it by. */
+       SET_HDR_FX, SET_USHADER,
        /* 1.4: a one-line About: facts, not settings (read-only rows) */
        SET_HDR_ABOUT, SET_ABOUT_UPDATE, SET_ABOUT_CORE4,
        /* The plain choices of the controls come before Button mapping,
@@ -2834,6 +2837,8 @@ static const struct { unsigned char header; const char *label; } set_rows[SET_CO
    { 0, TR_KEY("settings.rear_touch_panel") },
    { 0, TR_KEY("settings.port_2") },
    { 0, TR_KEY("settings.export_save_for_other_emulators") },
+   { 1, TR_KEY("settings.shaders") },
+   { 0, TR_KEY("settings.your_shader") },
    { 1, TR_KEY("settings.about") },
    { 0, TR_KEY("settings.check_for_updates") },
    { 0, TR_KEY("settings.extra_cpu_core") },
@@ -3070,7 +3075,7 @@ static int set_row_bot(int y)
  * how often a player reaches for them: the picture first, the link last.
  * THIS GAME (the running game's own rows) sits after Gameplay. */
 static const unsigned char set_sec_order[] = {
-   SET_HDR_VID, SET_HDR_GAME, SET_HDR_THIS, SET_HDR_CTL, SET_HDR_LIB,
+   SET_HDR_VID, SET_HDR_FX, SET_HDR_GAME, SET_HDR_THIS, SET_HDR_CTL, SET_HDR_LIB,
    SET_HDR_UI, SET_HDR_RA, SET_HDR_WL, SET_HDR_ABOUT };
 #endif
 static short set_disp[SET_COUNT];     /* display position -> enum row */
@@ -3165,7 +3170,13 @@ static void set_cursor_step(int dir)
    p = set_pos[g_cursor];
    do
       p = (p + SET_COUNT + dir) % SET_COUNT;
-   while (set_rows[set_disp[p]].header || !set_row_enabled(set_disp[p]));
+   while (set_rows[set_disp[p]].header || !set_row_enabled(set_disp[p])
+#ifdef VITA
+          /* the Shaders tab is only walked from inside */
+          || (set_sec_of(set_disp[p]) == SET_HDR_FX &&
+              set_sec_of(g_cursor) != SET_HDR_FX)
+#endif
+          );
    g_cursor = set_disp[p];
    fe_evt("settings_row row=%d", g_cursor);
 }
@@ -3582,6 +3593,18 @@ static void settings_adjust(int id, int dir)
 {
    switch (id)
    {
+#ifdef VITA
+   case SET_USHADER:
+   {
+      /* Off, then each shader of the folder; X with none looks again */
+      const int n = ui_host_ushader_count() + 1;
+      if (n > 1)
+         ui_host_ushader_set((ui_host_ushader_now() + n + (dir < 0 ? -1 : 1)) % n);
+      else
+         ui_host_ushader_scan();
+      break;
+   }
+#endif
    case SET_SCALE:
 #ifdef VITA
       /* Smallest to largest, not by number: 2x, 3x, fit, 4x crop, stretch
@@ -4391,6 +4414,13 @@ static const char *set_help(int id)
 ;
    case SET_LCDGRID:  return tr("settings.help.a_faint_pixel_grid_like_a")
 ;
+   case SET_USHADER:
+   {
+      char own[64];
+      if (ui_host_ushader_now() && ui_host_gpu_own(own, sizeof(own)) == 2)
+         return tr("settings.help.gpu_look_own_failed");
+      return tr("settings.help.own_shaders");
+   }
    case SET_GPULOOK:
    {
       static const char *const help[6] = {
@@ -4843,7 +4873,7 @@ static void ss_settings_account(void)
    }
    if (ui_text_open(TXT_SS_USER, "ScreenScraper user name", g_ss_typed_user,
                     40) != 0)
-      osd_toast("The keyboard is not available");
+      osd_toast("%s", tr("toast.ss_no_keyboard"));
 }
 
 static int ss_settings_typed(void)
@@ -4857,7 +4887,7 @@ static int ss_settings_typed(void)
          snprintf(g_ss_typed_user, sizeof(g_ss_typed_user), "%.40s", typed);
          if (ui_text_open_secret(TXT_SS_PASS, "ScreenScraper password",
                                  PC_IME_MAX_CHARS) != 0)
-            osd_toast("The keyboard is not available");
+            osd_toast("%s", tr("toast.ss_no_keyboard"));
       }
       return 1;
    }
@@ -5045,6 +5075,19 @@ static void set_draw_row(int i, int y)
       set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
                g_pcfg.contrast ? tr("settings.value.on") : tr("settings.value.off"));
       break;
+   case SET_USHADER:
+   {
+      char own[64];
+      const int now = ui_host_ushader_now();
+      if (now)
+         ui_host_ushader_name(now - 1, own, sizeof(own));
+      else
+         snprintf(own, sizeof(own), "%s",
+                  ui_host_ushader_count() ? tr("settings.value.off")
+                                          : tr("settings.value.no_shaders"));
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label), own);
+      break;
+   }
    case SET_GPULOOK:
       if (ui_host_gpu_look() == 6)
       {
@@ -5767,6 +5810,9 @@ static ui_action screen_settings_page(unsigned edges)
    ov_head(NULL, tr("ui.settings"));
 #ifdef VITA
    /* a new tab starts from its top, and the list follows the cursor again */
+   if (set_sec_of(g_cursor) != g_set_tab_last &&
+       set_sec_of(g_cursor) == SET_HDR_FX)
+      ui_host_ushader_scan();     /* files copied meanwhile are found */
    if (set_sec_of(g_cursor) != g_set_tab_last)
    {
       g_set_scroll = 0;
@@ -15304,38 +15350,43 @@ static struct
 
 static void ssp_draw(void)
 {
-   const int x = 40, w = VID_SCR_W - 80, row = 22;
    const ss_hit *hits = NULL;
-   int nh = ss_hits(&hits), rows, i, y, h;
+   const int nh = ss_hits(&hits);
+   const float w = 600.0f, oh = 52.0f, x = (VS_W - w) * 0.5f;
+   float h, y;
+   int rows, i;
    if (!g_ssp.mode)
       return;
    rows = g_ssp.mode == 1 ? 2 : (nh < SSP_VISIBLE ? nh : SSP_VISIBLE);
-   h = 40 + rows * row + 22;
-   y = (VID_SCR_H - h) / 2;
-   vid_rect(0, 0, VID_SCR_W, VID_SCR_H, 0x0000, 140);
-   vid_rect(x, y, w, h, C_BG_TOP, 245);
-   vid_rect(x, y, w, 2, C_ACCENT, 255);
-   vid_text(x + 12, y + 10, g_ssp.mode == 1 ? "ScreenScraper" : "Pick the game",
-            C_ITEM);
+   h = 60.0f + oh * (float)rows + 58.0f;
+   y = (VS_H - h) * 0.5f;
+   vs_rect(0, 0, VS_W, VS_H, VS_HEX(0x03050C, 150));
+   vs_shadow(x, y + 6.0f, w, h, 26.0f, 24.0f, VS_HEX(0x000000, 150));
+   vs_rrect(x, y, w, h, 26.0f, VS_HEX(0x141B33, 255));
+   vs_rrect_line(x, y, w, h, 26.0f, 2.0f, VS_HEX(0xFFFFFF, 50));
+   vs_text(VS_SUB, x + 28.0f, y + 16.0f,
+           g_ssp.mode == 1 ? "ScreenScraper" : tr("cover.ss_pick"), HC_TEXT);
    for (i = 0; i < rows; i++)
    {
       char t[100];
-      int idx = g_ssp.mode == 1 ? i : g_ssp.top + i;
-      int sel = idx == g_ssp.cur, ty = y + 36 + i * row;
+      const int idx = g_ssp.mode == 1 ? i : g_ssp.top + i;
+      const int sel = idx == g_ssp.cur;
+      const float ry = y + 60.0f + oh * (float)i;
       if (sel)
-         vid_rect(x + 6, ty - 2, w - 12, row, C_ACCENT, 70);
+         vs_rrect(x + 10.0f, ry + 2.0f, w - 20.0f, oh - 4.0f,
+                  (oh - 4.0f) * 0.5f, VS_HEX(0xF5F7FC, 255));
       if (g_ssp.mode == 1)
          snprintf(t, sizeof(t), "%s",
-                  i == 0 ? "Match by the file (automatic)"
-                         : "Search by name...");
+                  tr(i == 0 ? "cover.ss_by_file" : "cover.ss_by_name"));
       else
          snprintf(t, sizeof(t), "%s", hits[idx].name);
-      clip_title(t, w - 36);
-      vid_text(x + 16, ty, t, sel ? C_SEL : C_ITEM);
+      vs_text_fit(VS_BODY, t, w - 64.0f);
+      vs_text(VS_BODY, x + 32.0f, ry + 11.0f, t,
+              sel ? VS_HEX(0x0B1124, 255) : HC_TEXT);
    }
-   vid_text(x + 12, y + h - 20,
-            g_ssp.mode == 2 ? "X Choose    O Back" : "X Select    O Back",
-            C_DIM);
+   /* (vid_text draws the hint's button glyphs; logical pixels, centred) */
+   vid_text_center((int)((y + h - 46.0f) * 0.5f),
+                   tr("hint.x_choose_o_back"), 0xADB9);
 }
 #endif
 
@@ -15687,7 +15738,7 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
                hm_cart_done(r);
             if ((edges & PSP_CTRL_TRIANGLE) && g_ssp.mode == 0)
             {
-               osd_toast("ScreenScraper is busy, try again");
+               osd_toast("%s", tr("toast.ss_busy"));
                edges &= ~PSP_CTRL_TRIANGLE;
             }
          }
@@ -15723,7 +15774,7 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
          {
             const int sr = view_rom(cur);
             if (!ss_configured())
-               osd_toast("ScreenScraper is not set up in this build");
+               osd_toast("%s", tr("toast.ss_not_set"));
             else if (sr >= 0 && psp_rom_path_join(g_ssp.path,
                         sizeof(g_ssp.path), rom_dir, g_roms[sr].name) == 0)
             {
@@ -15733,7 +15784,7 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
                g_ssp.cur = 0;
             }
             else
-               osd_toast("ScreenScraper: could not start");
+               osd_toast("%s", tr("toast.ss_no_start"));
             edges &= ~PSP_CTRL_TRIANGLE;
          }
          const int ssp_was_open = g_ssp.mode != 0;
@@ -15749,7 +15800,7 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
                                          typed) == 0)
                {
                   g_ssp.mode = 0;
-                  osd_toast("Searching ScreenScraper...");
+                  osd_toast("%s", tr("toast.ss_searching"));
                }
                else
                   g_ssp.mode = typed[0] ? 0 : 1;
@@ -15776,9 +15827,9 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
                      g_ssp.mode = 0;
                      if (ss_start(PSPCOMPAT_ROOT_VITA, g_ssp.path, g_ssp.base,
                                   g_ssp.console) == 0)
-                        osd_toast("Looking the game up...");
+                        osd_toast("%s", tr("toast.ss_looking"));
                      else
-                        osd_toast("ScreenScraper: could not start");
+                        osd_toast("%s", tr("toast.ss_no_start"));
                   }
                   else
                   {
@@ -15793,18 +15844,18 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
                      q[k] = '\0';
                      if (strlen(q) > 4 && !strcmp(q + strlen(q) - 4, ".gba"))
                         q[strlen(q) - 4] = '\0';
-                     if (ui_text_open(TXT_SS_QUERY, "Search ScreenScraper",
+                     if (ui_text_open(TXT_SS_QUERY, tr("cover.ss_keyboard"),
                                       q, 60) != 0)
-                        osd_toast("The keyboard is not available");
+                        osd_toast("%s", tr("toast.ss_no_keyboard"));
                   }
                }
                else if ((edges & PSP_CTRL_CROSS) && g_ssp.mode == 2 && nh > 0)
                {
                   g_ssp.mode = 0;
                   if (ss_pick(g_ssp.cur) == 0)
-                     osd_toast("Looking the game up...");
+                     osd_toast("%s", tr("toast.ss_looking"));
                   else
-                     osd_toast("ScreenScraper: could not start");
+                     osd_toast("%s", tr("toast.ss_no_start"));
                }
             }
             if (ssp_was_open && !find_owns_input)

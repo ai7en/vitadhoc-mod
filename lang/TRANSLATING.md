@@ -8,7 +8,7 @@ also compiled into the app; it is the fallback for any key a language leaves out
 | `es` | Spanish | `it` | Italian |
 | `fr` | French | `pt-BR` | Brazilian Portuguese |
 | `de` | German | `ja` | Japanese |
-| `zh-Hans` | Simplified Chinese | | |
+| `zh-Hans` | Simplified Chinese | `ru` | Russian |
 
 Traditional Chinese readers get the simplified text for now.
 

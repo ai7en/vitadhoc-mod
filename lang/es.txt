@@ -362,6 +362,10 @@ cover.now_your_own_picture	Ahora: tu propia imagen
 cover.of	%d de %d
 # context: snprintf in cover_custom.c, cover_game_picture
 cover.shot	%.*s%d.shot
+cover.ss_by_file	Match by the file (automatic)
+cover.ss_by_name	Search by name...
+cover.ss_keyboard	Search ScreenScraper
+cover.ss_pick	Pick the game
 # context: vw_wrap in ui_vita_cover.h, cv_screen
 cover.take_a_screenshot_or_copy_a	Haz una captura o copia un PNG o JPG en ux0:data/RetroAdhoc/covers/ desde un ordenador.
 # context: snprintf in ui_vita_cover.h, cv_automatic
@@ -1945,6 +1949,7 @@ settings.help.offline_off	Los logros se envían al servidor de inmediato.
 settings.help.offline_on	Los logros se ganan en la consola y se envían al servidor una vez al día.
 # context: ui_psp.c, set_help
 settings.help.only_start_select_or_l_r	Solo Start + Select (o L + R + Start) abre el menú.
+settings.help.own_shaders	Add .cg, .cgp or .zip files to ux0:data/RetroAdhoc/shaders
 # context: ui_psp.c, set_help
 settings.help.pictures_a_game_prints_are_saved	Las imágenes impresas se guardan en prints/. No durante una conexión.
 # context: ui_psp.c, set_help
@@ -2176,6 +2181,7 @@ settings.screenshot_folder	Carpeta de capturas
 settings.session_overlay	Marco de sesión
 # context: ui_psp.c, ff_step_now
 settings.sgb_border	Marco SGB
+settings.shaders	Shaders
 # context: ui_psp.c, ff_step_now
 settings.share_game_data	Compartir datos de juego
 # context: ui_psp.c, ff_step_now
@@ -2216,6 +2222,7 @@ settings.value.auto	Auto
 settings.value.automatic	Automático
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.by_name	por nombre
+settings.value.cartridges	Cartuchos
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.checking_of_have_covers	Comprobando %d de %d - %d con portada
 # context: snprintf in ui_psp.c, screen_settings_page
@@ -2272,7 +2279,6 @@ settings.value.gpu_own_none	Propios: ninguno
 settings.value.greyscale	Grises
 # context: value of the link status row: not drawn
 settings.value.hidden	Oculto
-settings.value.cartridges	Cartuchos
 # context: value of Game list look: tiles over your game (the home screen)
 settings.value.home	Inicio
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2300,6 +2306,7 @@ settings.value.min	%d min
 settings.value.most_played_first	más jugado
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.no_game	ningún juego
+settings.value.no_shaders	None found
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.none_shade	ninguna (tono)
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2382,6 +2389,7 @@ settings.vertical_play	Juego vertical
 settings.video_filter	Filtro de vídeo
 # context: ui_psp.c, ff_step_now
 settings.wide_view	Vista ancha
+settings.your_shader	Your shader
 # context: snprintf in ui_share.inc, share_host_run
 share.a_vita_joined_and_is_browsing	Una Vita se unió a %s y está explorando.
 # context: snprintf in ui_share.inc, shj_draw_modal
@@ -2950,6 +2958,12 @@ toast.slot_1_is_locked	La ranura 1 está bloqueada
 toast.slot_is_locked	La ranura está bloqueada
 # context: osd_toast in ui_vita_online.h, ui_online_connected_toast
 toast.slow_connection_the_game_may_feel	Conexión lenta: puede haber retardo.
+toast.ss_busy	ScreenScraper is busy, try again
+toast.ss_looking	Looking the game up...
+toast.ss_no_keyboard	The keyboard is not available
+toast.ss_no_start	ScreenScraper: could not start
+toast.ss_not_set	ScreenScraper is not set up in this build
+toast.ss_searching	Searching ScreenScraper...
 # context: osd_toast in main_vita.c, menu_action
 toast.state_loaded	Estado cargado
 # context: osd_toast in local_vita.c, link_local_state_loaded

@@ -31,7 +31,7 @@ extern "C" {
  * Settings > Interface > Language.  Index 0 is "auto" (the system's
  * language); I18N_LANG_PSEUDO is a test language, not in the cycle. */
 enum { I18N_AUTO, I18N_EN, I18N_ES, I18N_FR, I18N_DE, I18N_IT, I18N_PTBR,
-       I18N_JA, I18N_ZHS, I18N_PSEUDO, I18N_LANGS };
+       I18N_JA, I18N_ZHS, I18N_RU, I18N_PSEUDO, I18N_LANGS };
 extern const char *const i18n_code[I18N_LANGS];   /* "auto" "en" ... "xx-long" */
 extern const char *const i18n_native[I18N_LANGS]; /* "Automatic" "English" "Español" ... */
 

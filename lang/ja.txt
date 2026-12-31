@@ -180,6 +180,10 @@ cover.now_automatic	現在: 自動
 cover.now_your_own_picture	現在: 自分の画像
 cover.of	%d / %d
 cover.shot	%.*s%d.shot
+cover.ss_by_file	Match by the file (automatic)
+cover.ss_by_name	Search by name...
+cover.ss_keyboard	Search ScreenScraper
+cover.ss_pick	Pick the game
 cover.take_a_screenshot_or_copy_a	スクリーンショットを撮るか、パソコンからPNGやJPGをux0:data/RetroAdhoc/covers/にコピーしてください。
 cover.that_did_not_work	うまくいきませんでした。
 cover.that_game_has_no_name_to	そのゲームには画像を保存するための名前がありません。
@@ -976,6 +980,7 @@ settings.help.off_try_this_if_the_picture	オフ: 映像に不具合が出たと
 settings.help.offline_off	実績はすぐにサーバーへ送られます。
 settings.help.offline_on	実績は本体で獲得され、1日に1回サーバーへ送られます。
 settings.help.only_start_select_or_l_r	START + SELECT (またはL + R + START) のみで開きます。
+settings.help.own_shaders	Add .cg, .cgp or .zip files to ux0:data/RetroAdhoc/shaders
 settings.help.pictures_a_game_prints_are_saved	ゲームの印刷画像はprints/に保存。通信中はオフ。
 settings.help.play_this_game_with_a_friend	フレンドとこのゲームを遊びます。1人がホスト、1人が参加。
 settings.help.put_a_png_in_ux0_data	ux0:data/RetroAdhoc/overlays/のPNGでゲームに枠を付けます。
@@ -1092,6 +1097,7 @@ settings.screenshot_button_combo	スクリーンショットのボタン
 settings.screenshot_folder	スクリーンショットの保存先
 settings.session_overlay	通信中の表示
 settings.sgb_border	SGBの枠
+settings.shaders	Shaders
 settings.share_game_data	ゲームデータを共有
 settings.smooth_75_hz_motion	なめらか75 Hz
 settings.smooth_hand_over	なめらか引き継ぎ
@@ -1112,6 +1118,7 @@ settings.value.as_the_vita	 (Vita準拠)
 settings.value.auto	自動
 settings.value.automatic	自動
 settings.value.by_name	名前順
+settings.value.cartridges	カートリッジ
 settings.value.checking_of_have_covers	確認中 %d / %d - カバーあり%d
 settings.value.circle_is_a	○がA
 settings.value.classic_lcd_tint	昔のLCDの色合い
@@ -1143,7 +1150,6 @@ settings.value.gpu_lcd_worn	LCD 使用感
 settings.value.gpu_own_none	自分: なし
 settings.value.greyscale	グレースケール
 settings.value.hidden	非表示
-settings.value.cartridges	カートリッジ
 settings.value.home	ホーム
 settings.value.host_or_join	ホストか参加
 settings.value.host_saves_and_states_on	%sでセーブデータとステートをホスト
@@ -1158,6 +1164,7 @@ settings.value.marquee	マーキー
 settings.value.min	%d分
 settings.value.most_played_first	よく遊ぶ順
 settings.value.no_game	ゲームなし
+settings.value.no_shaders	None found
 settings.value.none_shade	なし (濃淡)
 settings.value.normal	標準
 settings.value.normal_pitch	、通常の音程
@@ -1199,6 +1206,7 @@ settings.value.zapper	Zapper
 settings.vertical_play	縦画面プレイ
 settings.video_filter	映像フィルター
 settings.wide_view	ワイドビュー
+settings.your_shader	Your shader
 share.a_vita_joined_and_is_browsing	Vitaが%sに参加して閲覧中です。
 share.about_s_left	%s  -  残り約%u秒
 share.an_unknown_date	日付不明
@@ -1484,6 +1492,12 @@ toast.signing_in_to_retroachievements	RetroAchievementsにサインイン中...
 toast.slot_1_is_locked	スロット1はロックされています
 toast.slot_is_locked	スロットはロックされています
 toast.slow_connection_the_game_may_feel	回線が遅いため、ゲームに遅延を感じることがあります。
+toast.ss_busy	ScreenScraper is busy, try again
+toast.ss_looking	Looking the game up...
+toast.ss_no_keyboard	The keyboard is not available
+toast.ss_no_start	ScreenScraper: could not start
+toast.ss_not_set	ScreenScraper is not set up in this build
+toast.ss_searching	Searching ScreenScraper...
 toast.state_loaded	ステートをロードしました
 toast.state_loaded_the_second_game_is	ステートをロードしました: 2つ目のゲームは再びコピーです
 toast.state_loaded_your_game_only	ステートをロードしました: 自分のゲームのみ

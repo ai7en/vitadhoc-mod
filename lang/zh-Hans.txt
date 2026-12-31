@@ -180,6 +180,10 @@ cover.now_automatic	当前：自动
 cover.now_your_own_picture	当前：你自己的图片
 cover.of	%d / %d
 cover.shot	%.*s%d.shot
+cover.ss_by_file	Match by the file (automatic)
+cover.ss_by_name	Search by name...
+cover.ss_keyboard	Search ScreenScraper
+cover.ss_pick	Pick the game
 cover.take_a_screenshot_or_copy_a	请截图，或从电脑把 PNG 或 JPG 复制到 ux0:data/RetroAdhoc/covers/。
 cover.that_did_not_work	没有成功。
 cover.that_game_has_no_name_to	该游戏没有名称，无法保存图片。
@@ -976,6 +980,7 @@ settings.help.off_try_this_if_the_picture	关：如果画面出现异常，请�
 settings.help.offline_off	成就会立即发送到服务器。
 settings.help.offline_on	成就在主机上获得，每天向服务器发送一次。
 settings.help.only_start_select_or_l_r	只有 Start + Select（或 L + R + Start）可打开菜单。
+settings.help.own_shaders	Add .cg, .cgp or .zip files to ux0:data/RetroAdhoc/shaders
 settings.help.pictures_a_game_prints_are_saved	游戏打印的图片保存在 prints/。联机时关闭。
 settings.help.play_this_game_with_a_friend	与好友一起玩此游戏：一人创建，另一人加入。双方需要同一个游戏。
 settings.help.put_a_png_in_ux0_data	把 PNG 放进 ux0:data/RetroAdhoc/overlays/ 即可给游戏加边框。
@@ -1092,6 +1097,7 @@ settings.screenshot_button_combo	截图组合键
 settings.screenshot_folder	截图文件夹
 settings.session_overlay	联机叠层
 settings.sgb_border	SGB 边框
+settings.shaders	Shaders
 settings.share_game_data	共享游戏数据
 settings.smooth_75_hz_motion	平滑 75 Hz 动态
 settings.smooth_hand_over	平滑交接
@@ -1112,6 +1118,7 @@ settings.value.as_the_vita	（与 Vita 相同）
 settings.value.auto	自动
 settings.value.automatic	自动
 settings.value.by_name	按名称
+settings.value.cartridges	卡带
 settings.value.checking_of_have_covers	正在检查 %d / %d - %d 个有封面
 settings.value.circle_is_a	○ 为 A
 settings.value.classic_lcd_tint	经典 LCD 色调
@@ -1143,7 +1150,6 @@ settings.value.gpu_lcd_worn	LCD 旧屏
 settings.value.gpu_own_none	自定义：无文件
 settings.value.greyscale	灰阶
 settings.value.hidden	隐藏
-settings.value.cartridges	卡带
 settings.value.home	主屏幕
 settings.value.host_or_join	创建或加入
 settings.value.host_saves_and_states_on	在 %s 上共享存档和即时存档
@@ -1158,6 +1164,7 @@ settings.value.marquee	大图
 settings.value.min	%d 分钟
 settings.value.most_played_first	玩得最多的在前
 settings.value.no_game	无游戏
+settings.value.no_shaders	None found
 settings.value.none_shade	无（灰阶）
 settings.value.normal	正常
 settings.value.normal_pitch	，正常音调
@@ -1199,6 +1206,7 @@ settings.value.zapper	Zapper
 settings.vertical_play	竖屏游玩
 settings.video_filter	画面滤镜
 settings.wide_view	宽视野
+settings.your_shader	Your shader
 share.a_vita_joined_and_is_browsing	有一台 Vita 加入了 %s，正在浏览。
 share.about_s_left	%s  -  约剩 %u 秒
 share.an_unknown_date	未知日期
@@ -1484,6 +1492,12 @@ toast.signing_in_to_retroachievements	正在登录 RetroAchievements...
 toast.slot_1_is_locked	存档位 1 已锁定
 toast.slot_is_locked	存档位已锁定
 toast.slow_connection_the_game_may_feel	连接较慢：游戏可能有延迟。
+toast.ss_busy	ScreenScraper is busy, try again
+toast.ss_looking	Looking the game up...
+toast.ss_no_keyboard	The keyboard is not available
+toast.ss_no_start	ScreenScraper: could not start
+toast.ss_not_set	ScreenScraper is not set up in this build
+toast.ss_searching	Searching ScreenScraper...
 toast.state_loaded	已读取即时存档
 toast.state_loaded_the_second_game_is	已读取即时存档：第二个游戏恢复为副本
 toast.state_loaded_your_game_only	已读取即时存档：仅你的游戏

@@ -276,7 +276,7 @@ static void hm_sentence(char *out, size_t cap, const char *s)
       {
          if (!first)
             cp = pk_u8_lower(cp);
-         if (pk_u8_is_latin_letter(cp))
+         if (pk_u8_is_latin_letter(cp) || (cp >= 0x400 && cp <= 0x45F))
             first = 0;
       }
       k = pk_u8_put(cp, b);

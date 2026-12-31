@@ -21,7 +21,8 @@
 #include <string.h>
 
 #define ROOM_LABEL_WORD "Room"
-#define ROOM_LABEL_CAP  16      /* "Room 99" or an 8-char group id, + NUL */
+#define ROOM_LABEL_CAP  32      /* "Room 99" in any language (UTF-8), or an
+                                 * 8-char group id, + NUL */
 
 /* ---- what a room's name SAYS (docs/GBA-LINK-UI.md, "Room advertisement")
  *

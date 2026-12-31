@@ -109,7 +109,8 @@ int main(int argc, char **argv)
 
    /* Automatic follows the system's language; a language with no catalogue is English */
    CHECK(i18n_use(I18N_AUTO, 3) == I18N_ES);                           /* the Vita's Spanish */
-   CHECK(i18n_use(I18N_AUTO, 8) == I18N_EN);                           /* Russian: no catalogue */
+   CHECK(i18n_use(I18N_AUTO, 9) == I18N_EN);                           /* Korean: no catalogue */
+   CHECK(i18n_from_system(8) == I18N_RU && i18n_index("RU") == I18N_RU);
    CHECK(i18n_from_system(0) == I18N_JA && i18n_from_system(2) == I18N_FR && i18n_from_system(4) == I18N_DE &&
          i18n_from_system(5) == I18N_IT && i18n_from_system(17) == I18N_PTBR && i18n_from_system(7) == I18N_PTBR &&
          i18n_from_system(11) == I18N_ZHS && i18n_from_system(18) == I18N_EN && i18n_from_system(-5) == I18N_EN &&

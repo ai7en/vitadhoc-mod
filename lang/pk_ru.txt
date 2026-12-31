@@ -1,0 +1,566 @@
+# Russian (ru) for the players. Source: pk_en.txt.
+input.a_game_button_takes_one_button	На кнопку игры — только одна кнопка
+input.a_shortcut_takes_at_most_four	В сочетании не больше четырёх кнопок
+input.button_1	Кнопка 1
+input.button_2	Кнопка 2
+input.circle	Круг
+input.cross	Крест
+input.d_pad_down	Крестовина вниз
+input.d_pad_left	Крестовина влево
+input.d_pad_right	Крестовина вправо
+input.d_pad_up	Крестовина вверх
+input.down	Вниз
+input.fast_forward	Ускорение
+input.left	Влево
+input.left_stick_down	Левый стик вниз
+input.left_stick_left	Левый стик влево
+input.left_stick_right	Левый стик вправо
+input.left_stick_up	Левый стик вверх
+input.mode	Mode
+input.no_such_button	Нет такой кнопки
+input.not_set	Не задано
+input.only_player_1_has_shortcuts	Сочетания есть только у игрока 1
+input.pause	Пауза
+input.quick_load	Быстрая загрузка
+input.quick_save	Быстрое сохранение
+input.rear_touch_bottom_left	Сзади: снизу слева
+input.rear_touch_bottom_right	Сзади: снизу справа
+input.rear_touch_top_left	Сзади: сверху слева
+input.rear_touch_top_right	Сзади: сверху справа
+input.rewind	Перемотка
+input.right	Вправо
+input.right_stick_down	Правый стик вниз
+input.right_stick_left	Правый стик влево
+input.right_stick_right	Правый стик вправо
+input.right_stick_up	Правый стик вверх
+input.screenshot	Скриншот
+input.select	Select
+input.square	Квадрат
+input.start	Start
+input.start_select_opens_the_menu_pick	Start + Select открывает меню; выберите другие
+input.triangle	Треугольник
+input.turbo_a	Турбо A
+input.turbo_b	Турбо B
+input.up	Вверх
+lang.auto	Авто
+link.connecting_over_the_internet	Подключение через интернет
+link.connecting_through_the_relay	Подключение через ретранслятор
+link.ending_the_link_together	Вместе завершаем связь
+link.link_ended	Связь завершена
+link.link_lost_the_other_vita_is	Связь потеряна: другая Vita пропала.
+link.nobody_answered	Никто не ответил.
+link.opening_a_path_to_the_other	Открываем путь к другой консоли
+link.playing_together	Играем вместе
+link.reaching_player_1	Связываемся с игроком 1
+link.receiving_the_game_from_player_1	Получаем игру от игрока 1
+link.sending_the_game_to_player_2	Отправляем игру игроку 2
+link.starting_the_game_together	Запускаем игру вместе
+link.the_game_could_not_be_saved	Не удалось сохранить игру.
+link.the_game_could_not_be_started	Не удалось запустить игру вместе.
+link.the_game_did_not_arrive_intact	Игра дошла с ошибками. Повторите.
+link.the_link_failed	Сбой связи.
+link.the_link_failed_2	Сбой связи
+link.the_link_is_fine	Связь в порядке.
+link.the_link_was_cancelled	Связь отменена.
+link.the_other_vita_ended_the_link	Другая Vita завершила связь.
+link.the_other_vita_plays_a_different	На другой Vita другая игра.
+link.the_other_vita_runs_a_different	На другой Vita другая версия Retro Adhoc.
+link.the_other_vita_s_game_did	Игра на другой Vita не совпала.
+link.the_two_games_fell_out_of	Игры разошлись. Связь завершена, ничего не сохранено.
+link.there_was_not_enough_memory_to	Не хватило памяти для запуска связи.
+link.this_vita_went_to_sleep_so	Эта Vita уснула, и связь прервалась.
+link.waiting_for_player_2	Ждём игрока 2
+look.auto	Авто (%s)
+look.auto_eased	Авто (%s, плавно)
+md.128_kb	128 КБ
+md.16_kb	16 КБ
+md.256_kb	256 КБ
+md.32_kb	32 КБ
+md.3_buttons	3 кнопки
+md.512_kb	512 КБ
+md.64_kb	64 КБ
+md.6_buttons	6 кнопок
+md.a_game_gear_game_has_one	У игры Game Gear один геймпад.
+md.a_game_gear_game_has_one_2	У игры Game Gear один геймпад
+md.asic	ASIC
+md.auto_follows_the_game_3_buttons	«Авто» — по игре: 3 кнопки или 6. Некоторые игры путают 6-кнопочный пад; выберите для них 3 кнопки.
+md.auto_follows_the_game_europe_runs	«Авто» — по игре. «Европа» даёт скорость 50 Гц, США и Япония — 60 Гц; некоторые игры идут только в своём регионе.
+md.both_edges	Оба края
+md.change_disc	Сменить диск
+md.cheat_code_game_genie_pro_action	Чит-код (Game Genie, Pro Action Replay или адрес:значение)
+md.cheat_list_not_saved	Список читов не сохранён: %s. Старый файл цел.
+md.console	Консоль
+md.disc	Диск %d
+md.disc_could_not_be_read	Диск %d не читается: %s
+md.disc_inserted	Диск %d вставлен
+md.disc_is_in_the_drive_already	Диск %d уже в приводе
+md.disc_is_missing	Диск %d не найден: %s
+md.disc_tray_open	Лоток открыт
+md.discrete	Дискретный
+md.enhanced	Улучшенный
+md.europe_50_hz	Европа (50 Гц)
+md.extra_save_memory_some_games_can	Добавочная память сохранений, кроме встроенных 8 КБ. Обычно 512 КБ; 128 КБ продавала Sega; «Выкл» — слот пуст. Сохранение другого размера остаётся и вернётся, когда выберете тот размер. Действует со следующего запуска. Два игрока всегда с 512 КБ.
+md.fm_sound	FM-звук
+md.fm_sound_unit	Блок FM-звука
+md.for_a_game_on_several_discs	Для игр на нескольких дисках: открывает лоток, вынимает диск, вставляет выбранный и закрывает, как руками. Делайте, когда игра просит другой диск. Сохранения остаются с игрой.
+md.games_on_the_master_system_cover	Игры Master System при прокрутке закрывают первые 8 столбцов цветом рамки. Скрывает их, картинка шириной 248.
+md.hide_masked_edge	Скрыть край
+md.how_far_back_rewind_reaches_short	Глубина перемотки: «Короткая» — около 30 секунд, «Средняя» — около минуты. Моменты дисковых игр велики (около 1 МБ): тихие сцены держат всю длину, а видео на весь экран — лишь несколько секунд. Объём памяти фиксирован.
+md.japan	Япония
+md.lcd_colours	Цвета LCD
+md.lcd_ghosting	Шлейф LCD
+md.left_edge	Левый край
+md.look_eased_to_keep_full_speed	Эффект ослаблен ради скорости
+md.m3u_empty	В списке .m3u нет дисков (.cue, .chd или .iso).
+md.m3u_none_found	Диски из списка .m3u не найдены: %s
+md.m3u_unreadable	Не удалось прочитать список .m3u.
+md.no_sprite_flicker	Без мерцания спрайтов
+md.pad_type	Тип геймпада
+md.ram_cartridge	RAM-картридж
+md.region	Регион
+md.sega_cd_bios_missing	Игра Sega CD: положите свой BIOS Sega CD (например, us_scd1_9210.bin, eu_mcd1_9210.bin или jp_mcd1_9112.bin) в ux0:data/RetroAdhoc/bios или рядом с игрой
+md.sega_cd_bios_missing_notice	Игре Sega CD нужен BIOS: положите его в ux0:data/RetroAdhoc/bios
+md.sega_cd_load_failed	%s. Sega CD: проверьте образ диска (.cue с файлами .bin, .chd или .iso). Найден BIOS: %s.
+md.start_sega_games_from_vitadhoc	Запускайте игры Sega из Retro Adhoc.
+md.that_code_is_already_in_the	Такой код уже в списке
+md.that_code_points_at_an_address	Код указывает на адрес, которого нет в игре
+md.that_is_not_a_cheat_code	Это не чит-код. Нужно XXXX-XXXX (Game Genie) или AAAAAA:VVVV (Pro Action Replay)
+md.that_is_not_a_cheat_code_2	Это не чит-код. Нужно XXX-XXX (Game Genie), 00AA-AAVV (Pro Action Replay) или AAAA:VV
+md.the_console_drew_only_4_sprites	Консоль рисовала лишь 4 спрайта в строке, и остальные мигали. «Вкл» рисует все; сама игра идёт так же.
+md.the_console_drew_only_8_sprites	Консоль рисовала лишь 8 спрайтов в строке, и остальные мигали. «Вкл» рисует все; сама игра идёт так же.
+md.the_disc_is_being_changed_already	Диск уже меняется
+md.the_game_gear_s_screen_showed	Экран Game Gear давал мягкие цвета без настоящего чёрного. «Вкл» рисует так же.
+md.the_list_names_a_disc_that_is_missing	В списке есть отсутствующий диск: %s
+md.the_master_system_s_fm_add	FM-приставка Master System, нужная некоторым играм. «Авто» включает её для тех, что просят.
+md.the_ram_cartridge_changes_when_the_game	RAM-картридж сменится при новом запуске
+md.the_sega_core_could_not_start	Не удалось запустить ядро Sega.
+md.the_slow_game_gear_screen_left	Медленный экран Game Gear оставлял шлейф за движением. 0 — выкл, 10 — сильный.
+md.the_sound_chip_discrete_is_the	Звуковой чип: «Дискретный» — оригинальный YM2612, ASIC — поздний YM3438, «Улучшенный» добавляет высокие ноты.
+md.usa	США
+menu.10_a_second	10 в секунду
+menu.15_a_second	15 в секунду
+menu.30_a_second	30 в секунду
+menu.a_faint_pixel_grid_like_a	Тонкая сетка пикселей, как у портативки. 1 слабо, 10 сильно.
+menu.a_number_you_type	Ваше число
+menu.a_shortcut_can_be_one_button	Сочетание — одна кнопка или несколько, нажатых вместе.
+menu.a_soft_glow_beside_the_picture	Мягкое свечение вместо чёрных полос.
+menu.achievements	Достижения
+menu.add_a_cheat	Добавить чит
+menu.all_games	Все игры
+menu.ambient_glow	Подсветка по бокам
+menu.anything_the_game_has_not_saved	Всё, что игра не сохранила, пропадёт.
+menu.apply_to	Применить к
+menu.auto	Авто
+menu.auto_adapts_to_keep_60_fps	Авто держит 60 fps и сглаживает, когда может.
+menu.back	Назад
+menu.back_to_the_game	Вернуться в игру
+menu.back_to_the_game_list	Вернуться к списку игр?
+menu.bigger_text_in_the_menus_of	Крупный текст в меню приложения и плееров.
+menu.bilinear	Билинейный
+menu.brighter_text_and_clearer_edges_in	Ярче текст и чётче края в меню приложения и плееров.
+menu.btntest.chord	%s (вместе)
+menu.button_mapping	Назначение кнопок
+menu.button_mapping_for_every_player_the	Кнопки всех игроков, стики и турбокнопки.
+menu.button_test	Проверка кнопок
+menu.buttons	Кнопки
+menu.cancel	Отмена
+menu.change	Изменить
+menu.cheat_deleted	Чит удалён
+menu.cheat_deleted_name	Удалено: %s
+menu.cheats	Читы
+menu.cheats_you_add_or_turn_on	Здесь появятся добавленные и включённые читы.
+menu.choose_which_vita_button_does_what	Выберите, что делает каждая кнопка Vita, для каждого игрока.
+menu.clear	Очистить
+menu.cleared	%s: очищено
+menu.coloured_stripes_like_a_crt_tube	Цветные полосы, как у кинескопа. Чуть темнее. 1 слабо, 10 сильно.
+menu.coming	Скоро
+menu.confirm	Принять
+menu.controls	Управление
+menu.controls_reset_to_the_defaults	Управление сброшено
+menu.controls_save_failed	Не удалось сохранить управление: %s
+menu.could_not_change_slot_lock	Не удалось сменить замок слота
+menu.could_not_save_the_state_the	Состояние не сохранено: игру не удалось снять
+menu.crt_mask	Маска CRT
+menu.customised	Своё
+menu.d_pad	Крестовина
+menu.dark	Тёмная
+menu.dark_lines_between_the_rows_like	Тёмные строки, как у телевизора. 1 слабо, 10 сильно.
+menu.default	Обычное
+menu.delete	Удалить
+menu.delete_slot	Удалить слот %d?
+menu.delete_this_cheat	Удалить этот чит?
+menu.empty_slot	Пустой слот
+menu.enhanced_2x	Улучшенный 2x
+menu.enhanced_3x	Улучшенный 3x
+menu.enhanced_4x	Улучшенный 4x
+menu.every_button_stick_and_turbo_setting	Все настройки кнопок, стиков и турбо сбросятся.
+menu.exit	Выход
+menu.exit_help	Закрыть Retro Adhoc
+menu.fast_forward	Ускорение
+menu.fast_forward_and_sound_while_it	Ускорение и звук во время него.
+menu.ff_button	Кнопка уск.
+menu.find_a_value_s_address	Найти адрес значения
+menu.find_where_the_game_keeps_lives	Найдите, где игра хранит жизни, деньги или здоровье: запомните число и сужайте поиск. Из результата сделайте чит.
+menu.game_list	Список игр
+menu.h_m_played	сыграно %lld ч %02lld мин
+menu.high_contrast	Высокий контраст
+menu.hold	Держать
+menu.hold_the_fast_forward_button_or	Держите кнопку ускорения или нажмите раз, чтобы включить и выключить.
+menu.hold_the_rewind_button_to_run	Держите кнопку перемотки, чтобы игра шла назад.
+menu.hold_turbo_runs_while_the_button	«Держать»: турбо, пока нажата. «Вкл/выкл»: нажали — старт, ещё раз — стоп.
+menu.how_fast_it_runs_2x_and	Скорость. При 2x и 3x звук ускорен или обычной высоты. «Без предела» и «Без предела плавно» — без звука: сколько кадров успеет, картинка через обновление или на каждом.
+menu.how_fast_turbo_a_presses_10	Темп Турбо A: 10, 15 или 30 нажатий в секунду.
+menu.how_fast_turbo_b_presses_10	Темп Турбо B: 10, 15 или 30 нажатий в секунду.
+menu.how_large_the_game_is_drawn	Размер картинки. «Оригинал» сохраняет форму консоли; «Точные пиксели» — целые шаги.
+menu.how_the_game_is_run_and	Как идёт и показывается игра.
+menu.image_quality	Качество картинки
+menu.in_the_list	в списке: %d
+menu.interface	Интерфейс
+menu.is_now	%s: теперь %s
+menu.keep	Оставить
+menu.keep_sound	Звук
+menu.keep_the_places_that_are_just	Оставить адреса, не изменившиеся с прошлого шага.
+menu.keep_the_places_that_are_not	Оставить адреса, изменившиеся с прошлого шага.
+menu.keep_the_places_that_do_not	Оставить адреса, где не ваше число.
+menu.keep_the_places_that_hold_less	Оставить адреса, где меньше вашего числа.
+menu.keep_the_places_that_hold_more	Оставить адреса, где больше вашего числа.
+menu.keep_the_places_that_hold_the	Оставить адреса с вашим числом. Посмотрите его в игре.
+menu.keep_the_places_that_went_down	Оставить адреса, где значение уменьшилось.
+menu.keep_the_places_that_went_up	Оставить адреса, где значение увеличилось.
+menu.keep_these_controls_for_every_game	Оставить это управление для всех игр или только для этой.
+menu.keep_these_picture_settings_for_every	Оставить эти настройки картинки для всех игр или только для этой.
+menu.language	Язык
+menu.large	Крупный
+menu.lcd_grid	Сетка LCD
+menu.lcd_pch_2000	LCD (PCH-2000)
+menu.leave_this_game_for_the_game	Выйти из игры к списку игр
+menu.left_stick	Левый стик
+menu.left_stick_2	Левый стик  %d, %d
+menu.lets_the_rear_touch_panel_s	Четыре угла задней панели становятся кнопками для назначения.
+menu.light	Светлая
+menu.load	Загрузить
+menu.load_undone	Загрузка отменена
+menu.loading_states_is_not_available	Загрузка состояний недоступна
+menu.lock	Замок
+menu.look_at_the_game_s_memory	Прочитать память игры сейчас
+menu.make_this_a_cheat_that_keeps	Сделать чит, который держит нынешнее значение.
+menu.map.press_ok_for	Нажмите OK, затем кнопку Vita, что будет %s.
+menu.medium	Средняя
+menu.min_played	сыграно %lld мин
+menu.mmpx_2x	MMPX 2x
+menu.mmpx_at_twice_its_size_crisp	MMPX в 2 раза: чёткий пиксель-арт, не грузит Vita.
+menu.modal.cheat_delete_body	Чит будет убран из списка. Это не отменить.
+menu.modal.cheat_delete_body_named	«%s» будет убран из списка. Это не отменить.
+menu.modal.exit_title	Закрыть Retro Adhoc?
+menu.modal.exit_title_named	%s?
+menu.most_counters_are_1_byte_try	Обычно счётчик — 1 байт. Для денег и очков — 2 байта. «Любой адрес» ищет и по нечётным. Для следующего нового поиска.
+menu.most_counters_are_1_byte_try_2	Обычно счётчик — 1 байт. Для денег и очков — 2, для больших чисел — 4. Для следующего нового поиска.
+menu.moved_here_from	%s: перенесено сюда с «%s»
+menu.moves_like_the_d_pad	Как крестовина
+menu.narrow_it_down_to_or_fewer	Сузьте до %d или меньше, чтобы увидеть их.
+menu.new_search	Новый поиск
+menu.no_cheats_for_this_game	Для этой игры читов нет
+menu.no_cheats_yet	Читов пока нет
+menu.no_picture	Нет картинки
+menu.no_results_start_a_new_search	Ничего нет. Начните новый поиск
+menu.no_saved_state_in_this_slot	В этом слоте нет состояния
+menu.normal	Обычный
+menu.normal_pitch	Обычный тон
+menu.not_set	Не задано
+menu.not_usable_here	Здесь не работает
+menu.not_used	Не используется
+menu.nothing_matched_start_a_new_search	Совпадений нет. Начните новый поиск.
+menu.nothing_pressed_the_button_was_not	Ничего не нажато: кнопка не изменена
+menu.nothing_to_undo	Нечего отменять
+menu.off	Выкл
+menu.oled_pch_1000	OLED (PCH-1000)
+menu.on	Вкл
+menu.original	Оригинал
+menu.overwrite	Заменить
+menu.overwrite_slot	Перезаписать слот %d?
+menu.pick_a_result_to_make_it	Выберите результат: чит будет держать это значение.
+menu.pick_the_player_whose_buttons_you	Выберите игрока, чьи кнопки меняете.
+menu.picture	Картинка
+menu.picture_controls_speed_and_text	Картинка, управление, скорость и текст
+menu.play_together	Игра вдвоём
+menu.play_with_a_friend	Игра с другом
+menu.player	Игрок
+menu.player_2	Игрок %d
+menu.player_buttons_reset	Кнопки игрока %d сброшены
+menu.press_a_button_for	Нажмите кнопку для: %s
+menu.press_ok_then_the_vita_button	Нажмите OK, затем нужную кнопку Vita.
+menu.press_one_button_or_hold_several	Нажмите кнопку или держите несколько вместе.
+menu.press_the_vita_button_stick_direction	Нажмите кнопку Vita, наклон стика или угол сзади.
+menu.ps_tv	PS TV
+menu.put_every_button_stick_and_turbo	Сбросить все настройки кнопок, стиков и турбо.
+menu.put_this_player_s_buttons_back	Сбросить кнопки этого игрока.
+menu.quit	Выйти
+menu.ra.help	RetroAchievements этой игры и ваши открытые.
+menu.ra.locked	Закрыто
+menu.ra.no_achievements	Достижений для показа нет
+menu.ra.pts	%u очк.
+menu.ra.unlocked	Открыто
+menu.ra.unlocked_hc	Открыто (HC)
+menu.rear_touch_panel	Задняя панель
+menu.reason.no_link	Нет для этой консоли: у плеера нет связи
+menu.reason.unsupported	Нет в этом плеере
+menu.remember_the_game_s_memory_as	Запомнить память игры сейчас. Играйте и сужайте список шагами ниже.
+menu.reset	Сбросить
+menu.reset_game	Перезапуск игры
+menu.reset_the_controls	Сбросить управление?
+menu.reset_the_game	Перезапустить игру?
+menu.reset_this_player_s_buttons	Сбросить кнопки игрока
+menu.reset_to_defaults	Сбросить всё
+menu.results	Результаты
+menu.resume	Продолжить
+menu.rewind	Перемотка
+menu.rewind_length_help	Глубина перемотки: «Короткая» — около 30 секунд, «Средняя» — около минуты. В насыщенной игре чуть меньше: объём памяти фиксирован.
+menu.right_stick	Правый стик
+menu.right_stick_2	Правый стик  %d, %d
+menu.save	Сохранить
+menu.save_here	Записать сюда
+menu.save_or_load_the_game_of	Сохранить или загрузить: занято %d из %d
+menu.save_states	Состояния
+menu.saved	Записано
+menu.saving_states_is_not_available	Сохранение состояний недоступно
+menu.saving_to_slot	Запись в слот %d...
+menu.scanlines	Строки развёртки
+menu.screen	Экран
+menu.screen_size	Размер картинки
+menu.screen_size_image_quality_scanlines_lcd	Размер, качество картинки, строки, сетка LCD и подсветка.
+menu.search.ask_number	%s (число)
+menu.search.found_at	Найдено: %s
+menu.search.n_result	%d результат
+menu.search.n_results	Найдено: %d
+menu.search_memory	Поиск в памяти
+menu.search_started_places_play_on_then	Поиск начат, адресов: %d. Играйте, потом сузьте
+menu.select	Выбрать
+menu.settings	Настройки
+menu.shape.fit	Вписать
+menu.shape.pixel_perfect	Точные пиксели
+menu.shape.stretch	Растянуть
+menu.shape.zoom	Увеличить
+menu.sharp_bilinear	Чёткий билинейный
+menu.short	Короткая
+menu.shows_each_button_stick_and_touch	Показывает каждую кнопку, стик и сенсор при нажатии и их действие.
+menu.shows_more_of_the_world_than	Показывает больше мира, чем консоль, в играх с профилем широкого обзора.
+menu.since_the_last_step	С прошлого шага
+menu.size_of_the_number	Размер числа
+menu.slot	Слот %d
+menu.slot_deleted	Слот %d удалён
+menu.slot_is_locked_press_l	Слот заблокирован: L снимает замок
+menu.slot_locked	Слот %d: замок закрыт
+menu.slot_of	Слот %d из %d
+menu.slot_unlocked	Слот %d разблокирован
+menu.smoothed_at_four_times_its_size	Сглаживание в 4 раза. Больше всего деталей и нагрузки.
+menu.smoothed_at_three_times_its_size	Сглаживание в 3 раза. Больше деталей и нагрузки.
+menu.smoothed_at_twice_the_game_s	Сглаживание в 2 раза, затем подгонка под экран.
+menu.sped_up	Ускоренный
+menu.speed	Скорость
+menu.speed.value_ff	Ускорение %s
+menu.start_again	Начать заново
+menu.start_the_game_again_from_the	Начать игру с самого начала
+menu.state_loaded_from_slot	Загружено состояние из слота %d
+menu.state_saved_to_slot	Состояние записано в слот %d
+menu.states.empty	Пусто
+menu.stay	Остаться
+menu.tap_screen_for_menu	Меню касанием
+menu.text_size	Размер текста
+menu.text_size_and_high_contrast_for	Размер текста и высокий контраст в меню приложения и плееров.
+menu.the_cheat_could_not_be_deleted	Не удалось удалить чит
+menu.the_game_s_own_pixels_evenly	Пиксели игры, ровные при любом размере экрана.
+menu.the_game_starts_again_from_the	Игра начнётся сначала. Всё несохранённое пропадёт.
+menu.the_saved_state_and_its_picture	Состояние и его картинка будут удалены. Это не отменить.
+menu.the_search_could_not_start_not	Поиск не начат: не хватает памяти
+menu.the_sound_while_fast_forwarding_off	Звук при ускорении: выключен, ускорен вместе с игрой или обычной высоты.
+menu.the_state_could_not_be_deleted	Не удалось удалить состояние
+menu.the_state_could_not_be_loaded	Состояние не загружено: эта игра или версия не может его прочитать
+menu.the_state_saved_there_will_be	Состояние там будет заменено нынешним.
+menu.the_undo_could_not_be_applied	Не удалось отменить
+menu.theme	Тема
+menu.there_is_no_memory_to_search	В этой игре нет памяти для поиска
+menu.there_is_no_search_to_narrow	Нет поиска, который можно сузить
+menu.this_game	Эта игра
+menu.this_place_cannot_be_made_into	Из этого адреса нельзя сделать чит
+menu.to_leave_hold_start_select_or	Выход: держите Start + Select или палец на этой строке
+menu.toggle	Вкл/выкл
+menu.touch_screen	Сенсорный экран
+menu.touch_screen_2	Сенсорный экран  %d, %d
+menu.touching	Касание
+menu.turbo_a_speed	Темп Турбо A
+menu.turbo_b_speed	Темп Турбо B
+menu.turbo_mode	Режим турбо
+menu.turn_cheats_on_and_off	Включить и выключить читы
+menu.turn_this_cheat_on_or_off	Включить или выключить этот чит.
+menu.turn_this_cheat_on_or_off_2	Включить или выключить чит. Треугольник или «Удалить» уберёт его.
+menu.type_a_game_genie_pro_action	Введите с клавиатуры код Game Genie, Pro Action Replay или адрес=значение.
+menu.type_a_whole_number_from_0	Введите целое число от 0 до %u (или 0x и hex)
+menu.ui.language_help	Язык меню приложения и плееров. «Авто» берёт язык самой Vita; без перевода будет английский.
+menu.ui.large_text	Крупный текст
+menu.ui.normal_text	Обычный текст
+menu.ui.tap_menu_help	Коснитесь экрана игры, чтобы открыть меню.
+menu.ui.theme_help	Переключить тёмную и светлую тему меню.
+menu.ui.value_contrast	%s, высокий контраст
+menu.undo	Отменить
+menu.undo_last_load	Отменить загрузку
+menu.unlimited	Без предела
+menu.unlimited_smooth	Без предела плавно
+menu.unlock	Открыть
+menu.video_filter_help	Как картинка подгоняется под экран. «Чёткий билинейный»: точные пиксели с мягкими краями при любом размере. «Билинейный»: мягко, пиксели переходят друг в друга.
+menu.waiting	Ожидание...  %d
+menu.what_the_left_stick_does_nothing	Что делает левый стик: ничего, крестовина или свои кнопки для назначения.
+menu.what_the_right_stick_does_nothing	Что делает правый стик: ничего, крестовина или свои кнопки для назначения.
+menu.which_vita_screen_this_is_oled	Какой экран у этой Vita. OLED чуть смягчает цвета. Все консоли.
+menu.wide_view	Широкий обзор
+patch.patch_applied_checksums_match	Патч применён (контрольные суммы совпали)
+patch.patch_applied_this_kind_of_patch	Патч применён (этот тип не проверяет ROM)
+patch.the_patch_file_is_cut_short	Файл патча обрезан
+patch.the_patch_file_is_damaged	Файл патча повреждён
+patch.the_patch_file_is_not_valid	Неверный файл патча
+patch.the_patched_rom_does_not_match	ROM после патча не сходится с контрольной суммой
+patch.the_patched_rom_would_be_too	ROM после патча был бы слишком большим
+patch.this_patch_was_made_for_a	Патч сделан для другого ROM
+player.a_name_for_it_you_can	Название (можно не заполнять)
+player.brought_in_the_newer_retroarch_save	Взято более новое сохранение RetroArch
+player.cancel_hint	%s: отмена
+player.cheat_added	Чит добавлен и включён: %s
+player.cheat_added_not_saved	Чит добавлен и включён, но список не сохранён: %s
+player.cheat_deleted_not_saved	Чит удалён, но список не сохранён: %s
+player.cheat_off	Чит выключен: %s
+player.cheat_off_not_saved	Чит выключен, но список не сохранён: %s
+player.cheat_on	Чит включён: %s
+player.cheat_on_not_saved	Чит включён, но список не сохранён: %s
+player.cheats_are_off_while_linked_to	Читы отключены при связи с другой консолью.
+player.could_not_bring_in_the_retroarch	Сохранение RetroArch не взято: старое цело
+player.could_not_continue	Не удалось продолжить: %s
+player.could_not_continue_the_resume_point	Не продолжить: точка не подходит этой игре
+player.could_not_save_the_screen_settings	Не удалось сохранить настройки экрана
+player.draws_each_picture_on_its_own	Рисует картинку в отдельном потоке: тяжёлые эффекты не тормозят игру. Выключите, если картинка сбоит.
+player.european_games_run_at_50_hz	Европейские игры идут на 50 Гц. «Плавные 50 Гц»: родная скорость и ровная картинка, каждое шестое обновление смешивает два кадра. «Точные 50 Гц» повторяют один кадр из шести; «Быстрые 60 Гц» на 20 % быстрее, как на экране 60 Гц.
+player.fast_60_hz	Быстрые 60 Гц
+player.game_not_started_err	Не удалось запустить игру: %s
+player.moved_old_states	Старых состояний перенесено в новые слоты: %d
+player.moved_one_old_state	%d старое состояние перенесено в новый слот
+player.no_game_was_given	Игра не указана.
+player.no_point_to_continue_from_the	Нечего продолжать: игра начнётся сначала
+player.not_enough_memory	Не хватает памяти.
+player.pal_games_speed	Скорость игр PAL
+player.patch_failed_notice	Не удалось применить патч: %s
+player.quick_response	Быстрый отклик
+player.returning_to_vitadhoc	Возврат в Retro Adhoc...
+player.rewind_length	Длина перемотки
+player.save_failed_retry	Игра не сохранена: %s. Старое сохранение цело; повторяем.
+player.shows_what_you_press_one_frame	Нажатия видны на кадр раньше: следующий кадр считается заранее. Ход игры тот же. «Авто» — пока игре хватает времени.
+player.slot	Слот %d: %s
+player.slot_1_is_empty	Слот 1 пуст
+player.slot_could_not_be_loaded_this	Слот %d не загружен: игра не может его прочитать
+player.smooth_50_hz	Плавные 50 Гц
+player.smooth_hand_over	Мягкий переход
+player.start_it_from_the_game_list	Запустите из списка игр: Настройки > Два игрока
+player.state_loaded_from_slot_1	Загружено состояние из слота 1
+player.steady_pacing	Ровные кадры
+player.that_code_is_too_long_16	Код слишком длинный (не больше 16 частей)
+player.the_cheat_could_not_be_added	Не удалось добавить чит
+player.the_cheat_list_is_full	Список читов заполнен
+player.the_connection_could_not_be_opened	Не удалось открыть соединение.
+player.the_game_file_could_not_be	Не удалось прочитать файл игры.
+player.the_game_file_could_not_be_2	Не удалось снова прочитать файл игры.
+player.the_game_is_saved_again	Игра снова сохраняется
+player.the_game_was_reset	Игра перезапущена
+player.the_patch_could_not_be_applied	Патч не применился, поэтому игра не запущена.
+player.the_resume_point_was_made_with	Точка сделана с другим патчем: игра начнётся сначала
+player.the_two_player_game_could_not	Игра вдвоём не запустилась.
+player.the_two_player_link_could_not	Связь двух игроков не началась.
+player.this_cheat_cannot_be_switched_on	Этот чит здесь не включить
+player.this_game_could_not_be_started	Не удалось запустить игру.
+player.true_50_hz	Точные 50 Гц
+player.two_player_game	Игра вдвоём
+player.unknown_error	неизвестная ошибка
+player.video_filter	Видеофильтр
+player.when_a_scene_is_too_heavy	Если сцена слишком тяжела для всех кадров, ровно показывается каждый второй. Скорость игры сохраняется.
+ra.achievement	Достижение: %s (%u)
+ra.achievements_sent	Достижения отправлены
+ra.achievements_will_be_sent_when_back	Достижения отправятся, когда будет сеть
+ra.challenge	Испытание: %s
+ra.challenges_active	Активных испытаний: %u
+ra.completed	Пройдено: %s
+ra.error	RetroAchievements: %s
+ra.hardcore_no_cheats	Режим Hardcore: читы отключены
+ra.hardcore_no_rewind	Режим Hardcore: перемотки нет
+ra.hardcore_no_states	Hardcore: состояния не загружаются
+ra.leaderboard_attempt	Попытка рекорда: %s
+ra.leaderboard_failed	Рекорд не засчитан: %s
+ra.leaderboard_submitted	Отправлено: %s %s
+ra.mastered	Освоено на 100%%: %s
+ra.no_achievements_for_this_game_yet	Для этой игры пока нет достижений
+ra.progress	Достижения: %u из %u
+ra.progress_hardcore	Достижения: %u из %u - Hardcore
+ra.rank	Место %u из %u
+ra.retroachievements_does_not_know_this_version	RetroAchievements не знает эту версию
+ra.server_error	RetroAchievements: ошибка сервера
+ra.set_completed	Набор пройден: %s
+ra.sign_in_retry	RetroAchievements: вход не удался, повторим
+ra.unavailable_error	Достижения недоступны: %s
+ra.unavailable_no_answer	Достижения недоступны: нет ответа
+rewind.chip	<< НАЗАД %u с
+rewind.chip_oldest	<< НАЗАД %u с (предел)
+rewind.rewind_failed	Перемотка не удалась
+rewind.rewind_is_off_while_games_are	Игры связаны: перемотки нет
+rewind.rewind_is_switched_off_settings	Перемотка выключена (в настройках)
+rewind.rewind_not_enough_memory_for_it	Перемотка: не хватает памяти
+rewind.this_is_as_far_back_as	Дальше назад перемотать нельзя
+search.1_byte	1 байт
+search.2_bytes	2 байта
+search.2_bytes_any_address	2 байта, любой адрес
+search.4_bytes	4 байта
+search.4_bytes_any_address	4 байта, любой адрес
+search.changed	Изменилось
+search.decreased	Уменьшилось
+search.equal_to	Равно
+search.greater_than	Больше чем
+search.increased	Увеличилось
+search.less_than	Меньше чем
+search.not_equal_to	Не равно
+search.unchanged	Не изменилось
+snes.8_7_console	8:7 (консоль)
+snes.averages_pairs_of_columns_in_512	Усредняет пары столбцов в картинках шириной 512, сглаживая полупрозрачность из узора. Текст мягче.
+snes.averages_pairs_of_lines_in_interlaced	Усредняет пары строк в чересстрочных картинках и убирает их мерцание.
+snes.blend_hi_res_columns	Смешивать столбцы hi-res
+snes.blend_interlace_lines	Смешивать чересстрочные
+snes.cheat_code_game_genie_pro_action	Чит-код (Game Genie, Pro Action Replay или адрес=значение)
+snes.look_eased_to_keep_full_speed	Эффект ослаблен ради скорости
+snes.multitap	Multitap
+snes.pixel_perfect_only_the_console_s	Только для точных пикселей: чуть широкие пиксели консоли (8:7) или квадратные.
+snes.pixel_shape	Форма пикселей
+snes.start_snes_games_from_vitadhoc	Запускайте игры SNES из Retro Adhoc.
+snes.that_code_points_at_address_0	Код указывает на адрес 0, его нельзя менять
+snes.that_is_not_a_cheat_code	Это не чит-код. Нужно XXXX-XXXX (Game Genie), AAAAAAVV (Pro Action Replay) или AAAAAA=VV
+snes.the_snes_core_could_not_start	Не удалось запустить ядро SNES.
+snes.the_super_multitap_for_players_3	Super Multitap для игроков 3 и 4. «Авто» включает его в играх, что его используют.
+speed.unlimited	>> Без предела
+speed.unlimited_smooth	>> Без предела плавно
+states.apr	апр
+states.aug	авг
+states.could_not_save_the_state	Не удалось сохранить состояние: %s
+states.date_order	dmy
+states.dec	дек
+states.feb	фев
+states.jan	янв
+states.jul	июл
+states.jun	июн
+states.mar	мар
+states.may	мая
+states.no_saved_state_in_this_slot	В этом слоте нет состояния
+states.no_such_slot	Нет такого слота
+states.nov	ноя
+states.oct	окт
+states.sep	сен
+states.the_state_could_not_be_read	Не удалось прочитать состояние с карты памяти
+states.the_state_could_not_be_written	Не удалось записать состояние
+states.the_state_file_is_damaged	Файл состояния повреждён
+states.the_state_file_is_too_large	Файл состояния слишком большой
+states.this_slot_is_locked	Этот слот заблокирован
+util.bad_request	неверный запрос
+util.could_not_replace_the_old_file	не удалось заменить старый файл (он цел)
+util.could_not_write_to_the_memory	нет записи на карту памяти (полна или защищена)
+util.the_card_did_not_keep_what	карта не сохранила записанное

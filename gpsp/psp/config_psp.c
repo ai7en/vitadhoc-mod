@@ -37,7 +37,7 @@ static char cfg_path[256];
  * (the folder of config.ini) which snes.bin and md.bin read too (playerkit/src/
  * pk_uiprefs.h is the same file from their side).  screen=auto|oled|lcd|pstv
  * text_size=normal|large  contrast=off|on  language=auto|en|es|fr|de|it|
- * pt-BR|ja|zh-Hans (i18n.h; xx-long is the pseudo-locale of the tests)
+ * pt-BR|ja|zh-Hans|ru (i18n.h; xx-long is the pseudo-locale of the tests)
  * theme=dark|light  tap_menu=on|off.  Written only when a value changed, with
  * the safe write of fe_ini_set. */
 static const char *const ui_screen_tag[4] = { "auto", "oled", "lcd", "pstv" };

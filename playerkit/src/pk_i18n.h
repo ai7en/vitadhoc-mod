@@ -8,7 +8,7 @@
  * damaged file, or a missing key, shows English and never blank text.
  *
  * The same scheme as the main app's i18n (lang/<code>.txt there): the language is the `language=` line of
- * display.ini (auto|en|es|fr|de|it|pt-BR|ja|zh-Hans), Automatic is the Vita's system language, one the app
+ * display.ini (auto|en|es|fr|de|it|pt-BR|ja|zh-Hans|ru), Automatic is the Vita's system language, one the app
  * has no catalogue for is English. The players' own files are separate (pk_ prefix), so the two sets never
  * collide.
  *
@@ -33,7 +33,7 @@ namespace pk {
 
 /* The values of display.ini's `language=`, in the order of Settings > Interface > Language. Index 0 is "auto"
  * (the system's language); LANG_PSEUDO is the test language xx-long, not in the cycle. */
-enum { LANG_AUTO = 0, LANG_EN, LANG_ES, LANG_FR, LANG_DE, LANG_IT, LANG_PTBR, LANG_JA, LANG_ZHS, LANG_PSEUDO, LANG_COUNT };
+enum { LANG_AUTO = 0, LANG_EN, LANG_ES, LANG_FR, LANG_DE, LANG_IT, LANG_PTBR, LANG_JA, LANG_ZHS, LANG_RU, LANG_PSEUDO, LANG_COUNT };
 enum { LANG_CHOICES = LANG_PSEUDO };      /* what the Language row offers (the pseudo-locale is a test aid) */
 extern const char *const kLangCode[LANG_COUNT];     /* "auto" "en" "es" ... "zh-Hans" "xx-long" */
 extern const char *const kLangNative[LANG_COUNT];   /* "Automatic" "English" "Espa\xc3\xb1ol" ...: each in itself (Automatic is translated by the caller: lang.auto) */

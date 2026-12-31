@@ -5064,6 +5064,53 @@ void ui_host_gpu_look_set(int look)
    gpu_look_keep();
 }
 
+/* a shader's name as a row shows it: no folder, no extension */
+static void gpu_shader_label(const char *name, char *out, size_t cap)
+{
+   const char *base = strrchr(name, '/'), *dot;
+   base = base ? base + 1 : name;
+   dot = strrchr(base, '.');
+   snprintf(out, cap, "%.*s", dot ? (int)(dot - base) : (int)strlen(base), base);
+}
+
+int ui_host_ushader_scan(void)
+{
+   gpu_shaders_scan();
+   return g_shaders.count;
+}
+
+int ui_host_ushader_count(void)
+{
+   return g_shaders.count;
+}
+
+void ui_host_ushader_name(int k, char *out, size_t cap)
+{
+   if (k >= 0 && k < g_shaders.count)
+      gpu_shader_label(g_shaders.item[k].name, out, cap);
+   else if (cap)
+      out[0] = '\0';
+}
+
+int ui_host_ushader_now(void)
+{
+   return g_sw.gpu_look == GPU_OWN ? ushd_find(&g_shaders, g_shader) + 1 : 0;
+}
+
+void ui_host_ushader_set(int k)
+{
+   if (k < 0 || k > g_shaders.count)
+      return;
+   if (k)
+   {
+      snprintf(g_shader, sizeof(g_shader), "%s", g_shaders.item[k - 1].name);
+      g_sw.gpu_look = GPU_OWN;
+   }
+   else if (g_sw.gpu_look == GPU_OWN)
+      g_sw.gpu_look = 0;
+   gpu_look_keep();
+}
+
 int ui_host_gpu_own(char *out, size_t cap)
 {
    const char *base;

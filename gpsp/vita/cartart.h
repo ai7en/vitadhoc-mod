@@ -18,6 +18,7 @@ typedef struct
    int disc;                /* the window is a ring (Sega CD)               */
    int x, y, w, h;          /* where the label's picture goes               */
    int tag_x, tag_y;        /* the region tag: its right end, its middle    */
+   int lx, ly, lw, lh, lr;  /* the whole sticker and its corner's radius    */
 } cart_shell;
 
 #include "cartart_shells.h"
@@ -31,11 +32,11 @@ const cart_shell *cartart_shell(int console);
 int cartart_region(const char *name);
 /* ScreenScraper's region codes, best first for that region; NULL ends. */
 const char *const *cartart_ss_regions(int region);
-/* `tile` (CART_EDGE squared) holds the shell; put `art` (aw x ah) on its
- * label: the whole picture, over a dimmed enlargement of itself. */
+/* `tile` (CART_EDGE squared) holds the shell; put `art` (aw x ah) over its
+ * whole sticker, cut to the sticker's shape (a disc: over its ring). */
 void cartart_label(uint32_t *tile, int console, const uint32_t *art,
                    int aw, int ah);
-/* The region tag, over the label's code strip. */
+/* The region tag: on a disc, or on the code strip of a sticker without art. */
 void cartart_tag(uint32_t *tile, int console, int region);
 /* A whole cartridge picture, with its transparency, fitted into `tile`. */
 void cartart_contain(const uint32_t *src, int sw, int sh, uint32_t *tile);

@@ -11,10 +11,11 @@ namespace pk {
 #include "pk_strings_en.inc"      /* kEn[]: the English table, sorted by key */
 static const size_t kEnN = sizeof(kEn) / sizeof(kEn[0]);
 
-const char *const kLangCode[LANG_COUNT] = { "auto", "en", "es", "fr", "de", "it", "pt-BR", "ja", "zh-Hans", "xx-long" };
+const char *const kLangCode[LANG_COUNT] = { "auto", "en", "es", "fr", "de", "it", "pt-BR", "ja", "zh-Hans", "ru", "xx-long" };
 const char *const kLangNative[LANG_COUNT] = {
 	"Automatic", "English", "Espa\xc3\xb1ol", "Fran\xc3\xa7" "ais", "Deutsch", "Italiano", "Portugu\xc3\xaas (Brasil)",
-	"\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e", "\xe7\xae\x80\xe4\xbd\x93\xe4\xb8\xad\xe6\x96\x87", "Long test" };
+	"\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e", "\xe7\xae\x80\xe4\xbd\x93\xe4\xb8\xad\xe6\x96\x87",
+	"\xd0\xa0\xd1\x83\xd1\x81\xd1\x81\xd0\xba\xd0\xb8\xd0\xb9", "Long test" };
 
 namespace {
 const size_t kMaxFile = 1u << 20;        /* a catalogue past 1 MiB is not one */
@@ -49,6 +50,7 @@ int lang_from_system(int sce)
 	case 3: return LANG_ES;
 	case 4: return LANG_DE;
 	case 5: return LANG_IT;
+	case 8: return LANG_RU;
 	case 7: case 17: return LANG_PTBR;
 	case 10: case 11: return LANG_ZHS;
 	default: return LANG_EN;

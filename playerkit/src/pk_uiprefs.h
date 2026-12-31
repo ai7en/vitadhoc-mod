@@ -6,7 +6,7 @@
  *
  *   screen=auto|oled|lcd|pstv     text_size=normal|large     contrast=off|on
  *   theme=dark|light              tap_menu=on|off
- *   language=auto|en|es|fr|de|it|pt-BR|ja|zh-Hans      (pk_i18n.h; the app has the same line)
+ *   language=auto|en|es|fr|de|it|pt-BR|ja|zh-Hans|ru      (pk_i18n.h; the app has the same line)
  *
  * Header only (pk_util's Ini is all it needs).
  *

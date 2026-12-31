@@ -287,7 +287,7 @@ TEST(i18n_language_row_changes_the_texts_and_tells_the_host)
 	CHECK_EQ(m.value(ROW_UI_LANGUAGE), (int) LANG_ES);
 	/* walk the whole cycle: every choice reaches the host, in the order of display.ini's tags, and wraps to Automatic */
 	for (int want = LANG_FR; want < LANG_CHOICES; want++) { pkh::press(m, PH_RIGHT); CHECK_EQ(host.last, want); }
-	CHECK_STR(m.row_value_text(lang), "\xE7\xAE\x80\xE4\xBD\x93\xE4\xB8\xAD\xE6\x96\x87");
+	CHECK_STR(m.row_value_text(lang), "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9");  /* Russian, the last */
 	pkh::press(m, PH_RIGHT);
 	CHECK_EQ(host.last, (int) LANG_AUTO);
 	CHECK_STR(m.row_value_text(lang), "Automatic");

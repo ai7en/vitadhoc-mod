@@ -10,13 +10,14 @@
 #include "lang_en.h"      /* i18n_en[]: the English table, sorted by key */
 
 const char *const i18n_code[I18N_LANGS] = {
-   "auto", "en", "es", "fr", "de", "it", "pt-BR", "ja", "zh-Hans", "xx-long" };
+   "auto", "en", "es", "fr", "de", "it", "pt-BR", "ja", "zh-Hans", "ru", "xx-long" };
 /* The names of the languages in themselves (the Settings values); "Automatic"
  * is translated by the caller (settings.language.auto). */
 const char *const i18n_native[I18N_LANGS] = {
    "Automatic", "English", "Espa\xc3\xb1ol", "Fran\xc3\xa7" "ais", "Deutsch",
    "Italiano", "Portugu\xc3\xaas (Brasil)",
    "\xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e", "\xe7\xae\x80\xe4\xbd\x93\xe4\xb8\xad\xe6\x96\x87",
+   "\xd0\xa0\xd1\x83\xd1\x81\xd1\x81\xd0\xba\xd0\xb8\xd0\xb9",
    "Long test" };
 
 #define MAX_FILE (1u << 20)        /* a catalogue past 1 MiB is not one */
@@ -55,6 +56,7 @@ int i18n_from_system(int sce)
       case 3:  return I18N_ES;
       case 4:  return I18N_DE;
       case 5:  return I18N_IT;
+      case 8:  return I18N_RU;
       case 7:  case 17: return I18N_PTBR;     /* Portugal's Portuguese reads the Brazilian text */
       case 10: case 11: return I18N_ZHS;      /* Traditional Chinese: the simplified text, the closest there is */
       default: return I18N_EN;

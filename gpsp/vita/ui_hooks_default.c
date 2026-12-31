@@ -34,6 +34,11 @@ UI_WEAK int  ui_host_gpu_look(void) { return 0; }
 UI_WEAK void ui_host_gpu_look_step(int dir) { (void)dir; }
 UI_WEAK void ui_host_gpu_look_set(int look) { (void)look; }
 UI_WEAK int  ui_host_gpu_own(char *out, size_t cap) { if (cap) out[0] = '\0'; return 1; }
+UI_WEAK int  ui_host_ushader_scan(void) { return 0; }
+UI_WEAK int  ui_host_ushader_count(void) { return 0; }
+UI_WEAK void ui_host_ushader_name(int k, char *out, size_t cap) { (void)k; if (cap) out[0] = '\0'; }
+UI_WEAK int  ui_host_ushader_now(void) { return 0; }
+UI_WEAK void ui_host_ushader_set(int k) { (void)k; }
 
 /* ---- section 2: the look ------------------------------------------------- */
 UI_WEAK void ui_host_look_changed(void)

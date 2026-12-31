@@ -1,0 +1,1781 @@
+# Russian (ru). Source: en.txt.
+app.a_newer_vitadhoc_is_out	Вышла новая версия Retro Adhoc
+app.a_path_too_long	слишком длинный путь
+app.a_save_was_found_but_could	Сохранение найдено, но не скопировалось
+app.a_tap_opens_the_menu	Касание открывает меню
+app.aims_and_fires_zapper	Прицел и огонь (Zapper)
+app.auto_eased	Авто (%s, плавно)
+app.checking_cartridge	Проверка картриджа
+app.could_not_be_read	не удалось прочитать
+app.could_not_check_for_updates	Не удалось проверить обновления
+app.end_the_network_game_first	Сначала завершите сетевую игру.
+app.fps	%u.%u fps (%u)
+app.it_is_damaged_or_packed_in	Файл повреждён или сжат неподдерживаемым способом.
+app.it_is_encrypted_or_packed_in	Файл зашифрован или сжат неподдерживаемым способом.
+app.its_block_is_over_mb_too	Блок больше %lu МБ: слишком велик для распаковки.
+app.nearby_isn_t_available_for_games	Режим «Рядом» недоступен для игр %s
+app.no_game_this_app_can_start	Внутри нет игры, которую можно запустить.
+app.not_a_patch	это не патч
+app.not_enough_memory	не хватает памяти
+app.nothing	Ничего
+app.patched_with	Применён патч %s
+app.press_any_button_for_the_game	Нажмите любую кнопку: список игр
+app.reading_rom	Чтение ROM
+app.save	Сохранение
+app.save_from_retroarch_kept_in_sync	Сохранение из RetroArch - синхронизируется
+app.save_imported_from	Сохранение импортировано из %s
+app.stop_mystery_gift_first	Сначала остановите Mystery Gift.
+app.stop_the_two_player_game_on	Сначала остановите игру вдвоём на этой Vita.
+app.the_7z_file_could_not_be	Не удалось открыть файл .7z.
+app.the_game_could_not_be_read	не удалось прочитать игру
+app.the_game_in_it_could_not	Не удалось распаковать игру из файла.
+app.the_game_in_it_is_damaged	Игра в файле повреждена (контр. сумма).
+app.the_game_in_it_is_for	Игра в файле — для другой консоли.
+app.the_game_in_it_is_over	Игра в файле больше %lu МБ: не распаковать.
+app.the_patched_game	игра с патчем
+app.the_path_is_too_long	Слишком длинный путь.
+app.the_zip_file_could_not_be	Не удалось открыть zip-файл.
+app.this_folder	этой папки
+app.too_large	слишком большой
+app.unpacking_game	Распаковка игры
+app.vitadhoc_is_out_get_it_with	Вышел Retro Adhoc %s: CBOC Vita Installer или GitHub
+app.vitadhoc_is_up_to_date	У вас последняя версия Retro Adhoc
+app.was_not_found	Не найдено: %.180s
+browse.also_looked_in	Искали и в %s
+browse.also_looked_in_and_more	Искали и в %s и ещё %d
+browse.copy_your_files_into_this_folder	Скопируйте файлы .%s в эту папку на карте памяти:
+browse.games_go_there_then_press	Туда кладут игры .gba, .gb, .gbc, .sfc и .nes. Потом нажмите {x}.
+browse.no_games_yet	Игр %s пока нет
+browse.other_game_many	{tri} другие ваши игры: %d
+browse.other_game_one	{tri} ещё %d ваша игра
+btntest.button_test	ПРОВЕРКА КНОПОК
+btntest.buttons	КНОПКИ
+btntest.chord	 (вместе)
+btntest.front_touch	ПЕРЕДНИЙ СЕНСОР
+btntest.left_stick	ЛЕВЫЙ СТИК
+btntest.left_stick_moves_like_the_d	Левый стик: как крестовина
+btntest.not_set	не задано
+btntest.rear_bottom_left	СЗАДИ СНИЗУ СЛЕВА
+btntest.rear_bottom_right	СЗАДИ СНИЗУ СПРАВА
+btntest.rear_top_left	СЗАДИ СВЕРХУ СЛЕВА
+btntest.rear_top_right	СЗАДИ СВЕРХУ СПРАВА
+btntest.right_left_rewind_right_fast_forward	Правый: влево перемотка, вправо ускорение
+btntest.right_stick	ПРАВЫЙ СТИК
+btntest.sticks_and_touch	СТИКИ И СЕНСОР
+cheats.6_or_8_letters_game_genie	6 или 8 букв (Game Genie) или AAAA:VV (RAM). + между кодами.
+cheats.8_digits_gameshark_or_3_3	8 цифр (GameShark) или 3-3-3 (Game Genie). + между кодами.
+cheats.8_digits_space_4_digits_codebreaker	8 цифр, пробел, 4 цифры (CodeBreaker) или 8 цифр (GameShark, Action Replay). + между строками.
+cheats.a_built_in_cheat_cannot_be	Встроенный чит нельзя удалить. Просто выключите.
+cheats.a_number	%s (число)
+cheats.a_number_unless_named	номер, если без имени
+cheats.a_number_you_type	Ваше число
+cheats.aaaa_vv_or_aaaa_vv_cc	AAAA:VV или AAAA:VV:CC: адрес, байт и байт сравнения, hex.
+cheats.aaaaa_vv_a_ram_address_and	AAAAA:VV: адрес RAM и байт, hex. + между кодами.
+cheats.aaaaaa_vvvv_an_address_and_a	AAAAAA:VVVV: адрес и слово, hex. + между кодами.
+cheats.action_replay	Action Replay
+cheats.acts_while_the_cheat_button_is	Действует, пока держите кнопку чита.
+cheats.add_a_cheat	НОВЫЙ ЧИТ
+cheats.added_and_switched_on	Добавлен и включён
+cheats.an_enable_code_not_needed_on	Код активации. Здесь не нужен, но не мешает.
+cheats.available	доступно: %d
+cheats.built_in_cheats_cannot_be_deleted	Встроенные читы нельзя удалить, только выключить.
+cheats.changes_the_game_s_program	Меняет программу игры.
+cheats.cheat	Чит %d
+cheats.cheat_added_and_on	Чит добавлен и включён: %s
+cheats.cheat_code	Код чита
+cheats.cheat_name	Название чита
+cheats.cheats	ЧИТЫ
+cheats.cheats_are_off_in_hardcore_mode	Читы отключены в режиме Hardcore (RetroAchievements).
+cheats.cheats_are_off_while_linked_to	Читы отключены при связи с другой консолью.
+cheats.cheats_are_off_while_playing_over	Читы отключены в игре по связи.
+cheats.choose_a_result_to_make_it	Выберите результат, чтобы сделать из него чит.
+cheats.codebreaker	CodeBreaker
+cheats.codes	Коды %s: %s
+cheats.compared_with_the_memory_at_the	Сравнение с памятью на прошлом шаге.
+cheats.del	Стереть
+cheats.delete_x_delete_o_keep	Удалить «%s»?      {x} удалить     {o} оставить
+cheats.deleted	Удалено
+cheats.encrypted_add_this_game_s_master	Зашифрован: сначала добавьте мастер-код игры.
+cheats.find_a_cheat	Найти чит
+cheats.found_at	Найдено: %s
+cheats.found_by_the_game_s_title	Найдены по названию игры: возможно, другой регион.
+cheats.game_genie	Game Genie
+cheats.gameshark	GameShark
+cheats.incomplete_replace_xx_with_the_value	Неполный код: замените ?? / XX своим значением.
+cheats.keeps_the_places_that_match_the	Оставляет адреса с вашим числом.
+cheats.line	Строка
+cheats.line_many	%s, строк: %d
+cheats.line_one	%s, %d строка
+cheats.look_at_the_game_s_memory	Прочитать память игры сейчас
+cheats.makes_a_cheat_that_keeps_this	Создаёт чит, который держит это значение.
+cheats.most_counters_are_1_byte_money	Обычно счётчик — 1 байт, деньги и очки — часто 2. «Любой адрес» ищет и по нечётным.
+cheats.most_counters_are_1_byte_money_2	Обычно счётчик — 1 байт, деньги и очки — часто 2.
+cheats.name_title	НАЗВАНИЕ
+cheats.narrow_it_down_to_50_or	Сузьте до 50 или меньше, чтобы увидеть их.
+cheats.new_search	Новый поиск
+cheats.no_cheat_s_name_contains	Нет читов с «%s» в названии.
+cheats.no_cheats_for_this_game_yet	Для этой игры читов пока нет.
+cheats.no_keyboard_the_cheat_gets_a	Нет клавиатуры: чит получит номер вместо имени.
+cheats.no_keyboard_use_the_keys	Нет клавиатуры: берите клавиши.
+cheats.no_name	(без названия)
+cheats.no_results_start_a_new_search	Ничего нет. Начните новый поиск
+cheats.no_room_for_more_cheats	Больше нет места для читов.
+cheats.no_such_cheat	Такого чита нет.
+cheats.none	нет
+cheats.not_a_whole_code_yet	код ещё не полный
+cheats.nothing_matched_start_a_new_search	Совпадений нет: начните новый поиск.
+cheats.of	«%s»: %d из %d
+cheats.on	вкл.: %d
+cheats.on_in_all	вкл.: %d  -  всего: %d
+cheats.raw	Raw
+cheats.ready_to_save	можно сохранить
+cheats.recognised_not_supported	распознан, не поддерживается
+cheats.remember_the_memory_play_on_then	Запомните память, играйте дальше, потом сузьте поиск.
+cheats.result_many	Найдено: %d
+cheats.result_one	%d результат
+cheats.results	Результаты
+cheats.save	Сохранить
+cheats.search_memory	ПОИСК В ПАМЯТИ
+cheats.search_memory_is_not_available_in	Поиск в памяти недоступен в игре вдвоём
+cheats.search_started_places_play_on_then	Поиск начат, адресов: %d. Играйте, потом сузьте
+cheats.select_shows_the_whole_list_again	SELECT снова покажет весь список.
+cheats.since_the_last_step	С прошлого шага
+cheats.size_of_the_number	Размер числа
+cheats.space	Пробел
+cheats.start_again	Начать заново
+cheats.status_off	ВЫКЛ
+cheats.the_built_in_list_has_none_for	Во встроенном списке их нет. Добавьте свой код ({tri}) или скопируйте .cht-файл в папку cheats рядом с roms.
+cheats.the_cheat_could_not_be_used	Не удалось применить чит.
+cheats.the_cheat_file_could_not_be	Не удалось сохранить файл читов.
+cheats.the_code	код
+cheats.the_code_is_too_long	Код слишком длинный.
+cheats.the_dash_belongs_to_game_boy	Дефис бывает только в кодах Game Genie для Game Boy.
+cheats.the_keyboard_is_not_available	Клавиатура недоступна.
+cheats.the_search_could_not_start_not	Поиск не начат: не хватает памяти
+cheats.there_is_no_memory_to_search	В этой игре нет памяти для поиска
+cheats.there_is_no_search_to_narrow	Нет поиска, который можно сузить
+cheats.this_code	этот код
+cheats.this_code_cannot_be_run_by	Эмулятор не может выполнить этот код (%s).
+cheats.this_is_not_a_code_for	Это не код для этой консоли.
+cheats.this_kind_of_code_cannot_be	Такой код здесь использовать нельзя.
+cheats.this_place_cannot_be_made_into	Из этого адреса нельзя сделать чит
+cheats.throw_this_code_away_x_discard	Удалить этот код?      {x} удалить     {o} вводить дальше
+cheats.type_a_whole_number_from_0	Введите целое число от 0 до %u (или 0x и hex)
+cheats.type_the_code_first	Сначала введите код.
+cheats.unknown	Неизвестно
+cheats.unsupported	не работает
+cheats.yours	ваш
+cover.a_cover_you_pick_always_wins	Ваша обложка всегда важнее скачанной. Подойдёт и PNG или JPG в covers/ с именем игры.
+cover.automatic_a_cover_is_downloaded_when	Авто. Обложка скачается, когда будет Wi-Fi.
+cover.automatic_download	Авто (скачать)
+cover.choose_a_picture	Выбрать картинку...
+cover.cover_picture	ОБЛОЖКА
+cover.cover_set_it_shows_at_once	Обложка установлена и уже видна.
+cover.in_use	сейчас
+cover.it_is_automatic_already	Уже стоит авто.
+cover.no_pictures_found	Картинки не найдены.
+cover.no_preview	Нет превью
+cover.no_screenshot_of_this_game_yet	Скриншотов этой игры пока нет.
+cover.not_enough_memory_for_that_picture	Не хватает памяти для этой картинки.
+cover.now_automatic	Сейчас: авто
+cover.now_your_own_picture	Сейчас: ваша картинка
+cover.of	%d из %d
+cover.shot	%.*s%d.shot
+cover.ss_by_file	По файлу (автоматически)
+cover.ss_by_name	Поиск по названию...
+cover.ss_keyboard	Поиск в ScreenScraper
+cover.ss_pick	Выберите игру
+cover.take_a_screenshot_or_copy_a	Сделайте скриншот или скопируйте с компьютера PNG или JPG в ux0:data/RetroAdhoc/covers/.
+cover.that_did_not_work	Не получилось.
+cover.that_game_has_no_name_to	У игры нет имени, под которым сохранить картинку.
+cover.that_game_s_name_is_too	Слишком длинное название игры.
+cover.that_is_not_a_png_or	Это не картинка PNG или JPG.
+cover.that_picture_could_not_be_opened	Не удалось открыть картинку.
+cover.that_picture_could_not_be_read	Не удалось прочитать картинку.
+cover.that_picture_is_too_big_8	Картинка слишком большая (максимум 8 Мп).
+cover.the_downloaded_cover_is_back	Скачанная обложка вернулась.
+cover.the_old_cover_could_not_be	Не удалось убрать старую обложку.
+cover.the_picture_could_not_be_saved	Картинка не сохранена. Есть ли место на карте?
+cover.the_picture_could_not_be_saved_2	Не удалось сохранить картинку.
+cover.use_a_screenshot_of_the_game	Взять скриншот игры
+cover.use_this_as_the_cover_for	Сделать это обложкой игры %s?
+ctl.at_most_4_buttons	не более 4 кнопок
+ctl.crash_self_test	Тест сбоя
+ctl.fast_forward	Ускорение
+ctl.mystery_gift	Mystery Gift
+ctl.not_available_in_this_build	нет в этой сборке
+ctl.pause_screen	Экран паузы
+ctl.quick_load	Быстрая загрузка
+ctl.quick_save	Быстрое сохранение
+ctl.rewind	Перемотка
+ctl.screenshot	Скриншот
+ctl.start_select_is_reserved_for_the	START+SELECT занято меню
+ctl.that_button_cannot_be_bound	эту кнопку нельзя назначить
+ctl.this_one_takes_a_single_button	здесь только одна кнопка
+ctl.turbo_a	Турбо A
+ctl.turbo_a_2	Турбо A (2)
+ctl.turbo_b	Турбо B
+ctl.turbo_b_2	Турбо B (2)
+ctl.video_preset	Видеопресет
+hint.dpad_change_o_back	DPAD менять   {o} назад
+hint.dpad_letter_move_x_pad_sq	DPAD символ, ход   {x} цифры   {sq} стереть   {tri} войти   {o} назад
+hint.l_r_page_o_back	L/R стр.   {o} назад
+hint.o_back	{o} назад
+hint.o_cancel	{o} отмена
+hint.sq_save_r_undo_o_back	{sq} запись   R отмена   {o} назад
+hint.to_leave_hold_start_select_or	Выход: держите Start + Select или палец на этой строке
+hint.tri_add_a_code_select_find	{tri} новый код   SELECT найти   START поиск   {o} назад
+hint.up_down_scroll_l_r_page	UP/DOWN листать   L/R стр.   {o} назад
+hint.x_add_remove_sq_rename_tri	{x} +/−   {sq} имя   {tri} удалить   {o} назад
+hint.x_back_o_back	{x} назад   {o} назад
+hint.x_change_dpad_move_change_o	{x} менять   DPAD выбор/смена   {o} назад
+hint.x_change_o_back	{x} менять   {o} назад
+hint.x_change_tri_default_o_back	{x} менять   {tri} сброс   {o} назад
+hint.x_check_now_dpad_change_o	{x} проверить   DPAD менять   {o} назад
+hint.x_choose_dpad_change_o_back	{x} выбор   DPAD менять   {o} назад
+hint.x_choose_l_r_page_o	{x} выбор   L/R стр.   {o} назад
+hint.x_choose_o_back	{x} выбор   {o} назад
+hint.x_export_dpad_move_choose_o	{x} экспорт   DPAD ход/выбор   {o} назад
+hint.x_host_dpad_room_number_o	{x} создать   DPAD номер комнаты   {o} назад
+hint.x_host_o_back	{x} начать   {o} назад
+hint.x_install_dpad_change_o	{x} установить   DPAD менять   {o} назад
+hint.x_join_o_back	{x} войти   {o} назад
+hint.x_load_sq_save_tri_delete	{x} загр.   {sq} запись   {tri} удал.   L замок   R отмена   {o} назад
+hint.x_look_dpad_move_l_r	{x} смотреть   DPAD ход   L R стр.   {o} назад
+hint.x_name_it_tri_save_o	{x} назвать   {tri} сохранить   {o} назад
+hint.x_new_collection_o_back	{x} новая подборка   {o} назад
+hint.x_on_off_o_back	{x} вкл/выкл     {o} назад
+hint.x_on_off_sq_all_off	{x} вкл/выкл     {sq} выкл. всё     {o} назад
+hint.x_on_off_tri_add_select	{x} вкл/выкл   {tri} новый   SELECT найти   START поиск   {o} назад
+hint.x_on_off_tri_add_sq	{x} вкл/выкл   {tri} новый   {sq} удал.   SELECT найти   START поиск
+hint.x_open_and_join_o_back	{x} открыть и войти   {o} назад
+hint.x_open_dpad_move_o_back	{x} открыть   DPAD ход   {o} назад
+hint.x_open_o_back_auto_fire	{x} открыть   {o} назад      автоогонь A и B
+hint.x_rebind_sq_none_tri_default	{x} назначить   {sq} нет   {tri} сброс   {o} назад      пусто = выкл.
+hint.x_reset_o_back_blank_disabled	{x} сброс   {o} назад      пусто = выкл.
+hint.x_retry_missing_dpad_move_o	{x} повторить   DPAD ход   {o} назад
+hint.x_select_dpad_change_o_resume	{x} выбор   DPAD менять   {o} в игру
+hint.x_select_dpad_move_o_back	{x} выбор   DPAD ход   {o} назад
+hint.x_select_o_back	{x} выбор   {o} назад
+hint.x_select_o_resume	{x} выбор     {o} в игру
+hint.x_set_level_now_dpad_move	{x} задать уровень   DPAD ход   {o} назад
+hint.x_start_o_back	{x} начать   {o} назад
+hint.x_stop_o_back_keeps_listening	{x} стоп   {o} назад (приём идёт)
+hint.x_the_steps_o_back	{x} шаги   {o} назад
+hint.x_type_sq_delete_l_keyboard	{x} ввод   {sq} стереть   L клавиатура   SELECT имя   {tri} готово   {o} назад
+hint.x_type_sq_delete_tri_join	{x} ввод   {sq} стереть   {tri} войти   {o} назад
+hint.x_use_it_o_back	{x} взять   {o} назад
+hint.x_which_connection_o_back	{x} какая связь?   {o} назад
+home.1_game_matches_in_all_games	Во «Всех играх» найдена 1 игра
+home.a_retroarch_playlist_it_lists_games	Плейлист RetroArch: только список, здесь его не изменить.
+home.all_games	Все игры
+home.april	апреле
+home.august	августе
+home.back	Назад
+home.battery_save	Батарейное
+home.cancel	Отмена
+home.checking	Проверка...
+home.checking_covers_of	Проверка обложек: %d из %d
+home.choose_another_console	Выберите другую консоль
+home.clear	Сброс
+home.console	Консоль
+home.continue	Дальше
+home.copy_your_files_into_this_folder	Скопируйте файлы .%s в эту папку на карте памяти:
+home.cover	Обложка
+home.days_ago	%ld дн. назад
+home.december	декабре
+home.delete	Удалить
+home.delete_the_state_in_slot	Удалить состояние в слоте %d?
+home.empty	Пусто
+home.every_game_has_been_played	Все игры %s уже запускались
+home.february	феврале
+home.find	Найти
+home.from_wikipedia	Из Википедии
+home.games	Игры
+home.games_match_in_all_games	Найдено во «Всех играх»: %d
+home.hours	%u ч
+home.hours_minutes	%u ч %u мин
+home.in_month	в %s
+home.in_month_year	в %s %ld
+home.january	январе
+home.july	июле
+home.june	июне
+home.keep	Оставить
+home.lists	Списки
+home.load	Загрузить
+home.look_again	Искать снова
+home.march	марте
+home.may	мае
+home.minutes	%u мин
+home.never	никогда
+home.next	Далее
+home.no_games_match	Игры не найдены
+home.no_games_played_yet	Вы ещё не играли в %s
+home.no_games_yet	Игр %s пока нет
+home.no_save_yet	Нет сохранения
+home.no_starred_games_yet	В избранном нет игр %s
+home.nothing_of_on	«%s»: нет игр для %s
+home.november	ноябре
+home.october	октябре
+home.of	%d из %d
+home.patched_bps	С патчем (BPS)
+home.patched_ips	С патчем (IPS)
+home.patched_ups	С патчем (UPS)
+home.play	Играть
+home.played	Играли: %s, %s
+home.played_2	Играли: %s
+home.press_select_and_square_on_a	SELECT и квадрат на игре добавят её.
+home.press_square_on_a_game_to	Квадрат на игре добавит её в избранное.
+home.recent	Недавние
+home.save_state	%d состояние
+home.save_states	Состояний: %d
+home.save_states_2	Состояния
+home.save_states_of	Состояния   %d-%d из %d
+home.saved	Записано
+home.scrape	Обложки
+home.september	сентябре
+home.settings	Настройки
+home.slot	Слот %d
+home.star	В избранное
+home.starred	Избранное
+home.start_over	Сначала
+home.step	Шаг
+home.the_games_you_have_not_started	Здесь игры, которые вы ещё не запускали.
+home.the_games_you_play_show_up	Здесь ваши игры, последние — первыми.
+home.the_games_you_play_show_up_2	Здесь ваши игры, сначала те, где больше времени.
+home.today	сегодня
+home.try_fewer_words_or_part_of	Введите меньше слов или часть слова.
+home.under_a_minute	меньше минуты
+home.views	Виды
+home.weeks_ago	%ld нед. назад
+home.yesterday	вчера
+lib.games	Игры
+lib.most_played	Часто играемые
+lib.not_played_yet	Ещё не играли
+lib.recent	Недавние
+lib.starred	Избранное
+link.about_min	около %u мин
+link.about_s	около %u с
+link.ad_hoc	Ad hoc
+link.another_game	другая игра
+link.both_games_carry_on_from_where	Обе игры продолжатся с того же места.
+link.both_vitas_agree_where_to_stop	Обе Vita выбирают, где остановиться.
+link.checking	Проверка: %s...
+link.checking_the_game	Проверка игры...
+link.connecting	Подключение...
+link.connecting_through_the_relay	Подключение через ретранслятор.
+link.connecting_to_the_other_vita	Подключение к другой Vita
+link.ending_the_link	Завершение связи...
+link.exchanging_saves	Обмен сохранениями...
+link.finding_the_room	Поиск комнаты...
+link.finding_your_friend	Поиск друга...
+link.first_time_with_this_game_only	Только в первый раз с этой игрой. Отмена — стоп.
+link.follow_the_vita_s_connection_screen	Следуйте экрану подключения Vita.
+link.game	Игра %s
+link.good	Хорошо
+link.great	Отлично
+link.joining	Подключение: %s
+link.joining_by_wireless_adapter	Подключение по адаптеру: %s
+link.kb	%u / %u КБ
+link.keeping_a_copy_of	Сохраняем копию: %s...
+link.left_first_time_only_cancel_to	Осталось %s. Только в первый раз. Отмена — стоп.
+link.link_cable	Кабель связи
+link.link_cancelled	Связь отменена.
+link.link_ended_game_saved	Связь завершена. Игра сохранена.
+link.link_ended_your_own_game_is	Связь завершена. Ваша игра снова здесь.
+link.link_lost_the_other_vita_is	Связь потеряна: другая Vita пропала. Ничего не сохранено.
+link.linking_with	Связь: %s
+link.mb	%u.%u / %u.%u МБ
+link.online	Онлайн
+link.opening_the_room	Открываем комнату...
+link.receiving	Приём:
+link.relay	 (релей)
+link.room	Комната %d
+link.room_code	Код комнаты  %s
+link.sending	Отправка:
+link.sharing_where_you_are	Передаём место в игре...
+link.slow	Медленно
+link.starting_together	Начинаем вместе...
+link.starting_two_players	Запуск игры вдвоём...
+link.tell_your_friend_to_join_o	Позовите друга в комнату. O — отмена.
+link.the_game	игра
+link.the_game_could_not_be_reloaded	После связи не удалось перезагрузить игру.
+link.the_game_is_kept_in_memory	Игра хранится в памяти, а не на карте.
+link.the_games_fell_out_of_step	Игры разошлись. Связь завершена, ничего не сохранено.
+link.the_link_could_not_start_and	Связь не началась, и игру пришлось закрыть.
+link.the_link_did_not_start	Связь не началась.
+link.the_other_game	вторая игра
+link.the_other_vita	другая Vita
+link.the_other_vita_has_a_different	На другой Vita другая игра.
+link.the_room	комната
+link.this_vita_went_to_sleep_so	Эта Vita уснула, и связь прервалась.
+link.two_players	Два игрока
+link.waiting	%s  %s  ожидание
+link.waiting_for_the_other_vita	Ждём другую Vita...
+link.waiting_for_the_other_vita_in	Ждём другую Vita: %s
+link.wireless_adapter	Беспроводной адаптер
+link.wireless_adapter_2	Беспроводной адаптер  %s%s
+link.your_game	ваша игра
+list.a_collection_needs_a_name	Подборке нужно название
+list.added	Добавлено
+list.added_to	Добавлено в «%s»
+list.collection_name	Название подборки
+list.collections	ПОДБОРКИ
+list.collections_are_lists_of_your_own	Подборки — ваши списки игр со всех консолей. Создайте одну и добавьте в неё эту игру.
+list.could_not_save_the_collections	Не удалось сохранить подборки
+list.delete_x_delete_o_keep	Удалить «%s»?      {x} удалить     {o} оставить
+list.deleted	Удалено: «%s»
+list.new_collection	Новая подборка
+list.no_room_for_another_collection	Больше подборок создать нельзя
+list.no_room_for_more_games	Нет места для новых игр
+list.removed_from	Убрано из «%s»
+list.rename_collection	Переименовать подборку
+list.renamed_to	Новое название: «%s»
+list.the_collections_file_cannot_be_changed	Файл подборок нельзя безопасно изменить
+list.the_keyboard_is_not_available	Клавиатура недоступна
+list.there_is_one_with_that_name	Такое название уже есть
+local.a_tap_switch	касание: смена
+local.cannot_be_read	не читается
+local.controller_2	геймпад 2
+local.controller_2_sound	геймпад 2  (звук)
+local.end_the_network_game_first	Сначала завершите сетевую игру.
+local.pad_1	игрок 1
+local.pad_2	игрок 2
+local.partner_s_game	игра партнёра
+local.partner_s_game_playing	игра партнёра  (идёт)
+local.path_too_long	слишком длинный путь
+local.playing	< играет
+local.playing_2	играет >
+local.read_error	ошибка чтения
+local.right_stick_or	Правый стик или
+local.right_stick_or_a_tap_the	Правый стик или касание: другая игра
+local.sound	< звук
+local.sound_2	звук >
+local.the_copy_did_not_read_back	копия прочиталась не полностью
+local.the_partner_s_game_could_not	Не удалось загрузить игру партнёра.
+local.the_second_game_could_not_be	Для этой игры не удалось запустить вторую.
+local.this_console	эта консоль
+local.this_console_sound	эта консоль  (звук)
+local.this_game_cannot_be_linked_on	Эту игру нельзя связать на одной консоли.
+local.touch_sound	касание  (звук)
+local.write_incomplete	запись не завершена
+local.your_game	ваша игра
+local.your_game_playing	ваша игра  (идёт)
+look.auto	Авто (%s)
+look.auto_eased	Авто (%s, плавно)
+menu.back_to_the_game	Вернуться в игру
+menu.cheats	Читы
+menu.cheats_2	Читы: %s
+menu.cheats_are_off_while_linked	При связи читы отключены
+menu.close_vitadhoc	Закрыть Retro Adhoc
+menu.exit	Выход
+menu.game_list	Список игр
+menu.hosting	Вы хост
+menu.hosting_waiting_for_the_other_player	Вы хост %s, ждём второго игрока
+menu.leave_this_game_for_the_game	Выйти из игры к списку игр
+menu.link_up_over_wi_fi_ad	Связь по Wi-Fi, ad hoc или на этой Vita
+menu.linked	Связь
+menu.linked_to_another_console	Связь с другой консолью
+menu.linked_you_are_player	Связь есть: вы игрок %d
+menu.picture_controls_and_more	Картинка, управление и другое
+menu.play_together	Игра вдвоём
+menu.progress_the_game_has_not_saved	Несохранённый прогресс пропадёт.
+menu.quit	Выйти
+menu.resume	Продолжить
+menu.save_clip	Сохранить клип
+menu.save_or_load_the_game_of	Сохранить или загрузить: занято %d из %d
+menu.save_states	Состояния
+menu.save_states_are_off_while_linked	При связи состояния отключены
+menu.save_the_last_ten_seconds_as	Сохранить последние 10 секунд как анимацию
+menu.select	Выбрать
+menu.settings	Настройки
+menu.stay	Остаться
+menu.this_ends_the_link_for_both	Связь прервётся у обоих игроков.
+menu.two_players_on_this	Два игрока на этой Vita
+menu.two_players_over_wi_fi_ad	Вдвоём по Wi-Fi, ad hoc или онлайн
+mgift.connect_to_wi_fi_first	Сначала подключите Wi-Fi
+mgift.could_not_open_the_socket	Не удалось открыть сокет
+mgift.game	%s  игра %s
+mgift.game_connected	Игра подключена
+mgift.game_no_gift_yet	%s  игра %s  подарка пока нет
+mgift.gift_ready	Подарок готов
+mgift.join_the_phone_s_hotspot_in	Подключитесь к точке доступа телефона в настройках Vita
+mgift.leave_ad_hoc_first	Сначала выйдите из ad hoc
+mgift.leave_the_link_session_first	Сначала завершите сеанс связи
+mgift.mystery_gift	Mystery Gift
+mgift.mystery_gift_needs_firered_leafgreen_or	Для Mystery Gift нужна FireRed, LeafGreen или Emerald
+mgift.not_listening	Приём выключен
+mgift.open_mystery_gift_in_the_game	Откройте MYSTERY GIFT в игре
+mgift.this_game_has_no_wireless	В этой игре нет беспроводной связи
+mgift.waiting_for_a_gift	Ждём подарок
+notice.please_try_again_in_a_moment	Повторите попытку чуть позже.
+notice.storage_is_still_busy	Карта памяти ещё занята
+notice.the_file_may_be_damaged_or	Файл повреждён или это игра не для этой консоли.
+notice.the_game_was_closed	Игра закрыта
+notice.the_launch_file_could_not_be	Не удалось записать файл запуска.
+notice.the_launcher_s_path_was_used	Путь из лаунчера взят точно как записан.
+notice.the_two_player_game_could_not	Игра вдвоём не запустилась
+notice.this_game_could_not_be_started	Не удалось запустить игру
+notice.use_same_wi_fi_or_online	Для двух игроков: «Общий Wi-Fi» или «Онлайн».
+online.a_compressed_zip_or_7z_cannot_be	Сжатый .zip или .7z здесь не проверить. Распакуйте игру в папку с играми.
+online.a_game	игра
+online.a_player	игрок
+online.add_to_this_vita_to_join	Для входа добавьте %s на эту Vita.
+online.ask_them_to_host_again	Пусть создадут снова.
+online.ask_them_to_update_to_then	Пусть обновит до %s и создаст комнату снова.
+online.ask_your_friend_to_host_again	Пусть друг создаст комнату снова.
+online.asking_for_a_code	Запрашиваем код...
+online.both_run_the_same_vitadhoc_but	Версия Retro Adhoc одна, но настройки Game Boy Advance различаются.
+online.check_this_vita_s_internet_connection	Проверьте интернет на этой Vita и повторите.
+online.checking_your_connection	Проверяем подключение...
+online.codes_last_10_minutes_ask_your	Код действует 10 минут. Попросите у друга новый.
+online.connecting_through_the_relay	Подключение через ретранслятор.
+online.couldn_t_reach_your_friend	Не удалось связаться с другом.
+online.del	Стереть
+online.expires_in	истекает через %d:%02d
+online.finding_the_service	Поиск сервиса...
+online.getting_a_code	Получаем код...
+online.give_this_code_to_your_friend	Передайте этот код другу
+online.good	Хорошо
+online.great	Отлично
+online.hosted_by	%s  -  хост: %s
+online.install_the_latest_version_on_this	Установите на эту Vita новую версию и повторите.
+online.join	Войти
+online.join_online	ВХОД ОНЛАЙН
+online.looking_for_the_room	Ищем комнату...
+online.looking_in_your_games	Ищем среди ваших игр...
+online.of	%d из %d
+online.online_play_is_busy_for_today	Онлайн-игра сегодня перегружена.
+online.online_play_is_not_ready_for	Для этой консоли онлайн-игра ещё не готова.
+online.open_and_join	Открыть %s и войти
+online.patched	с патчем  -  %s
+online.pick_the_one_to_open	Выберите, какую открыть.
+online.set_the_date_and_time_in	Задайте дату и время в настройках и повторите.
+online.slow	Медленно
+online.somebody_already_joined_that_room	В эту комнату уже кто-то вошёл.
+online.that_code_is_wrong_or_has	Код неверный или уже не действует.
+online.the_link_checks_it_when_it	Связь проверит это при запуске.
+online.the_online_service_could_not_be	Нет связи с онлайн-сервисом.
+online.the_online_service_must_be_updated	Онлайн-сервис нужно обновить. Пока — «Общий Wi-Fi».
+online.this_version_of_vitadhoc_is_too	Эта версия Retro Adhoc слишком стара для игры онлайн.
+online.this_vita_s_date_is_wrong	На этой Vita неверная дата.
+online.too_many_tries_from_this_network	Слишком много попыток из этой сети.
+online.try_again_or_both_use_same	Повторите или выберите оба «Общий Wi-Fi».
+online.try_again_tomorrow_or_both_use	Попробуйте завтра или выберите оба «Общий Wi-Fi».
+online.type_all_five_characters_like_k7m4q	Введите все пять знаков, например K7M4Q.
+online.update_this_vita_to_the_same	Обновите эту Vita до той же версии и войдите снова.
+online.use_the_same_bios_file_and	Нужны одинаковые файл BIOS и настройка CPU на обеих. Повторите.
+online.wait_a_minute_and_try_again	Подождите минуту и повторите.
+online.waiting_for_your_friend	Ждём друга...
+online.you_have_more_than_one_copy	У вас несколько копий %s.
+online.you_have_this_game_it_starts	Игра у вас есть. Она запустится и войдёт.
+online.your_copy_of_is_a_different	Ваш файл %s отличается от файла друга.
+online.your_friend	ваш друг
+online.your_friend_closed_the_room	Друг закрыл комнату.
+online.your_friend_has_a_newer_vitadhoc	У друга более новый Retro Adhoc (%s).
+online.your_friend_has_an_older_vitadhoc	У друга более старый Retro Adhoc (%s).
+online.your_friend_is_joining	Друг входит...
+online.your_friend_is_playing_a_different	Друг играет в другую игру.
+online.your_friend_s_screen_shows_five	На экране друга пять букв и цифр. Там нет I, L, O, 0 и 1.
+online.your_game_can_enter_this_room	Ваша игра подходит для этой комнаты.
+play.a_code_for_your_friend	код для друга
+play.a_copy_or_a_second_save	копия или второе сохранение
+play.a_different_game	другая игра
+play.a_game	игра
+play.a_game_boy_advance_room	комната Game Boy Advance
+play.a_game_boy_room	комната Game Boy
+play.a_link_session_is_running	Идёт сеанс связи.
+play.a_nes_wonderswan_room	комната NES / WonderSwan
+play.a_player	игрок
+play.a_room_takes_two_players_ask	В комнате только двое. Попросите хоста открыть новую.
+play.a_vita_nearby	Vita рядом
+play.ad_hoc	AD HOC
+play.ad_hoc_the_two_vitas_connect	Ad hoc: две Vita связаны напрямую, без роутера.
+play.advanced_the_joiner_types_the_address	Для опытных: гость вводит адрес, который видит хост.
+play.already_playing	уже играют
+play.always_use_the_relay	Всегда ретранслятор
+play.ask_them_to_choose_host_a	Пусть там снова выберут «Создать игру».
+play.asking_your_router_to_let_the	Просим роутер пропустить второго игрока...
+play.auto	Авто
+play.auto_picks_it_from_the_connection	«Авто» выбирает по связи. Важен выбор хоста.
+play.back	Назад
+play.back_to_the_game	Вернуться в игру
+play.both_consoles_on_the_same_wi	Обе консоли в одной сети Wi-Fi? Создана ли игра?
+play.both_games_run_here_joined_by	Обе игры идут здесь, связанные кабелем.
+play.both_games_run_on_this_console	Обе игры идут на этой консоли: меняйтесь сами с собой, вторая Vita не нужна.
+play.both_players_open_their_game_the	Оба игрока открывают свою игру: ту же или парную версию (Ruby и Sapphire, FireRed и LeafGreen).
+play.by_link_cable	по кабелю
+play.by_wireless_adapter_the_game_pairs	%s, беспроводной адаптер. Пары подбирает игра.
+play.cable_or_adapter	Кабель/адаптер
+play.cancel	Отмена
+play.chosen	выбрана
+play.connect_in_the_vita_s_settings	Подключите в Настройках Vita > Сеть и повторите.
+play.connect_in_the_vita_s_settings_2	Подключите в Настройках Vita > Сеть. Страница продолжит сама.
+play.connected	подключено
+play.connecting_to_wi_fi	%s: подключение к Wi-Fi...
+play.connection	Связь
+play.connection_2	СВЯЗЬ
+play.connection_ad_hoc_then_play_together	Связь: Ad hoc, затем «Игра вдвоём» > «Войти в игру».
+play.continue	Далее
+play.del	Стереть
+play.different_version	другая версия
+play.direct_address	Прямой адрес
+play.disconnect	Отключиться
+play.end_it_first_play_together_disconnect	Сначала: «Игра вдвоём» > «Отключиться».
+play.end_the_current_link_first	Сначала завершите текущую связь.
+play.far_apart_host_shows_a_code	Вдали друг от друга: хост даёт код, друг вводит.
+play.fewer_frames_react_faster_more_ride	Меньше кадров — быстрее отклик, больше — устойчивее связь.
+play.fine	нормально
+play.firered_leafgreen_and_emerald_from_a	FireRed, LeafGreen и Emerald, с телефона
+play.for_a_friend_far_away_the	Если друг далеко. На экране хоста код из пяти знаков, гость вводит его.
+play.found	НАЙДЕНО: %d
+play.frame	%d кадр
+play.frames	Кадров: %d
+play.from_a_phone	с телефона
+play.full	нет мест
+play.game	Игра
+play.gb_link_cable	Кабель GB
+play.good	Хорошо
+play.great	Отлично
+play.here	Здесь
+play.hides_your_internet_address_from_the	Скрывает ваш IP-адрес от другого игрока. Чуть медленнее.
+play.host_a_game	Создать игру
+play.hosting_by	Вы хост: %s, %s
+play.how_to_play	КАК ИГРАТЬ
+play.how_to_play_together	Как играть вдвоём
+play.in_the_game_right_stick_sideways	В игре: правый стик вбок или касание меняют звук.
+play.in_the_game_right_stick_sideways_2	В игре: правый стик вбок или касание картинки меняют игру.
+play.install_the_same_version_on_both	Установите на обе одну версию и свяжитесь снова.
+play.is_a_game_boy_advance_room	%s: комната Game Boy Advance.
+play.is_a_game_boy_room	%s: комната Game Boy.
+play.is_a_link_cable_room_restart	%s: комната кабеля связи. Перезапустите игру.
+play.is_a_link_cable_room_this	%s: комната кабеля. Эта игра связывается адаптером.
+play.is_a_two_players_room_for	%s: комната «Два игрока» для игр NES или WonderSwan.
+play.is_a_wireless_adapter_room_this	%s: комната адаптера. Эта игра связывается кабелем.
+play.is_full_a_room_takes_players	%s: мест нет (игроков в комнате: %d).
+play.is_in_the_middle_of_a	%s: там уже идёт игра.
+play.is_not_a_two_players_room	%s: это не комната «Два игрока».
+play.is_playing_open_the_same_game	%s: идёт %s. Откройте ту же игру, чтобы войти.
+play.is_the_address_right_and_is	Верен ли адрес и создал ли хост игру со связью «Интернет»? Его роутер должен пропускать UDP-порт 19019.
+play.is_the_other_vita_hosting_and	Другая Vita создала игру и в той же сети?
+play.it_links_the_two_vitas_directly	Связывает две Vita напрямую, без роутера. Следуйте указаниям, чтобы создать подключение; другая Vita войдёт с того же экрана. Потом вы вернётесь в игру.
+play.it_links_the_two_vitas_directly_2	Связывает две Vita напрямую, без роутера. Следуйте указаниям, чтобы войти в подключение, созданное другой Vita. Потом вы вернётесь в игру.
+play.it_looks_like_192_168_1	Например, 192.168.1.23 или 203.0.113.9:19019.
+play.its_address	её адрес
+play.join	Войти
+play.join_a_game	Войти в игру
+play.join_a_game_2	ВХОД В ИГРУ
+play.keep_playing	Играть дальше
+play.large_small	большой + малый
+play.layout	Раскладка
+play.like_203_0_113_9_19019	вида 203.0.113.9:19019
+play.link_cable	Кабель связи
+play.link_cable_game_each_vita_plays	Игра по кабелю. У каждой Vita своя игра; %s будет передана.
+play.link_cable_game_player_2_needs	Игра по кабелю. Игроку 2 нужна %s, или её передадут.
+play.link_delay	Задержка связи
+play.link_lost_the_other_vita_is	Связь потеряна: другая Vita пропала.
+play.linked_by_cable_with	Связь по кабелю: %s
+play.linked_with	Связь: %s
+play.linked_with_the_other	Связь с другой Vita
+play.links_by_link_cable_or_wireless	Кабель связи или беспроводной адаптер: выбирает хост.
+play.listening	ЖДЁМ ПОДАРОК
+play.listening_value	приём идёт
+play.looking_for_a_game_at_that	Ищем игру по этому адресу...
+play.looking_for_games_on_this_wi	Ищем игры в этой сети Wi-Fi...
+play.looks_right	похоже верно
+play.ms_round_trip	 (отклик %d мс)
+play.ms_round_trip_2	%s   %s (отклик %d мс)
+play.mystery_gift	Mystery Gift
+play.mystery_gift_2	MYSTERY GIFT
+play.mystery_gift_on_the_title_screen	MYSTERY GIFT на титульном экране.
+play.mystery_gift_station_pick_a_gift	Mystery Gift Station: выберите подарок.
+play.nearby	Рядом
+play.next_the_vita_s_own_connection	Далее: экран подключения самой Vita.
+play.nick_room	%s  -  комната %d
+play.nick_room_ms	%s  -  комната %d  -  %d мс
+play.no_answer_from_yet	%s пока не отвечает.
+play.no_games_found_yet	Игры пока не найдены.
+play.no_other_game_for_this_console	В списке нет других игр для этой консоли.
+play.no_router_anywhere_the_two_vitas	Нет роутера? Две Vita соединяются напрямую через экран подключения самой Vita.
+play.no_router_the_two_vitas_connect	Без роутера: две Vita связаны напрямую, рядом.
+play.no_second_controller_player_2_plays	Нет второго геймпада? Игрок 2 играет на переднем экране: кнопки нарисованы на его половине.
+play.no_wi_fi_connect_in_the	Нет Wi-Fi. Подключите в Настройках Vita > Сеть.
+play.nobody_answered	Никто не ответил.
+play.not_a_two_players_room	не «Два игрока»
+play.not_a_whole_address_yet	адрес не полный
+play.not_a_whole_address_yet_example	Адрес не полный. Пример: 203.0.113.9:19019
+play.not_enough_memory_to_link_this	Не хватает памяти для связи этой игры.
+play.not_for_this_game	не для этой игры
+play.not_listed_connection_internet_type	Нет в списке? Связь: «Интернет», адрес %s
+play.not_listening	Приём выключен
+play.nothing_was_changed_choose_host_or	Ничего не изменено. Выберите «Создать» или «Войти».
+play.now_the_partner_s	сейчас: партнёра
+play.now_yours	сейчас: ваша
+play.off	Выкл
+play.on	Вкл
+play.on_pad_in_use	вкл (геймпад есть)
+play.on_the_other_vita_open	На другой Vita откройте %s.
+play.one_chooses_play_together_host_a	Один выбирает «Игра вдвоём» > «Создать игру».
+play.one_moment	Секунду.
+play.online	Онлайн
+play.opening	Открываем: %s...
+play.partner_s_game	ИГРА ПАРТНЁРА
+play.partner_s_game_2	Игра партнёра
+play.phone	Телефон
+play.play_together	ИГРА ВДВОЁМ
+play.player_2_on_the_touch_screen	Игрок 2 на сенсоре
+play.player_2_plays_on_the_front	Пока нет геймпада, игрок 2 играет на переднем экране.
+play.quick	быстро
+play.quit_to_the_game_list_open	Выйдите в список игр, откройте игру снова и сначала свяжитесь.
+play.recent	НЕДАВНИЕ
+play.restart_the_game_to_link	перезапустите игру
+play.rooms_on_this_wi_fi	комнаты в этой сети Wi-Fi
+play.runs_a_different_version_of_vitadhoc	%s: там другая версия Retro Adhoc.
+play.same_game_only	только та же игра
+play.same_network_or_a_phone_s	Одна сеть или точка доступа телефона. Комнаты сами появятся в списке. Самый простой способ.
+play.same_wi_fi	Общий Wi-Fi
+play.same_wi_fi_or_hotspot_rooms	Общий Wi-Fi или точка доступа. Комнаты найдутся сами.
+play.save_found	есть сохранение
+play.save_states_and_cheats_are_off	При связи состояния и читы отключены. «Отключиться» прерывает связь у обоих: каждая игра сохраняется и идёт дальше сама.
+play.save_states_cheats_rewind_and_fast	При связи нет состояний, читов, перемотки и ускорения. Игрок 2 играет в игру игрока 1; после связи его игра вернётся как была, а игра игрока 1 продолжится.
+play.searching	ПОИСК
+play.settings_network_join_the_wi_fi	Настройки > Сеть: подключитесь к Wi-Fi от Mystery Gift.
+play.side_by_side	рядом
+play.side_by_side_two_equal_pictures	Рядом: две равные картинки. Большой + малый: большая — та, которой вы управляете.
+play.side_by_side_two_players	рядом (два игрока)
+play.signal	сигнал
+play.slow	Медленно
+play.slow_expect_delay	медленно, будет задержка
+play.start_listening	Начать приём
+play.start_listening_or_select_down_in	Начните приём или нажмите в игре Select + Вниз.
+play.start_the_partner_copies_my_save	Старт: партнёр берёт копию сохранения
+play.start_the_partner_plays_its_game	Старт: партнёр играет в свою игру
+play.start_the_partner_uses_its_own	Старт: у партнёра своё сохранение
+play.starting_the_second_game	Запуск второй игры...
+play.starts_a_new_game	начнёт заново
+play.status_off	ВЫКЛ
+play.still_trying	Всё ещё пробуем.
+play.stop	Стоп
+play.stop_hosting	Закрыть комнату
+play.stop_it_first_to_host_or	Сначала остановите, чтобы создать или найти игру по сети.
+play.stop_listening	Остановить приём
+play.swap_controlled_game	Сменить управляемую игру
+play.swap_sound_and_large_picture	Переключить звук и крупный экран
+play.tell_the_other_player_this_address	Скажите второму игроку этот адрес:
+play.that_game_could_not_be_chosen	Не удалось выбрать эту игру.
+play.that_is_not_an_address	Это не адрес.
+play.that_room_is_full	В этой комнате нет мест.
+play.the_buttons_drive_the_partner_s	Кнопки управляют игрой партнёра.
+play.the_buttons_drive_your_game	Кнопки управляют вашей игрой.
+play.the_connection_screen_was_closed	Экран подключения был закрыт.
+play.the_four_steps	Четыре шага
+play.the_host	 (хост)
+play.the_host_chooses_play_together_host	Хост выбирает «Игра вдвоём» > «Создать игру», связь «Интернет». На его экране появится адрес, который вводят здесь.
+play.the_host_closed_the_room	Хост закрыл комнату.
+play.the_link_ended_and_nothing_was	Связь прервана, ничего не сохранено. Свяжитесь снова.
+play.the_other_chooses_play_together_join	Второй выбирает «Игра вдвоём» > «Войти в игру» и комнату из списка.
+play.the_other_player_s_game_did	Игра второго игрока не получена.
+play.the_other_vita_runs_a_different	На другой Vita другая версия Retro Adhoc.
+play.the_port_may_be_in_use	Возможно, порт занят. Повторите чуть позже.
+play.the_radio_is_busy_with_another	Радиомодуль занят другой связью.
+play.the_radio_is_in_ad_hoc	%s: радио занято ad hoc.
+play.the_room_could_not_be_opened	В этой сети не удалось открыть комнату.
+play.the_room_did_not_open_check	Комната не открылась. Проверьте связь и повторите.
+play.the_same_game_twice_or_the	Та же игра дважды или парная версия во второй консоли.
+play.the_search_could_not_start	Не удалось начать поиск.
+play.the_second_game_begins_as_a	Вторая игра начнётся как копия вашей, с того же места. Если она сохранится, это будет второй файл сохранения.
+play.the_second_game_starts_from_its	Вторая игра берёт своё сохранение, как второй картридж. Оно лежит рядом с вашим.
+play.the_second_game_would_not_start	Вторая игра не запустилась.
+play.the_second_machine_boots_that_game	Вторая консоль запустит ту игру с сохранением, с которым вы в неё играете.
+play.the_second_machine_can_hold_another	Во вторую консоль можно вставить другую игру: парную версию с вашим сохранением.
+play.the_two_games_fell_out_of	Две игры рассинхронизировались.
+play.the_vita_s_connection_screen_comes	Сейчас откроется экран подключения Vita.
+play.then_play_together_join_a_game	Затем «Игра вдвоём» > «Войти в игру»: комната — %s.
+play.they_choose_play_together_join_a	Там выбирают «Игра вдвоём» > «Войти в игру» и вводят его.
+play.this_game	Эта игра
+play.this_game_cannot_run_twice_on	Эту игру нельзя запустить дважды на одной Vita.
+play.this_game_links_by_adapter	связь по адаптеру
+play.this_game_links_by_cable	связь по кабелю
+play.this_one	эта
+play.this_vita	эта Vita
+play.this_vita_is_not_connected_to	Эта Vita не подключена к Wi-Fi.
+play.this_vita_is_on_still_looking	Сеть этой Vita: %s (%s). Ищем дальше.
+play.through_the_relay	, через ретранслятор
+play.to_stop_either_player_chooses_play	Чтобы закончить, любой игрок выбирает «Игра вдвоём» > «Отключиться». Обе игры сохранятся и пойдут дальше сами.
+play.try_again_if_it_keeps_happening	Повторите. Если не проходит, проверьте место на карте памяти.
+play.trying_again_by_itself_if_this	Пробуем снова. Если не проходит, проверьте Wi-Fi на Vita.
+play.two_games_are_running_on_this	На этой Vita идут две игры, связанные кабелем.
+play.two_players	Два игрока
+play.two_players_2	ДВА ИГРОКА
+play.two_players_both_vitas_need	Два игрока: на обеих Vita должна быть открыта %s.
+play.two_players_on_this	Два игрока на этой Vita
+play.two_players_on_this_vita_after	Два игрока на этой Vita — когда это закончится.
+play.type_the_address_the_host_s	Введите адрес с экрана хоста.
+play.type_the_host_s_address	ввести адрес хоста
+play.type_your_friend_s_code	ввести код друга
+play.waiting	ОЖИДАНИЕ
+play.waiting_for_player_2_you_can	Ждём игрока 2. Пока можно играть дальше.
+play.when_it_says_linked_use_the	Когда появится «Связь», используйте связь в самой игре: центр обмена, бой по кабелю, клуб.
+play.which_connection	Какая связь?
+play.wi_fi_and_ad_hoc_cannot	Wi-Fi и ad hoc нельзя использовать одновременно.
+play.wi_fi_is_set_aside_while	Пока идёт связь, Wi-Fi отключён, потом вернётся.
+play.wireless_adapter	Беспроводной адаптер
+play.wireless_adapter_game_the_game_itself	Игра по беспроводному адаптеру: пары подбирает сама игра.
+play.you_are_player	Вы игрок %d%s, %s.
+play.you_are_player_in	Вы игрок %d%s: %s, %s.
+play.your_buttons_your_game_second_controller	Ваши кнопки — ваша игра. Второй геймпад — партнёра.
+play.your_game_carries_on_alone	ваша игра идёт дальше
+play.your_game_carries_on_save_as	Ваша игра продолжается. Сохраняйтесь как обычно.
+play.your_router_did_not_open_the	Роутер сам не открыл доступ. В его настройках пробросьте UDP-порт %s на эту Vita (%s). Потом второй игрок вводит ваш внешний адрес%s%s.
+play.your_router_opened_the_way_in	Роутер открыл доступ, но не сообщил внешний адрес. Узнайте его (с телефона в этой сети Wi-Fi: поиск «мой IP»). Второй игрок вводит этот адрес, затем %s.
+ra.achievements	ДОСТИЖЕНИЯ
+ra.hardcore	 - Hardcore
+ra.no_achievements_to_show	Достижений для показа нет.
+ra.of_achievements	Достижения: %u из %u%s
+ra.pts	%u / %u   %u / %u очк.
+ra.rank_of	Место %u из %u
+search.1_byte	1 байт
+search.2_bytes	2 байта
+search.2_bytes_any_address	2 байта, любой адрес
+search.4_bytes	4 байта
+search.4_bytes_any_address	4 байта, любой адрес
+search.changed	Изменилось
+search.decreased	Уменьшилось
+search.equal_to	Равно
+search.greater_than	Больше чем
+search.increased	Увеличилось
+search.less_than	Меньше чем
+search.not_equal_to	Не равно
+search.unchanged	Не изменилось
+settings.a_and_b_buttons	Кнопки A и B
+settings.about	О ПРОГРАММЕ
+settings.account	Аккаунт
+settings.achievement_indicators	Индикаторы достижений
+settings.achievements	Достижения
+settings.ambient_glow	Подсветка по бокам
+settings.button_mapping	Назначение кнопок
+settings.button_test	Проверка кнопок
+settings.camera	Камера
+settings.check_for_updates	Проверять обновления
+settings.clock_rtc	Часы (RTC)
+settings.connection	Связь
+settings.controls	УПРАВЛЕНИЕ
+settings.cover_picture	Картинка обложки
+settings.covers	Обложки
+settings.cpu_speed	Частота CPU
+settings.crt_mask	Маска CRT
+settings.direction	Направление
+settings.display	ЭКРАН
+settings.display_settings	Настройки экрана
+settings.export_save_for_other_emulators	Экспорт сохранения
+settings.extra_cpu_core	Доп. ядро CPU
+settings.fast_forward	Ускорение
+settings.fast_link	Быстрая связь
+settings.ff_button_square	Ускорение (квадрат)
+settings.fourth_core	Четвёртое ядро
+settings.fps_counter	Счётчик FPS
+settings.game_boy_colours	Цвета Game Boy
+settings.game_boy_core	Ядро Game Boy
+settings.game_boy_printer	Game Boy Printer
+settings.game_boy_type	Тип Game Boy
+settings.game_folders	Папки с играми
+settings.game_list	Список игр
+settings.game_names	Названия игр
+settings.game_order	Порядок игр
+settings.game_previews	Превью игр
+settings.gameplay	ИГРОВОЙ ПРОЦЕСС
+settings.gpu_look	Эффект GPU
+settings.hardcore	Hardcore
+settings.help.a_faint_pixel_grid_like_a	Тонкая сетка пикселей, как у портативки. 1 слабо, 10 сильно.
+settings.help.a_game_boy_s_picture_has	Шире картинке Game Boy показывать нечего.
+settings.help.a_number_that_tells_rooms_apart	Номер, чтобы различать комнаты, если хостов несколько.
+settings.help.a_soft_glow_beside_the_picture	Мягкое свечение вместо чёрных полос. 1 слабо, 10 ярко.
+settings.help.a_tap_on_the_game_opens	Касание игры открывает меню. Start + Select работает всегда.
+settings.help.a_vita_on_the_same_wi	Vita в той же сети Wi-Fi скопирует ваши сохранения и состояния.
+settings.help.accurate_gambatte_closer_to_a_real	Точное: Gambatte, тяжелее. Без связи, камеры и рамок. Со след. игры.
+settings.help.adds_the_handheld_screen_s_grid	Добавляет точечную сетку экрана портативки.
+settings.help.advanced_the_joiner_types_the_host	Для опытных: гость вводит адрес хоста.
+settings.help.also_widens_rotating_3d_tracks_sprites	Расширяет и вращающиеся 3D-трассы. Возможны лишние спрайты.
+settings.help.always_the_16_9_picture_unknown	Всегда 16:9; неизвестные края плавно гаснут.
+settings.help.an_original_game_boy_s_shades	Цвета первого Game Boy — это оттенки выше.
+settings.help.any_game_shows_what_it_has	Любая игра: показывает нарисованное за краем. Возможны ошибки.
+settings.help.as_a_television_showed_them_a	Как на телевизоре: чуть мягче и глубже.
+settings.help.as_on_a_game_boy_color	Как на экране Game Boy Color.
+settings.help.as_on_a_wonderswan_s_screen	Как на WonderSwan: мягче, чёрный чуть светлее.
+settings.help.auto_adapts_to_keep_60_fps	Авто держит 60 fps и сглаживает, когда может.
+settings.help.auto_follows_the_cartridge_takes_effect	Авто — по картриджу. Действует со следующего запуска.
+settings.help.auto_follows_the_game_some_turn	Авто — по игре (иные меняют на ходу). Только для этой игры.
+settings.help.auto_games_that_use_the_zapper	Авто: игры с Zapper — на сенсоре. Со следующего запуска игры.
+settings.help.auto_on_where_the_game_has	Авто: включено, где у игры есть рамка. Со следующего запуска.
+settings.help.auto_suits_most_fewer_frames_react	Авто подходит почти всем. Меньше кадров — быстрее, больше — плавнее.
+settings.help.auto_uses_the_vita_s_fourth	Авто: берёт 4-е ядро Vita, если оно работает. Со следующей игры.
+settings.help.bigger_text_in_the_menus_of	Крупный текст в меню приложения и плееров.
+settings.help.black_and_white_games_grey_or	Ч/б игры: серые или с тоном LCD. Цветные не меняются.
+settings.help.brighter_text_and_clearer_edges_in	Ярче текст и чётче края в меню приложения и плееров.
+settings.help.busy_moments_show_every_second_frame	В тяжёлые моменты — каждый второй кадр, ровно, на полной скорости.
+settings.help.busy_moments_skip_a_frame_game	В тяжёлые моменты кадр пропускается; скорость сохраняется.
+settings.help.busy_moments_slow_the_game_and	В тяжёлые моменты игра и звук замедляются.
+settings.help.cannot_write_the_psvshell_profile	Не удалось записать профиль PSVshell
+settings.help.choose_just_this_game_to_give	«Только эта игра» — свои настройки вида для неё.
+settings.help.circle_is_a_and_confirms_in	Круг — это A и «Да» в меню. Крест — B.
+settings.help.coloured_stripes_like_a_crt_tube	Цветные полосы, как у кинескопа. Чуть темнее. 1 слабо, 10 сильно.
+settings.help.colours_exactly_as_the_game_sends	Цвета в точности как выдаёт игра.
+settings.help.controller_a_zapper_game_is_played	Геймпад: игры с Zapper управляются кнопками. Со следующего запуска.
+settings.help.copy_saves_and_states_from_the	Копирует сохранения и состояния с Vita, что раздаёт в вашей комнате.
+settings.help.cross_is_a_and_confirms_in	Крест — это A и «Да» в меню. Круг — B.
+settings.help.dark_lines_between_the_rows_like	Тёмные строки, как у телевизора. 1 слабо, 10 сильно.
+settings.help.dark_or_light_menus	Тёмное или светлое меню.
+settings.help.darkens_a_thin_line_under_every	Затемняет тонкую линию под каждым рядом пикселей.
+settings.help.display_changes_made_now_apply_to	Изменения экрана сейчас действуют только для этой игры.
+settings.help.drawn_on_a_second_core_heavy	Рисуется на втором ядре: тяжёлые эффекты не тормозят игру.
+settings.help.each_game_shows_its_file_name	У каждой игры показано имя файла, как на карте.
+settings.help.each_game_shows_its_title_games	Показано название игры; у тёзок — ещё и имя файла.
+settings.help.each_save_also_goes_where_retroarch	Каждое сохранение кладётся и туда, где его ищет RetroArch.
+settings.help.european_games_run_at_50_hz	Европейские игры идут на 50 Гц. «Плавные 50 Гц» сохраняют скорость и выравнивают картинку: каждое шестое обновление смешивает два кадра.
+settings.help.european_games_run_at_50_hz_2	Европейские игры идут на 50 Гц. «Точные 50 Гц»: родная скорость, один кадр из шести показан дважды.
+settings.help.every_frame_when_it_can_be	Все кадры, когда можно; в тяжёлые моменты пропуски неровны.
+settings.help.exact_pixels_sharpest_at_2x_3x	Точные пиксели. Чётче всего при 2x, 3x и 4x.
+settings.help.exact_pixels_with_softened_edges_at	Точные пиксели с мягкими краями при любом размере.
+settings.help.far_apart_the_host_shows_a	Вдали: хост даёт код, друг его вводит.
+settings.help.faster_link_play_on_a_strong	Быстрее при хорошей связи. Действует настройка хоста.
+settings.help.follows_the_vita_s_own_enter	Как кнопка ввода на Vita. Нажмите, чтобы изменить.
+settings.help.for_a_strong_connection_slightly_faster	Для хорошей связи: игра по связи чуть быстрее.
+settings.help.for_rom_hacks_takes_effect_at	Для ромхаков. Действует со следующего запуска.
+settings.help.gbc_auto_the_colours_a_game	Авто GBC: цвета, что дал бы этой игре Game Boy Color.
+settings.help.gpu_look_crt	GPU рисует строки, мягкий луч и RGB-маску. «Качество картинки» — «Выкл»; отключится, если слишком медленно.
+settings.help.gpu_look_crt_soft	CRT, что ещё смешивает соседние столбцы (шашечные цвета игр Mega Drive) и темнит края. «Качество картинки» — «Выкл».
+settings.help.gpu_look_lcd	GPU рисует пиксели светлыми ячейками с тёмной сеткой. «Качество картинки» — «Выкл»; отключится, если слишком медленно.
+settings.help.gpu_look_lcd_rgb	LCD с красной, зелёной и синей полосами в ячейке и тёмным краем экрана. «Качество картинки» — «Выкл».
+settings.help.gpu_look_lcd_worn	Поношенный LCD: лёгкий шлейф, бумажный фон в тенях и тёмный край. «Качество картинки» — «Выкл».
+settings.help.gpu_look_off	Рисуются только виды выше. Выберите здесь, чтобы это делал GPU.
+settings.help.gpu_look_own	Свой шейдер: однопроходный .cg от RetroArch или .zip в ux0:data/RetroAdhoc/shaders. «Качество картинки» — «Выкл».
+settings.help.gpu_look_own_failed	Шейдер не сработал, картинка без него. Причина — в log.txt.
+settings.help.hold_or_the_right_stick_left	Держите %s или правый стик влево для отмотки назад.
+settings.help.hold_the_button_to_fast_forward	Держите кнопку для ускорения или нажмите для переключения.
+settings.help.hold_the_right_stick_left_to	Держите правый стик влево, чтобы вернуться назад.
+settings.help.hold_the_right_stick_left_to_2	Держите правый стик влево для перемотки.
+settings.help.hold_the_vita_as_level_should	Держите Vita так, как должно быть ровно, и нажмите X.
+settings.help.hold_to_go_back_in_time	Держите %s, чтобы вернуться назад.
+settings.help.how_fast_it_runs_2x_and	Скорость. При 2x и 3x звук ускорен или обычной высоты.
+settings.help.how_its_pixels_are_drawn	Как рисуются пиксели.
+settings.help.how_large_the_game_is_drawn	Размер картинки игры. 3x — точный и самый чёткий.
+settings.help.how_much_sunlight_the_cartridge_s	Сколько солнца видит датчик картриджа.
+settings.help.how_strongly_a_turn_or_a	Насколько сильно ощущается поворот или наклон.
+settings.help.how_this_game_links_link_cable	Как связывается игра: кабель или беспроводной адаптер.
+settings.help.measured_mhz	Замер: %u МГц%s
+settings.help.measured_not_known	Замер: неизвестно
+settings.help.mmpx_at_twice_its_size_crisp	MMPX в 2 раза: чёткий пиксель-арт, не грузит Vita.
+settings.help.more_of_the_map_beside_the	Больше карты по бокам в играх, которые это поддерживают.
+settings.help.muted_and_dark_as_on_the	Блёклые и тёмные, как на первом GBA без подсветки.
+settings.help.muted_as_on_a_gba_s	Приглушённые, как на GBA: под них рисовали графику.
+settings.help.needs_an_overclock_plugin_such_as	Нужен плагин разгона, например PSVshell
+settings.help.no_marks_over_the_game_unlocks	Без значков поверх игры. Открытия всё равно видны.
+settings.help.no_router_the_two_vitas_connect	Без роутера: две Vita связаны напрямую.
+settings.help.no_states_rewind_or_cheats_from	Без состояний, перемотки и читов. Со следующей игры.
+settings.help.off_games_find_no_printer	Выкл: игры не находят принтер.
+settings.help.off_the_app_stays_on_the	Выкл: приложению хватает трёх выданных ядер.
+settings.help.off_try_this_if_the_picture	Выкл: попробуйте, если картинка сбоит.
+settings.help.offline_off	Достижения отправляются на сервер сразу.
+settings.help.offline_on	Достижения копятся на консоли и отправляются раз в день.
+settings.help.only_start_select_or_l_r	Меню — только Start + Select (или L + R + Start).
+settings.help.own_shaders	Положите .cg, .cgp или .zip в ux0:data/RetroAdhoc/shaders
+settings.help.pictures_a_game_prints_are_saved	Отпечатки из игр сохраняются в prints/. При связи отключено.
+settings.help.play_this_game_with_a_friend	Игра с другом: один создаёт, другой входит. Нужна одна и та же игра.
+settings.help.put_a_png_in_ux0_data	Положите PNG в ux0:data/RetroAdhoc/overlays/ — это рамка игры.
+settings.help.redraws_curves_and_diagonals_smoothly_the	Плавно перерисовывает кривые и диагонали. Самый тяжёлый.
+settings.help.rest_on_a_game_in_the	Задержитесь на игре: за ней пойдут последние 10 секунд вашей партии.
+settings.help.restart_the_app_to_apply	. Перезапустите приложение
+settings.help.retroarch_s_files_are_left_alone	Файлы RetroArch не трогаются; «Экспорт сохранения» копирует один.
+settings.help.retry_missing_box_art_and_title	Докачать по Wi-Fi недостающие обложки и титульные экраны.
+settings.help.rounds_stair_steps_only_light_adds	Только скругляет «лесенки». Лёгкий, новых цветов нет.
+settings.help.running_the_game_backwards_is_switched	Перемотка назад отключена.
+settings.help.same_wi_fi_or_phone_hotspot	Общий Wi-Fi или точка доступа телефона: комнаты видны сами.
+settings.help.screens_with_no_more_to_show	Экраны, которым нечего добавить, растягиваются до краёв.
+settings.help.screens_with_no_more_to_show_2	Экраны, которым нечего добавить, плавно гаснут по бокам.
+settings.help.screens_with_no_more_to_show_3	Экраны, которым нечего добавить, остаются с чёрными полосами.
+settings.help.set_by_image_quality_choosing_one	Задано «Качеством картинки». Выбор переключит его на «Авто».
+settings.help.shot_with_the_buttons_set_in	Снимок — кнопками из «Назначения кнопок».
+settings.help.shows_each_button_stick_and_touch	Показывает каждую кнопку, стик и сенсор при нажатии и их действие.
+settings.help.shows_the_game_s_speed_in	Показывает скорость игры в углу.
+settings.help.shows_what_you_press_one_frame	Нажатия видны на кадр раньше: следующий кадр считается заранее. Ход игры тот же. «Авто» — пока хватает времени.
+settings.help.small_marks_for_a_challenge_progress	Значки испытания, прогресса и попытки в таблице рекордов.
+settings.help.smoothed_at_four_times_its_size	Сглаживание в 4 раза. Больше всего деталей и нагрузки.
+settings.help.smoothed_at_three_times_its_size	Сглаживание в 3 раза. Больше деталей и нагрузки.
+settings.help.smoothed_at_twice_the_game_s	Сглаживание в 2 раза, затем подгонка под экран.
+settings.help.soft_every_pixel_blends_into_the	Мягко: каждый пиксель переходит в соседний.
+settings.help.standard_the_usual_core_fast_with	Обычное: быстрое, со связью, камерой и рамками SGB. Со след. игры.
+settings.help.states_rewind_and_cheats_allowed	Состояния, перемотка и читы разрешены.
+settings.help.super_game_boy_games_in_the	Игры Super Game Boy в своих рамках (цвета Game Boy: Super Game Boy).
+settings.help.swap_it_if_turning_or_tilting	Поменяйте, если поворот или наклон работают наоборот.
+settings.help.the_console_s_own_picture_bars	Родная картинка консоли, по бокам полосы.
+settings.help.the_game_s_own_pixels_evenly	Пиксели игры, ровные при любом размере экрана.
+settings.help.the_highlighted_game_link_cable_or	Для выбранной игры: кабель или беспроводной адаптер.
+settings.help.the_host_s_setting_is_used	Действует настройка хоста.
+settings.help.the_language_of_the_menus_automatic	Язык меню. «Авто» берёт настройку самой Vita.
+settings.help.the_name_other_players_see_beside	Имя, которое другие видят у вашей комнаты.
+settings.help.the_nes_picture_as_it_was	Картинка NES как есть: 256 столбцов.
+settings.help.the_newest_frame_only_sharper_with	Только свежий кадр: чётче, но прокрутка чуть дёргается.
+settings.help.the_order_of_all_games_and	Порядок во «Всех играх» и «Избранном». В «Недавних» — новые первыми.
+settings.help.the_rear_panel_does_nothing	Задняя панель ничего не делает.
+settings.help.the_rear_panel_s_four_corners	Углы задней панели могут быть кнопками. Задайте в «Назначении кнопок».
+settings.help.the_right_stick_does_not_rewind	Правый стик не перематывает.
+settings.help.the_right_stick_is_the_cartridge	Правый стик служит датчиком картриджа.
+settings.help.the_sides_filled_with_the_game	Бока заполняются картинкой игры там, где она известна. Без догадок.
+settings.help.the_slow_lcd_left_a_trail	Медленный LCD оставлял шлейф за движением. 10 — сильный.
+settings.help.the_slow_lcd_left_a_trail_2	Шлейф медленного LCD. 0 — выкл, 5 гасит мерцание вместо прозрачности.
+settings.help.the_small_link_status_in_the	Маленький значок связи в углу игры.
+settings.help.the_vita_s_own_ps_start	PS + Start самой Vita делает скриншоты.
+settings.help.the_wonderswan_s_75_frames_a	75 кадров/с WonderSwan смешиваются в обновления: плавная прокрутка.
+settings.help.this_game_s_achievements_and_what	Достижения этой игры и их условия.
+settings.help.this_game_s_own_choice_next_start	Выбор для этой игры. «Настройки» — как в общих. Со след. запуска.
+settings.help.this_game_s_own_choice_settings	Выбор для этой игры. «Настройки» — как в общих. «Авто» — пока хватает времени.
+settings.help.this_game_s_own_choice_settings_2	Выбор для этой игры. «Настройки» — как в «Управлении».
+settings.help.tiles_over_your_game_a_list	Плитки поверх игры, список с обложкой или обложка на весь экран.
+settings.help.turn_on_rewind_with_right_stick	Включите перемотку правым стиком или назначьте кнопку.
+settings.help.turn_or_tilt_the_vita_the	Поворачивайте или наклоняйте Vita: это чувствует датчик картриджа.
+settings.help.turn_the_vita_left_for_vertical	Поверните Vita влево для вертикальных сцен: картинка на весь экран.
+settings.help.type_your_friend_s_room_code	Введите код комнаты друга. Ваша копия игры найдётся и запустится.
+settings.help.vertical_scenes_upright_on_a_level	Вертикальные сцены прямо на ровной Vita; крестовина поворачивается.
+settings.help.what_fills_the_wide_view_s	Чем заполнять поля широкого обзора (нужен «Широкий обзор»).
+settings.help.what_the_camera_sees_camera_png	Что видит камера: camera.png из папки данных.
+settings.help.what_the_camera_sees_the_vita	Что видит камера: задняя камера Vita.
+settings.help.what_the_camera_sees_the_vita_2	Что видит камера: передняя камера Vita.
+settings.help.whether_the_app_is_using_the	Занято ли 4-е ядро CPU Vita (нужен плагин CapUnlocker).
+settings.help.which_button_does_what_and_the	Что делает каждая кнопка и горячие сочетания.
+settings.help.which_vita_screen_this_is_oled	Какой экран у этой Vita. OLED чуть смягчает цвета. Все консоли.
+settings.help.x_a_copy_retroarch_can_use	X: копия для RetroArch там, где он ищет.
+settings.help.x_a_picture_of_your_own	{x}: своя картинка обложки для выбранной в списке игры.
+settings.help.x_a_plain_sav_beside_the_game	X: обычный .sav рядом с игрой (mGBA, SameBoy...).
+settings.help.x_add_a_folder_ux0_roms	{x}: добавить папку (ux0:ROMS/GBA) или выбрать и убрать.
+settings.help.x_check_now_off_no_check	{x}: проверить сейчас. Выкл: только по вашей просьбе.
+settings.help.x_check_now_once_a_day	{x}: проверить сейчас. Раз в день ищет на GitHub новый Retro Adhoc.
+settings.help.x_download_and_install_the_new	X скачает и установит новую версию и перезапустит. Данные останутся.
+settings.help.x_type_a_folder_ux0_pictures	{x}: ввести папку (ux0:pictures/RetroAdhoc). Пусто: screenshots/.
+settings.help.your_picture_from_overlays_over_the	Ваша картинка из overlays/ поверх игры (gba.png, gb.png, gbc.png или имя).
+settings.help.your_retroachievements_org_account	Ваш аккаунт на retroachievements.org.
+settings.help.zapper_touch_the_screen_to_aim	Zapper: касайтесь экрана, чтобы целиться и стрелять. Со след. запуска.
+settings.high_contrast	Высокий контраст
+settings.image_quality	Качество картинки
+settings.interface	ИНТЕРФЕЙС
+settings.join_a_share	Войти в раздачу
+settings.join_online	Войти онлайн
+settings.keep_full_speed	Держать полную скорость
+settings.language	Язык
+settings.lcd_colours	Цвета LCD
+settings.lcd_ghosting	Шлейф LCD
+settings.lcd_grid	Сетка LCD
+settings.level	Нулевой наклон
+settings.library	БИБЛИОТЕКА
+settings.link_delay	Задержка связи
+settings.link_mode	Режим связи
+settings.link_setup	НАСТРОЙКА СВЯЗИ
+settings.motion_controls	Управление наклоном
+settings.motion_strength	Сила наклона
+settings.offline_mode	Режим офлайн
+settings.pal_games_speed	Скорость игр PAL
+settings.palette	Палитра
+settings.player_name	Имя игрока
+settings.port_2	Порт 2
+settings.quick_response	Быстрый отклик
+settings.rear_touch_panel	Задняя панель
+settings.refresh_library	Обновить библиотеку
+settings.retroachievements	RETROACHIEVEMENTS
+settings.rewind	Перемотка
+settings.rewind_length	Длина перемотки
+settings.rewind_with_right_stick	Перемотка правым стиком
+settings.room	Комната
+settings.rotation	Поворот
+settings.save_type	Тип сохранения
+settings.scanlines	Строки развёртки
+settings.screen	Экран
+settings.screen_fill	Заполнение экрана
+settings.screen_overlay	Рамка экрана
+settings.screen_size	Размер картинки
+settings.screenshot_button_combo	Кнопки скриншота
+settings.screenshot_folder	Папка скриншотов
+settings.session_overlay	Значок связи
+settings.sgb_border	Рамка SGB
+settings.shaders	Шейдеры
+settings.share_game_data	Раздать данные игр
+settings.smooth_75_hz_motion	Плавные 75 Гц
+settings.smooth_hand_over	Мягкий переход
+settings.steady_pacing	Ровные кадры
+settings.sunlight	Солнце
+settings.sync_retroarch_saves	Синхронизация RetroArch
+settings.tap_screen_for_menu	Меню касанием
+settings.text_size	Размер текста
+settings.theme	Тема
+settings.this_game	ЭТА ИГРА
+settings.two_players	Два игрока
+settings.value.444_mhz_standard	444 МГц (станд.)
+settings.value.500_mhz_fast	500 МГц (быс.)
+settings.value.accurate	Точное
+settings.value.all_games	все игры %s
+settings.value.as_held_at_the_start	как при старте
+settings.value.as_the_vita	 (как на Vita)
+settings.value.auto	Авто
+settings.value.automatic	Авто
+settings.value.by_name	по названию
+settings.value.cartridges	Картриджи
+settings.value.checking_of_have_covers	Проверка %d из %d - с обложкой: %d
+settings.value.circle_is_a	Круг — это A
+settings.value.classic_lcd_tint	Тон старого LCD
+settings.value.controller	Геймпад
+settings.value.cross_is_a	Крест — это A
+settings.value.custom	Своё
+settings.value.daily	Ежедневно
+settings.value.dark	Тёмная
+settings.value.default	Обычное
+settings.value.ff_button	кн. уск. (%s)
+settings.value.file_name	Имя файла
+settings.value.follows_the_clock	по часам
+settings.value.for_retroarch	для RetroArch
+settings.value.frame	%d кадр
+settings.value.frames	Кадров: %d
+settings.value.full_sun	 (ярко)
+settings.value.game_title	Название игры
+settings.value.gb_gbc_only	лишь GB / GBC
+settings.value.gb_only	только GB
+settings.value.gba_link_cable_only	только кабель GBA
+settings.value.gpu_crt	CRT
+settings.value.gpu_crt_soft	CRT мягкий
+settings.value.gpu_lcd	LCD
+settings.value.gpu_lcd_rgb	LCD RGB
+settings.value.gpu_lcd_worn	LCD старый
+settings.value.gpu_own_none	Нет файлов
+settings.value.greyscale	Оттенки серого
+settings.value.hidden	Скрыт
+settings.value.home	Плитки
+settings.value.host_or_join	создать/войти
+settings.value.host_saves_and_states_on	данные хоста: %s
+settings.value.in_use	Занято
+settings.value.install_version	Поставить %s
+settings.value.just_this_game	эта игра
+settings.value.large	Крупный
+settings.value.last_played_first	сначала недавние
+settings.value.lcd_pch_2000	LCD (PCH-2000)
+settings.value.light	Светлая
+settings.value.marquee	Витрина
+settings.value.min	%d мин
+settings.value.most_played_first	сначала частые
+settings.value.no_game	нет игры
+settings.value.no_shaders	Не найдены
+settings.value.none_shade	нет (тень)
+settings.value.normal	Обычный
+settings.value.normal_pitch	, обычный тон
+settings.value.not_available	Недоступно
+settings.value.not_checking	Не проверяется
+settings.value.ntsc_colours	Цвета NTSC
+settings.value.of	%u из %u
+settings.value.of_10	%d из 10%s
+settings.value.of_games_have_covers	Обложки есть: %d из %d
+settings.value.off	Выкл
+settings.value.oled_pch_1000	OLED (PCH-1000)
+settings.value.on	Вкл
+settings.value.on_2	вкл - %.48s
+settings.value.on_from_the_next_game	вкл (со след. игры)
+settings.value.on_l_r_select	вкл (L + R + Select)
+settings.value.on_n_waiting	вкл (ждут: %d)
+settings.value.on_none_in_overlays	вкл - в overlays/ пусто
+settings.value.only_roms	только roms/
+settings.value.plain_sav	Обычный .sav
+settings.value.reversed	Обратное
+settings.value.scan_now	сканировать
+settings.value.set	Задан
+settings.value.settings	Настройки
+settings.value.shelf	Полка
+settings.value.shown	Виден
+settings.value.sign_in	войти
+settings.value.signing_in	вход...
+settings.value.smooth_50_hz	Плавные 50 Гц
+settings.value.standard	Обычное
+settings.value.the_one_on	тот, что на %s
+settings.value.this_game	Эта игра
+settings.value.true_50_hz	Точные 50 Гц
+settings.value.turn_the_vita	Повернуть Vita
+settings.value.type_a_room_code	ввести код
+settings.value.upright	Прямо
+settings.value.with_sound	 со звуком
+settings.value.your_own	свой
+settings.value.zapper	Zapper
+settings.vertical_play	Вертикальная игра
+settings.video_filter	Видеофильтр
+settings.wide_view	Широкий обзор
+settings.your_shader	Свой шейдер
+share.a_vita_joined_and_is_browsing	Vita вошла (%s) и смотрит список.
+share.about_s_left	%s  -  осталось около %u с
+share.an_unknown_date	неизвестной даты
+share.and_its_preview	%s  -  и его превью
+share.another_version	другая версия
+share.another_vita_is_already_in_that	В этой комнате уже есть другая Vita.
+share.ask_them_to_choose_share_game	Пусть там снова выберут «Раздать данные игр».
+share.checking_your_connection	Проверяем подключение...
+share.closing_the_room	Закрываем комнату...
+share.connected_over_the_internet	Подключено через интернет.
+share.connecting	Подключение...
+share.connecting_through_the_relay	Подключение через ретранслятор.
+share.could_not_join_the_room	Не удалось войти в комнату.
+share.could_not_read_the_game_folder	Не удалось прочитать папку с играми.
+share.could_not_write_it_here_is	Не удалось записать. Карта памяти заполнена?
+share.counts_per_console	%s  -  %s  -  GBA %u / GB %u / GBC %u
+share.fetching_their_save_file	Получаем чужой файл сохранения
+share.fetching_their_slot_into_your_slot	Чужой слот %d загружается в ваш слот %d
+share.finding_your_friend	Поиск друга...
+share.game_data	ДАННЫЕ ИГР
+share.getting_a_code	Получаем код...
+share.got_it	получено
+share.incoming_their_slot	Получаем   чужой слот %d   %s
+share.it_is_saved_when_it_finishes	Сохранится после завершения.
+share.join_online_settings_join_a_share	Войти онлайн > Настройки > Войти в раздачу
+share.joining	Вход: %s...
+share.kb	%u КБ
+share.l_r_page	L/R стр.
+share.leaving_the_room	Выходим из комнаты...
+share.looking_for_the_room_again	Снова ищем комнату...
+share.looking_for_the_vita_sharing_on	Ищем раздающую Vita: %s...
+share.lost_the_other	Другая Vita пропала
+share.move_the_vitas_closer_or_ask	Сдвиньте Vita ближе или попросите раздать снова.
+share.n_saves_many	Сохранений: %u
+share.n_saves_one	%u сохранение
+share.n_states_many	Состояний: %u
+share.n_states_one	%u состояние
+share.needs_the_same_build	нужна та же сборка
+share.no_preview	Нет превью
+share.no_save_file_shared	Файл сохранения не раздаётся
+share.no_saves_or_states_on	%s: нет сохранений и состояний (%s)
+share.not_enough_memory_to_start_the	Не хватает памяти для запуска радио.
+share.not_fetched	Не получено
+share.not_for_this_build	 (не для этой сборки)
+share.nothing_here_for_your_games	Для ваших игр %s здесь ничего нет
+share.nothing_of_yours_was_changed	Ваши данные не изменены.
+share.o_back	{o} назад
+share.o_cancel	{o} отмена
+share.o_games	{o} игры
+share.o_keep_mine	{o} оставить своё
+share.o_leave	{o} выйти
+share.o_stop_sharing	{o} стоп раздачу
+share.on_the_other_vita_join_as	На другой Vita войдите как обычно: %s.
+share.online	Онлайн
+share.play_a_game_first_its_save	Сначала поиграйте: сохранение появится здесь.
+share.please_wait	подождите
+share.preview_arriving	превью в пути
+share.put_their_slot_in	Куда положить чужой слот %d:
+share.reading_what_shares	Читаем, что раздаёт %s...
+share.reading_your_saves_and_states	Читаем ваши сохранения и состояния...
+share.replace_your_save	Заменить ваше сохранение %s?
+share.replaced_yours	заменило ваше
+share.save_file	%s %s  -  файл сохранения  -  %s
+share.save_file_2	ФАЙЛ СОХР.
+share.save_file_3	Файл сохр.
+share.save_file_replaced_yours	Ваше сохранение заменено
+share.save_file_saved	Сохранение получено
+share.save_only	СОХР.
+share.save_state_many	СОХР.  -  состояний: %d%s
+share.save_state_one	СОХР.  -  %d состояние%s
+share.saved_to_your_slot	Записано в ваш слот %d
+share.sending	Отправка
+share.sent	Передано
+share.share_game_data	РАЗДАЧА ДАННЫХ
+share.shared_by	Раздаёт %s
+share.sharing_could_not_start	Не удалось начать раздачу.
+share.sharing_has_stopped	Раздача остановлена.
+share.sharing_on_waiting_for_another_vita	Раздача: %s. Ждём другую Vita.
+share.slot	Слот %d
+share.slot_2	Слот %d   %s   %s
+share.slot_state	%s %s  -  состояние в слоте %u  -  %s
+share.some_games_did_not_fit_in	Некоторые игры не поместились в список.
+share.starting	Запуск: %s...
+share.state_many	состояний: %d%s
+share.state_one	%d состояние%s
+share.states_need_the_same_build	Для состояний нужна та же сборка.
+share.states_only	только состояния
+share.still_no_answer_from_the_other	Другая Vita всё ещё не отвечает.
+share.tell_your_friend_this_code	Скажите другу этот код
+share.that_file_is_too_large_to	Файл слишком велик для передачи.
+share.that_is_not_a_state_this	Эта версия не может загрузить такое состояние.
+share.the_file_changed_on_the_other	Файл изменился на другой Vita во время отправки.
+share.the_game_loads_theirs_next_time	В следующий раз игра загрузит чужое.
+share.the_other_vita_is_not_answering	Другая Vita не отвечает.
+share.the_other_vita_no_longer_has	На другой Vita этого файла уже нет.
+share.the_other_vita_stopped_sharing	Другая Vita прекратила раздачу.
+share.the_other_vita_stopped_sharing_at	Другая Vita прекратила раздачу на %d%%.
+share.the_radio_could_not_start	Не удалось запустить радио.
+share.the_radio_dropped_the_room	Радиосвязь с комнатой потеряна.
+share.the_room_was_not_found_is	Комната не найдена. Раздача ещё идёт?
+share.the_transfer_did_not_complete	Передача не завершена.
+share.the_transfer_stopped_at	Передача остановилась на %d%%.
+share.the_two_vitas_run_versions_that	Версии на двух Vita не совместимы для раздачи.
+share.the_vita_sharing_on_that_room	Vita с раздачей в этой комнате не ответила.
+share.their_build_yours	%s  -  там сборка %.20s, у вас %.20s
+share.their_states	ЧУЖИЕ СОСТОЯНИЯ
+share.theirs_you_have_none	Там: %s   у вас нет
+share.theirs_yours	Там: %s   У вас: %s
+share.there_are_no_saves_or_states	Пока нет сохранений и состояний для раздачи.
+share.they_share_some_for_the_other	Есть данные для других консолей.
+share.took_save_only	сохр.
+share.took_save_state_many	сохр., состояний: %d
+share.took_save_state_one	сохр., %d состояние
+share.took_state_many	состояний: %d
+share.took_state_one	%d состояние
+share.tri_change_console	{tri} сменить консоль
+share.tri_console	{tri} консоль
+share.try_again_when_it_has_left	Повторите, когда она выйдет.
+share.update_vitadhoc_on_both_vitas_theirs	Обновите Retro Adhoc на обеих Vita (там: %.24s).
+share.waiting_for_your_friend	Ждём друга...  %d:%02d
+share.wi_fi_is_off	Wi-Fi выключен.
+share.x_get	{x} взять
+share.x_get_save	{x} взять сохр.
+share.x_overwrite	{x} перезаписать
+share.x_put_it_here	{x} сюда
+share.x_replace	{x} заменить
+share.x_their_states	{x} чужие состояния
+share.x_try_again	{x} повторить
+share.you_have_a_save_for_this	у вас есть сохранение этой игры
+share.you_have_no_save_for_this	у вас нет сохранения этой игры
+share.you_took_the	  -  взято: %s
+share.your_current_save_is_kept_as	Ваше сохранение останется как резервное.
+share.your_old_save_is_kept_as	Старое сохранение осталось как файл .bak.
+share.your_old_slot_is_kept_as	Старый слот %d остался как файл .old.
+share.your_save_was_not_changed	Ваше сохранение не изменено.
+share.your_slot_changes_only_when_it	Слот изменится, только когда всё получено.
+share.your_slot_was_not_changed	Ваш слот %d не изменён.
+share.your_slots	ВАШИ СЛОТЫ
+share.yours_is_from_theirs_from	Ваше — от %s, чужое — от %s.
+share.yours_is_replaced_when_it_finishes	Ваше заменится после завершения.
+snes.a_code_to_share	код для друга
+snes.a_friend_s_room	комната друга
+snes.a_player	игрок
+snes.a_room_on_this_wi_fi	комната в этой сети Wi-Fi
+snes.already_playing	уже играют
+snes.connect_in_the_vita_s_settings	Подключите в Настройках Vita > Сеть. Страница продолжит сама.
+snes.different_version	другая версия
+snes.end_it_first_play_together_disconnect	Сначала: «Игра вдвоём» > «Отключиться».
+snes.found	НАЙДЕНО: %d
+snes.host_a_game	Создать игру
+snes.host_a_game_2	СОЗДАТЬ ИГРУ
+snes.is	%s: %s.
+snes.join_a_game	Войти в игру
+snes.join_a_game_2	ВХОД В ИГРУ
+snes.looking_for_games_on_this_wi	Ищем игры в этой сети Wi-Fi...
+snes.no_two_players_room_for_this	Комнаты «Два игрока» для этой игры пока нет.
+snes.online	Онлайн
+snes.room	Комната %d
+snes.room_2	Комната %d  -  %s
+snes.room_ms	Комната %d  -  %d мс
+snes.rooms_on_this_wi_fi	комнаты в этой сети Wi-Fi
+snes.runs_a_different_version_of_vitadhoc	%s: там другая версия Retro Adhoc.
+snes.same_wi_fi	Общий Wi-Fi
+snes.searching	ПОИСК
+snes.that_player	Этот игрок
+snes.that_room	Эта комната
+snes.the_other_vita_hosts_the_same	Другая Vita создаёт ту же игру (Настройки > Два игрока) в той же сети Wi-Fi. Ищем дальше.
+snes.the_radio_is_busy_with_another	Радиомодуль занят другой связью.
+snes.the_search_could_not_start	Не удалось начать поиск.
+snes.this_vita_is_not_connected_to	Эта Vita не подключена к Wi-Fi.
+snes.trying_again_by_itself_if_this	Пробуем снова. Если не проходит, проверьте Wi-Fi на Vita.
+snes.two_players	ДВА ИГРОКА
+snes.type_your_friend_s_code	ввести код друга
+snes.waiting	ОЖИДАНИЕ
+snes.you_start_the_room	комнату создаёте вы
+toast.a_plain_file	обычный файл
+toast.a_player	Игрок
+toast.a_player_left	Игрок вышел: %s
+toast.accurate_core_can_t_run_this_cartridge	Точное ядро не тянет картридж: взято обычное
+toast.achievement	Достижение: %s
+toast.achievements_sent	Достижения отправлены
+toast.achievements_unavailable	Достижения недоступны: %s
+toast.achievements_will_be_sent_when_back	Достижения отправятся, когда будет сеть
+toast.already_checking_for_updates	Проверка обновлений уже идёт
+toast.already_linked_disconnect_first	Связь уже есть. Сначала отключитесь.
+toast.audio_output_unavailable	Звук недоступен
+toast.camera_png_not_found_using_a_test	Нет camera.png: тестовая картинка
+toast.cannot_load_a_state_during_a	При связи нельзя загрузить состояние
+toast.cannot_save_a_state_during_a	При связи нельзя сохранить состояние
+toast.checking_for_updates	Проверяем обновления...
+toast.clip_saved	Клип сохранён
+toast.clock_is_used_the_next_time	Часы заработают со следующего запуска игры
+toast.completed	Пройдено: %s
+toast.connected_to	Подключено: %s.
+toast.connected_to_connection	Подключено: %s. Связь: %s
+toast.controller_2_drives_the_partner_s	Геймпад 2 управляет игрой партнёра
+toast.could_not_continue_starting_from_the	Не продолжить: старт с сохранения
+toast.could_not_load_state	Не удалось загрузить состояние %d
+toast.could_not_sign_in_will_try	вход не удался, повторим
+toast.could_not_write_gb_override_txt	Не удалось записать gb_override.txt
+toast.disconnected	Отключено
+toast.downloading_the_update	Скачиваем обновление...
+toast.eight_folders_is_the_most	Не больше восьми папок
+toast.emulation_fault_game_was_reset	Сбой эмуляции - игра перезапущена
+toast.ending_the_link	Завершение связи...
+toast.exported_as	Экспортировано: %.48s
+toast.fast_forward_is_off_during_a	При связи ускорение отключено
+toast.fast_forward_is_off_while_two	Две игры связаны: ускорения нет
+toast.favourites_list_is_full	Список избранного заполнен
+toast.folder_added_scanning	Папка добавлена - поиск
+toast.folder_removed_scanning	Папка убрана - поиск
+toast.game_boy_type_is_used_the	Тип Game Boy — со следующего запуска игры
+toast.game_found	Найдена %d игра
+toast.games_found	Найдено игр: %d
+toast.gift_received_from_the_phone	Подарок с телефона получен
+toast.hardcore_mode_rewind_is_off	Режим Hardcore: перемотки нет
+toast.hardcore_mode_starting_from_the_save	Режим Hardcore: старт с сохранения
+toast.hardcore_mode_states_cannot_be_loaded	Hardcore: состояния не загружаются
+toast.horizontal_circle_a_cross_b	Горизонтально: круг = A, крест = B
+toast.joined	Вы вошли: %s
+toast.joined_2	%s входит: %s
+toast.leaderboard_attempt	Попытка рекорда: %s
+toast.leaderboard_attempt_failed	Рекорд не засчитан: %s
+toast.level_is_how_you_hold_the	Ровно — это как вы держите Vita сейчас
+toast.link_cancelled	Связь отменена.
+toast.link_ended_game_saved	Связь завершена. Игра сохранена.
+toast.link_ended_your_own_game_is	Связь завершена. Ваша игра снова здесь.
+toast.link_error_the_connection_could_not	Ошибка связи: соединение не успевает.
+toast.link_lost_the_other_vita_is	Связь потеряна. Ваша игра там же, где была.
+toast.link_lost_the_other_vita_is_2	Связь потеряна. Ваша игра продолжается.
+toast.link_lost_the_other_vita_is_3	Связь потеряна. Ничего не сохранено.
+toast.link_lost_the_other_vita_is_4	Связь потеряна: другая Vita пропала.
+toast.link_play_uses_the_standard_gb_core	Для связи — обычное ядро Game Boy
+toast.load_undone	Загрузка отменена
+toast.looking_again_for_missing_covers	Снова ищем недостающие обложки
+toast.mastered	Освоено на 100%%: %s
+toast.menu_hold_start_select	Меню: держите START + SELECT
+toast.menu_tap_the_screen_or_start	Меню: касание экрана или START + SELECT
+toast.mystery_gift_is_already_listening	Mystery Gift уже ждёт подарок
+toast.mystery_gift_listening	Mystery Gift ждёт подарок
+toast.mystery_gift_off	Mystery Gift выключен
+toast.no_achievements_for_this_game_yet	Для этой игры пока нет достижений
+toast.no_answer	нет ответа
+toast.no_camera_using_camera_png_or_a	Нет камеры: camera.png или тест-картинка
+toast.no_folder_with_that_name_on	На карте нет такой папки
+toast.no_motion_reading_to_set_level	Нет данных наклона для нуля
+toast.no_network_to_check_with	Нет сети для проверки
+toast.no_picture_to_save_yet	Пока нечего снимать
+toast.no_saved_state	Нет сохранённого состояния
+toast.no_saved_state_in_this_slot	В этом слоте нет состояния
+toast.no_state_to_load	Нет состояния для загрузки
+toast.nothing_to_undo	Нечего отменять
+toast.one_controller_right_stick_or_tap	Один геймпад: правый стик или касание
+toast.patch_not_applied	Патч не применён
+toast.patched_since_it_was_left_starting	Игру пропатчили: старт с сохранения
+toast.pause_is_off_during_a_link	При связи паузы нет
+toast.player_2_plays_on_the_touch	Игрок 2 играет на сенсоре
+toast.press_the_same_button_again_to	Нажмите ещё раз, чтобы выйти из аккаунта
+toast.print_could_not_be_saved	Не удалось сохранить отпечаток
+toast.printed_saved_to_prints	Напечатано: сохранено в prints
+toast.retro_adhoc_was_updated	Retro Adhoc обновлён
+toast.retroachievements	RetroAchievements: %s
+toast.retroachievements_does_not_know_this_version	RetroAchievements не знает эту версию
+toast.retroachievements_please_sign_in_again	RetroAchievements: войдите заново
+toast.rewind_failed	Перемотка не удалась
+toast.rewind_is_off_while_games_are_linked	Игры связаны: перемотки нет
+toast.rewind_is_switched_off_settings	Перемотка выключена (в настройках)
+toast.rewind_not_enough_memory_for_it	Перемотка: не хватает памяти
+toast.rom_path_is_too_long	Слишком длинный путь к ROM
+toast.save_failed	Не удалось сохранить
+toast.save_type_is_used_the_next	Тип сохранения — со следующего запуска
+toast.saved_your_game_only_the_second	Записана только ваша игра, вторая — нет
+toast.scan_stopped_showing_what_was_found	Поиск остановлен: показано найденное
+toast.screenshot_could_not_be_saved	Не удалось сохранить скриншот
+toast.screenshot_saved	Скриншот сохранён
+toast.set_completed	Набор пройден: %s
+toast.sign_in_failed	Вход не удался: %s
+toast.sign_in_is_already_under_way	Вход уже выполняется
+toast.signed_in_but_the_account_could	Вход выполнен, но аккаунт не сохранён
+toast.signed_in_to_retroachievements_as	Вы вошли в RetroAchievements как %s
+toast.signed_out_of_retroachievements	Вы вышли из RetroAchievements
+toast.signing_in_to_retroachievements	Вход в RetroAchievements...
+toast.slot_1_is_locked	Слот 1 заблокирован
+toast.slot_is_locked	Слот заблокирован
+toast.slow_connection_the_game_may_feel	Медленная связь: возможна задержка.
+toast.ss_busy	ScreenScraper занят, повторите
+toast.ss_looking	Ищем игру...
+toast.ss_no_keyboard	Клавиатура недоступна
+toast.ss_no_start	ScreenScraper: не запустился
+toast.ss_not_set	ScreenScraper не настроен в сборке
+toast.ss_searching	Поиск в ScreenScraper...
+toast.state_loaded	Состояние загружено
+toast.state_loaded_the_second_game_is	Загружено: вторая игра снова копия
+toast.state_loaded_your_game_only	Загружено: только ваша игра
+toast.state_save_failed	ОШИБКА сохранения состояния
+toast.state_saved	Состояние сохранено
+toast.still_no_files_in_that_folder	В этой папке всё ещё нет файлов .%s
+toast.stop_mystery_gift_first	Сначала остановите Mystery Gift
+toast.stop_the_two_player_game_on	Сначала остановите игру вдвоём на этой Vita
+toast.stopped_hosting	Комната закрыта: %s
+toast.submitted	Отправлено: %s
+toast.that_folder_can_t_be_used	Эту папку использовать нельзя
+toast.that_state_is_from_the_other_gb_core_starting	Состояние другого ядра: старт с сохранения
+toast.that_state_s_second_game_is	Вторая игра в состоянии — другой картридж
+toast.the_camera_stopped	Камера остановилась
+toast.the_card_is_slow_showing_what	Карта медленная: показано найденное
+toast.the_clip_could_not_be_saved	Не удалось сохранить клип
+toast.the_code_expired_host_again_for	Код истёк. Создайте комнату заново.
+toast.the_connection_was_lost_the_link	Соединение потеряно. Связь завершена.
+toast.the_folder_list_could_not_be	Не удалось сохранить список папок
+toast.the_game_found_the_gift	Игра нашла подарок
+toast.the_games_fell_out_of_step	Игры разошлись. Ваша игра там же, где была.
+toast.the_games_fell_out_of_step_2	Игры разошлись. Ничего не сохранено.
+toast.the_host_closed_the_room	Хост закрыл комнату.
+toast.the_keyboard_is_not_available	Клавиатура недоступна
+toast.the_link_between_the_two_games	Связь между двумя играми прервалась
+toast.the_link_could_not_start	Не удалось начать связь
+toast.the_link_did_not_start	Связь не началась.
+toast.the_link_ended_when_the_vita	Vita уснула, и связь завершилась.
+toast.the_link_has_ended	Связь завершена.
+toast.the_link_mode_list_is_full	Список режимов связи заполнен
+toast.the_other_vita_could_not_set	Другая Vita не смогла подготовить игру.
+toast.the_other_vita_left_before_the	Другая Vita вышла до начала связи.
+toast.the_patch_changed_starting_from_the	Патч изменился: старт с сохранения
+toast.the_room_is_closed	Комната закрыта.
+toast.the_room_was_closed_when_the	Vita уснула, и комната закрылась.
+toast.the_save_could_not_be_exported	Не удалось экспортировать сохранение
+toast.the_second_game_s_old_save	Копия 2-го сохранения не вышла: не заменено
+toast.the_second_game_s_save_could	2-е сохранение не записано, старое цело
+toast.the_second_game_s_save_could_2	Не удалось записать 2-е сохранение
+toast.the_update_could_not_be_installed	Не удалось установить обновление
+toast.this_is_as_far_back_as_rewind	Дальше назад перемотать нельзя
+toast.this_state_is_from_the_other_gb_core	Это состояние другого ядра Game Boy
+toast.two_cart_play_uses_the_standard_gb_core	Для двух картриджей — обычное ядро GB
+toast.vertical_the_d_pad_turns_with	Вертикально: крестовина тоже. L = A, R = B
+toast.vertical_turn_the_vita_left_l	Поверните Vita влево. L = A, R = B
+toast.video	Видео: %s
+toast.waiting_for_the_other_vita	Ждём другую Vita...
+toast.wi_fi_was_lost	Wi-Fi пропал. %s
+toast.wi_fi_was_lost_link_ended	Wi-Fi пропал. Ваша игра продолжается.
+toast.wi_fi_was_lost_link_ended_2	Wi-Fi пропал. Ничего не сохранено.
+toast.wi_fi_was_lost_the_link	Wi-Fi пропал. Связь не началась.
+ui.a_clip_could_not_be_saved	Не удалось сохранить клип.
+ui.a_clip_is_still_being_saved	Клип ещё сохраняется.
+ui.a_retroarch_playlist_it_cannot_be	Плейлист RetroArch: здесь его не изменить
+ui.a_text_file_a_name_on	Текст: название на строке, под ним коды.
+ui.a_turbo_button_presses_a_or	Турбокнопка сама часто нажимает A (или B).
+ui.all_cheats_are_off	Все читы выключены
+ui.all_off	все выкл.
+ui.all_off_could_not_save_that	Всё выкл. (не удалось это сохранить)
+ui.apr	апр
+ui.aug	авг
+ui.auto	Авто
+ui.auto_ask	Авто: спросить
+ui.auto_link_cable	Авто: кабель связи
+ui.auto_wireless_adapter	Авто: адаптер
+ui.back	Назад
+ui.bak	%s.bak
+ui.both_vitas_need_this_game	игра нужна на обеих Vita
+ui.button	Кнопка
+ui.cancels_in_5_s	%s %s      отмена через 5 с
+ui.cancels_in_s	%s %s      отмена через %d с
+ui.changed_but_the_choice_could_not	Изменено, но выбор не сохранён
+ui.cheats	ЧИТЫ
+ui.cheats_2	Читы
+ui.cheats_are_off_during_link_play	При связи читы отключены. Вернутся после неё.
+ui.cheats_in_the_gbadhoc_folder	cheats/ в папке Retro Adhoc
+ui.choose_a_format_gs1_ar3_gs1raw	Укажите формат: GS1:, AR3:, GS1RAW: или AR3RAW:
+ui.circle_stop_and_show_what_is	КРУГ: стоп и показать найденное
+ui.clips_are_off_while_linked	При связи клипы отключены.
+ui.continue	Продолжить
+ui.controls	УПРАВЛЕНИЕ
+ui.copy_them_to	Скопируйте их в %s
+ui.copy_them_to_2	Скопируйте их в:
+ui.counted_in_game_frames_so_fast	Считается в кадрах игры: при ускорении чаще.
+ui.date_order	dmy
+ui.dec	дек
+ui.delete_slot	Удалить слот %d?
+ui.delete_slot_x_delete_o_keep	Удалить слот %d?      {x} удалить     {o} оставить
+ui.each_of_the_four_has_its	У каждой из четырёх своя кнопка, темп и режим.
+ui.every_control_is_back_to_its	Всё управление сброшено
+ui.exit_vitadhoc	Закрыть Retro Adhoc
+ui.feb	фев
+ui.find_a_game	Найти игру
+ui.finding_games_found	Поиск игр... найдено: %d
+ui.game_buttons	КНОПКИ ИГРЫ
+ui.game_folder_to_add_or_remove	Папка игр: добавить или убрать
+ui.game_genie_codes_patch_the_rom	Коды Game Genie меняют ROM: нельзя
+ui.games	Игр: %d
+ui.gb_gbc_gameshark_codes_e_g	GB / GBC: коды GameShark, напр. 010AD5C1
+ui.gba_codebreaker_codes_e_g_82025bc4	GBA: коды CodeBreaker, напр. 82025BC4 E0FF
+ui.hardcore_mode_states_cannot_be_loaded	Hardcore: состояния не загружаются
+ui.hold	Держать
+ui.hold_1_5_s	держать 1,5 с
+ui.hold_fires_for_as_long_as	«Держать»: стреляет, пока кнопка нажата.
+ui.hold_tag	держать
+ui.host_title	ХОСТ
+ui.hosting	ВЫ ХОСТ
+ui.hosting_2	Вы хост
+ui.hosting_waiting	хост %s, ждём
+ui.how_will_the_other_vita_connect	Как подключится другая Vita?
+ui.in_game	в игре
+ui.in_game_home_opens_the_menu	В игре HOME открывает меню  -  держите START+SELECT для выхода
+ui.in_the_game_hold_for_the	В игре держите %s для меню
+ui.in_the_game_hold_for_the_2	В игре держите %s для меню.
+ui.is_lost_fewer_per_console_shows	не теряются. Уменьшите их число на консоль.
+ui.jan	янв
+ui.jul	июл
+ui.jun	июн
+ui.kib	%u / %u КиБ
+ui.l_r_page	L/R стр.
+ui.left_states	Влево: состояния
+ui.let_go_to_set	%s      отпустите
+ui.link_cable	Кабель связи
+ui.linked	СВЯЗЬ
+ui.linked_2	Связь
+ui.linked_player	связь, игрок %d
+ui.linking	СВЯЗЫВАНИЕ
+ui.lock	%s.lock
+ui.locked	  -  заблокирован
+ui.mar	мар
+ui.may	мая
+ui.mb	%u МБ
+ui.menu	Меню
+ui.mode	Режим
+ui.no_cheats_for_this_game_yet	Для этой игры читов пока нет
+ui.no_cheats_in_this_game_s	В файле этой игры нет читов
+ui.no_clip_yet_play_for_a	Клипа пока нет: поиграйте несколько секунд.
+ui.no_favourites_yet	В избранном пока нет игр %s
+ui.no_games_in_this_view	В этом виде нет игр %s
+ui.no_games_match	Игры не найдены
+ui.no_preview	Нет превью
+ui.no_roms_found	ROM .%s не найдены
+ui.no_save	нет сохр.
+ui.none_for_this_game	для этой игры нет
+ui.nothing_in_it_reads_as_a	Ничего в нём не похоже на чит:
+ui.nothing_saved_here	Здесь пусто
+ui.nothing_to_undo	Нечего отменять
+ui.nov	ноя
+ui.o_clear	{o} сброс
+ui.o_exit	{o} выход
+ui.oct	окт
+ui.of_on	вкл.: %u из %d
+ui.of_used	занято %d из %d
+ui.off_for_link_play	при связи выкл.
+ui.off_in_hardcore	выкл. в Hardcore
+ui.off_while_linked	выкл. при связи
+ui.old	%s.old
+ui.on	вкл.: %u
+ui.only_codes_that_write_the_game	Можно только коды записи в RAM игры
+ui.only_gameshark_codes_that_start_01	Можно только коды GameShark с началом 01
+ui.overwrite_slot_x_overwrite_o_keep	Перезаписать слот %d?      {x} да     {o} оставить
+ui.paused	Пауза
+ui.paused_for_link_play	пауза на время связи
+ui.pick_a_game	выберите игру
+ui.play_together	Игра вдвоём
+ui.player_name	Имя игрока
+ui.press	нажмите...
+ui.press_a_button_for	Нажмите кнопку для
+ui.press_a_button_or_combo_for	Нажмите кнопку или сочетание для
+ui.press_any_button_to_return_to	Нажмите любую кнопку для выхода в LiveArea.
+ui.press_sq_on_a_game_to	{sq} на игре добавит её в избранное
+ui.press_x_again_to_reset_every	Нажмите {x} ещё раз, чтобы сбросить всё
+ui.presses_a_second_10_15_or	Нажатий в секунду: 10, 15 или 30.
+ui.progress_the_game_has_not_saved	Несохранённый прогресс пропадёт.
+ui.put_a_cheat_file_on_the	Положите файл читов на карту памяти:
+ui.quick_warn	Осторожно: быстрое сохранение или загрузка\nтеперь на одном наклоне стика. Vita на кровати\nили в сумке может нажать его и заменить\nсостояние. Это сообщение больше не появится.
+ui.quit	Выход
+ui.quit_to_game_list	К списку игр
+ui.rate	Темп
+ui.reading_the_memory_card	Чтение карты памяти
+ui.remembering_game	Запоминаем игру
+ui.reset_to_defaults	Сбросить всё
+ui.resume	Продолжить
+ui.retroachievements_password	Пароль RetroAchievements
+ui.retroachievements_user_name	Имя пользователя RetroAchievements
+ui.returning_to_game_list	Возврат к списку игр...
+ui.rewind_chip	<< НАЗАД %s
+ui.rewind_chip_oldest	<< %s (предел)
+ui.rom_path_is_too_long	Слишком длинный путь к ROM
+ui.save_badge	СОХР.
+ui.save_clip	Сохранить клип
+ui.save_present	есть сохр.
+ui.save_states	Состояния
+ui.save_states_2	СОСТОЯНИЯ
+ui.save_states_are_off_while_linked	При связи с другой консолью состояния отключены.
+ui.saved_by_3_1_small_preview	из версии 3.1: только малое превью
+ui.saving_the_last_ten_seconds_as	Сохраняем последние 10 секунд в клип...
+ui.screenshot_folder_empty_the_usual_one	Папка скриншотов (пусто: обычная)
+ui.screenshots_go_there_now	Скриншоты теперь идут туда
+ui.screenshots_go_to_screenshots	Скриншоты идут в screenshots/
+ui.sec	%d / с
+ui.select	Выбрать
+ui.select_all_games	SELECT все игры
+ui.select_all_games_2	SELECT: все игры
+ui.select_next_view	SELECT след. вид
+ui.select_next_view_2	SELECT: след. вид
+ui.select_sq_on_a_game_adds	SELECT + {sq} на игре добавит её в подборку
+ui.sep	сен
+ui.set	задано: %d
+ui.settings	НАСТРОЙКИ
+ui.settings_2	Настройки
+ui.shortcuts	СОЧЕТАНИЯ
+ui.shorten_folders_or_filenames_to_browse	Сократите имена папок или файлов.
+ui.shorten_the_folder_or_filename	Сократите имя папки или файла
+ui.showing_of_cheats	Показано читов: %u из %u
+ui.showing_of_games	Показано игр: %d из %d
+ui.slot	Слот %d
+ui.slot_could_not_be_deleted	Не удалось удалить слот %d
+ui.slot_could_not_be_loaded	Не удалось загрузить слот %d
+ui.slot_could_not_be_locked	Не удалось заблокировать слот %d
+ui.slot_could_not_be_saved	Не удалось записать слот %d
+ui.slot_could_not_be_undone	Не удалось отменить в слоте %d
+ui.slot_deleted	Слот %d удалён
+ui.slot_empty	пусто
+ui.slot_is_as_it_was_before	Слот %d такой же, как до записи
+ui.slot_is_empty_again	Слот %d снова пуст
+ui.slot_is_locked	Слот %d заблокирован
+ui.slot_is_locked_l_unlocks_it	Слот %d заблокирован: L снимает замок
+ui.slot_locked	Слот %d: замок закрыт
+ui.slot_not_deleted	Слот %d не удалён
+ui.slot_of	Слот %d из %d  -  %s%s
+ui.slot_old	старый
+ui.slot_saved	Записано в слот %d
+ui.slot_state_saved	записано
+ui.slot_unlocked	Слот %d разблокирован
+ui.smoothing_is_lighter_to_keep_full	Сглаживание ослаблено ради полной скорости.
+ui.smoothing_is_off_to_keep_full_speed	Сглаживание выключено ради полной скорости.
+ui.some_paths_were_too_long_and	Слишком длинные пути пропущены.
+ui.some_rom_folders_were_skipped	Часть папок с ROM пропущена
+ui.sq_star	{sq} в избр.
+ui.sq_unstar	{sq} убрать
+ui.srm	%.*s.srm
+ui.start_select_hold_opens_the_menu	START+SELECT (держать) — меню  -  HOME занят системой
+ui.start_settings	START настройки
+ui.status_hosting	хост
+ui.status_linked	связь
+ui.the_file_is_over_kb_showing	Файл больше %d КБ: показано первых читов: %u
+ui.the_game_s_wireless_mode	беспроводной режим игры
+ui.the_games_you_have_not_started	Здесь игры, которые вы ещё не запускали
+ui.the_games_you_play_show_up	Здесь появятся ваши игры
+ui.the_name_storage_limit_was_reached	Достигнут предел памяти для названий.
+ui.the_others_are_still_on_the	Остальные всё ещё на карте: ничего
+ui.this_build_lists_at_a_time	Эта сборка показывает не больше %d.
+ui.this_code_is_not_one_gbadhoc	Retro Adhoc не может прочитать этот код
+ui.this_ends_the_link_for_both	Связь прервётся у обоих игроков.
+ui.this_game	эта игра
+ui.toggle	Вкл/выкл
+ui.toggle_press_to_start_press_again	«Вкл/выкл»: нажали — старт, ещё раз — стоп.
+ui.too_many_cheats_on_at_once	Включено слишком много читов: выключите один
+ui.tri_change_console	{tri} сменить консоль
+ui.turbo_buttons	Турбокнопки
+ui.turbo_buttons_2	ТУРБОКНОПКИ
+ui.turbo_is_off_during_link_play	При связи турбо отключено. Вернётся после неё.
+ui.turn_on_game_previews_in_settings	Для клипов включите «Превью игр» в настройках.
+ui.two_players_on_this	два игрока на этой Vita
+ui.unchanged	%s без изменений: %s
+ui.unchanged_nothing_pressed	%s без изменений: ничего не нажато
+ui.undo	%s.undo
+ui.undo_the_last_load_x_undo	Отменить загрузку?      {x} отменить     {o} оставить
+ui.undo_the_save_in_slot_x	Отменить запись в слот %d?      {x} да     {o} нет
+ui.undo_x_the_save_in_slot	Отменить?      {x} запись в слот %d     {sq} загрузку     {o} нет
+ui.up_dn_slot	ВВЕРХ/ВНИЗ: слот
+ui.up_dn_slot_sq_delete	ВВЕРХ/ВНИЗ: слот   {sq}: удалить
+ui.verb_exit	выйти
+ui.verb_quit	закрыть
+ui.was_is_now_blank_disabled	%s было: %s  -  %s теперь пусто (выкл.)
+ui.wireless_adapter	Беспроводной адаптер
+ui.x_delete_o_keep	{x}: удалить   {o}: оставить
+ui.x_load_o_close	{x}: взять   {o}: закрыть
+ui.x_look_again	{x} искать снова
+ui.x_o_stay	%s     {x} %s     {o} остаться
+ui.x_ok	{x} OK
+ui.x_play	{x} играть
+ui.x_save	{x} записать
+ui.x_switch_all_off_o_keep	{x} выключить все %u     {o} оставить
+ui.x_switch_it_off_o_keep	{x} выключить     {o} оставить

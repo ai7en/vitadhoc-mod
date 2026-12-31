@@ -93,6 +93,13 @@ int  ui_host_gpu_look(void);
 void ui_host_gpu_look_step(int dir);
 void ui_host_gpu_look_set(int look);   /* 0..5 built in, 6 the player's own */
 int  ui_host_gpu_own(char *out, size_t cap);
+/* Settings > Shaders: the player's own.  _now: 0 none in use, k+1 the k-th;
+ * _set takes the same numbers (0 turns an own shader off). */
+int  ui_host_ushader_scan(void);
+int  ui_host_ushader_count(void);
+void ui_host_ushader_name(int k, char *out, size_t cap);
+int  ui_host_ushader_now(void);
+void ui_host_ushader_set(int k);
 
 /* Settings > THIS GAME > Level (a tilt-sensor game): the way the Vita is
  * held now becomes the game's level (g_pgame.level_*).  0 = done, -1 = no

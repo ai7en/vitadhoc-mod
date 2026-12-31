@@ -167,7 +167,7 @@ void cartart_label(uint32_t *tile, int console, const uint32_t *art,
                    int aw, int ah)
 {
    const cart_shell *s = cartart_shell(console);
-   float fill, fit, fw, fh;
+   float fill, ox, oy, r;
    int x, y;
    if (!s || !art || aw <= 0 || ah <= 0)
       return;
@@ -176,30 +176,28 @@ void cartart_label(uint32_t *tile, int console, const uint32_t *art,
       disc_label(tile, s, art, aw, ah);
       return;
    }
-   /* fill: the scale that covers the window; fit: the one that holds it */
-   fill = fmaxf((float)s->w / aw, (float)s->h / ah);
-   fit = fminf((float)s->w / aw, (float)s->h / ah);
-   fw = aw * fit;
-   fh = ah * fit;
-   for (y = 0; y < s->h; y++)
-      for (x = 0; x < s->w; x++)
+   /* the scale that covers the sticker; what is over is cut off, more from
+    * the bottom than from the top (a box's title is near its top) */
+   fill = fmaxf((float)s->lw / aw, (float)s->lh / ah);
+   ox = (aw - s->lw / fill) * 0.5f;
+   oy = (ah - s->lh / fill) * 0.3f;
+   r = (float)s->lr;
+   for (y = 0; y < s->lh; y++)
+      for (x = 0; x < s->lw; x++)
       {
-         float bx = (aw - s->w / fill) * 0.5f + x / fill;
-         float by = (ah - s->h / fill) * 0.5f + y / fill;
-         float fx = x - (s->w - fw) * 0.5f, fy = y - (s->h - fh) * 0.5f;
-         uint32_t *p = &tile[(s->y + y) * CART_EDGE + s->x + x];
-         uint32_t c = sample(art, aw, ah, bx, by, bx + 1 / fill, by + 1 / fill);
-         c = mix(c | 0xff000000u, 0xff000000u, 0.62f);
-         if (fx > -1 && fy > -1 && fx < fw && fy < fh)
-         {
-            float cx = fx < 0 ? fx + 1 : fw - fx < 1 ? fw - fx : 1;
-            float cy = fy < 0 ? fy + 1 : fh - fy < 1 ? fh - fy : 1;
-            float sx = fx < 0 ? 0 : fx / fit, sy = fy < 0 ? 0 : fy / fit;
-            uint32_t f = sample(art, aw, ah, sx, sy, sx + 1 / fit, sy + 1 / fit);
-            c = mix(c, f, cx * cy * ((f >> 24) / 255.0f));
-         }
-         c = mix(c, 0xffffffffu, gloss((float)x / s->w, (float)y / s->h));
-         *p = mix(*p, c, 1.0f);
+         float bx = ox + x / fill, by = oy + y / fill;
+         /* how far the pixel's middle is from the rounded rectangle's core */
+         float dx = fmaxf(fmaxf(r - (x + 0.5f), (x + 0.5f) - (s->lw - r)), 0.0f);
+         float dy = fmaxf(fmaxf(r - (y + 0.5f), (y + 0.5f) - (s->lh - r)), 0.0f);
+         float cover = r + 0.5f - sqrtf(dx * dx + dy * dy);
+         uint32_t *p = &tile[(s->ly + y) * CART_EDGE + s->lx + x];
+         uint32_t c;
+         if (cover <= 0)
+            continue;
+         c = sample(art, aw, ah, bx, by, bx + 1 / fill, by + 1 / fill);
+         c = mix(0xff1e2130u, c | 0xff000000u, (c >> 24) / 255.0f);
+         c = mix(c, 0xffffffffu, gloss((float)x / s->lw, (float)y / s->lh));
+         *p = mix(*p, c, cover);
       }
 }
 
