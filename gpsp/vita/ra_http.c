@@ -558,7 +558,7 @@ static void hash_file(void)
 /* ScreenScraper's server refuses the handshake of the console's library
  * (SCE_HTTPS_ERROR_HANDSHAKE, no certificate fault), so its requests go
  * through np_https, which speaks TLS 1.2 and 1.3. */
-#if defined(__vita__) || defined(RA_HTTP_NP_HOST)
+#if (defined(__vita__) && !defined(PK_RA_PLAYER)) || defined(RA_HTTP_NP_HOST)
 #define RA_HTTP_NP 1
 #include "nethttps/np_https.h"
 #ifndef RA_HTTP_NP_HOST
