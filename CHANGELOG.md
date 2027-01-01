@@ -6,7 +6,7 @@
 - **Shaders** tab in Settings: your own GPU shaders from `ux0:data/RetroAdhoc/shaders` as one list.
 - Home: a game's description sits in a window at the lower right, the name is no longer repeated
   beside the focused tile and no longer runs over it, and the console's name is alone on its pill.
-- Cartridge view: a game's picture covers the whole sticker.
+- Cartridge view: the sticker from ScreenScraper goes on the shell; box art is no longer used on cartridges.
 - The ScreenScraper chooser (TRIANGLE) has rounded corners and is translated.
   Not yet confirmed on hardware.
 - **Settings have tabs and drop-down lists.** Each section (Display, Gameplay, This game, Controls, Library,
@@ -17,10 +17,11 @@
 - **Cartridges view** (Settings > Interface > Game list > Cartridges): the home screen's tiles are drawn as
   cartridges, one shell per system (a disc for Sega CD), with USA / EUR / JPN marked from the file's name.
   The picture on a tile is the first of: `carts/<rom name>.png` or `.jpg` in `ux0:data/RetroAdhoc/` (your own
-  picture of the cartridge, shown whole); `carts/ss/` (downloaded from ScreenScraper); a shell with the game's
-  box art on the label; a bare shell with the name. The shells are Retro Adhoc's own simplified drawings, not
+  picture of the cartridge, shown whole); `carts/label/` (the cartridge's sticker, downloaded from ScreenScraper
+  or your own, put on the shell); `carts/ss/` (ScreenScraper's picture of the whole cartridge, for a game it
+  has no sticker of); a bare shell with the name. Box art is not put on cartridges. The shells are Retro Adhoc's own simplified drawings, not
   copies of the makers' designs. With your own ScreenScraper account signed in, the game the list rests on for
-  1.5 seconds is looked up once and its cartridge picture, in the region the file's name says, is saved; a game
+  1.5 seconds is looked up once and its sticker, in the region the file's name says, is saved; a game
   ScreenScraper has none for is noted and not asked again. Not yet confirmed on hardware.
 - **Fixed**: ScreenScraper scraping sent the wrong system for SNES and WonderSwan games and refused systems
   after Game Boy Advance's first six.

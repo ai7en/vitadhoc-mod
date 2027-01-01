@@ -9,8 +9,10 @@
  *    boxart/<name>.png|jpg    "box-2D"          (replaces the libretro one)
  *    titles/<name>.png|jpg    "sstitle"
  *    videos/<name>.mp4        "video-normalized", else "video"
- *    carts/ss/<name>.png      "support-2D", in the file name's region: the
- *                             cartridge itself (the "Cartridges" view)
+ *    carts/label/<name>.png   "support-texture", in the file name's region:
+ *                             the cartridge's sticker ("Cartridges" view)
+ *    carts/ss/<name>.png      "support-2D", the whole cartridge, only for a
+ *                             game with no sticker
  *
  * One request for the game's record (jeuInfos.php: the file's MD5 and name
  * identify it), then one download per picture.  ScreenScraper needs a
@@ -50,11 +52,11 @@ int  ss_start(const char *root, const char *path, const char *name,
 int  ss_busy(void);
 /* The cartridge picture alone, for the game the list rests on: like ss_start,
  * but ss_quiet() says so and the UI shows no toasts.  A game the server has
- * no picture of gets carts/ss/<name>.none. */
+ * no sticker of gets carts/label/<name>.none. */
 int  ss_cart(const char *root, const char *path, const char *name,
              int console);
 int  ss_quiet(void);
-/* The list's name for the game under way (what carts/ss/ files it under);
+/* The list's name for the game under way (what carts/ files it under);
  * by default the file name without its last extension. */
 void ss_cart_name(const char *stem);
 /* The server said what it has of the cartridge (a picture, or nothing). */

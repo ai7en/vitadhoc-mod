@@ -157,18 +157,41 @@ static void disc_label(uint32_t *tile, const cart_shell *s,
          if (cover <= 0)
             continue;
          c = sample(art, aw, ah, px, py, px + step, py + step);
+         if (cover > 1.0f)
+            cover = 1.0f;
+         cover *= (c >> 24) / 255.0f;      /* a round label's own cut-outs */
          c = mix(c | 0xff000000u, 0xffffffffu,
                  gloss((float)x / CART_EDGE, (float)y / CART_EDGE));
          tile[y * CART_EDGE + x] = mix(tile[y * CART_EDGE + x], c, cover);
       }
 }
 
+/* The part of `art` that is not transparent: a scan's margins are not part
+ * of the sticker.  Leaves the whole picture if nothing in it is opaque. */
+static void opaque_box(const uint32_t *art, int aw, int ah, int *x0, int *y0,
+                       int *w, int *h)
+{
+   int l = aw, t = ah, r = -1, b = -1, x, y;
+   for (y = 0; y < ah; y++)
+      for (x = 0; x < aw; x++)
+         if ((art[(size_t)y * aw + x] >> 24) >= 128)
+         {
+            if (x < l) l = x;
+            if (x > r) r = x;
+            if (y < t) t = y;
+            if (y > b) b = y;
+         }
+   if (r < l || b < t)
+      l = 0, t = 0, r = aw - 1, b = ah - 1;
+   *x0 = l; *y0 = t; *w = r - l + 1; *h = b - t + 1;
+}
+
 void cartart_label(uint32_t *tile, int console, const uint32_t *art,
                    int aw, int ah)
 {
    const cart_shell *s = cartart_shell(console);
-   float fill, ox, oy, r;
-   int x, y;
+   float fx, fy, scale, ox, oy, r;
+   int bx0, by0, bw, bh, x, y;
    if (!s || !art || aw <= 0 || ah <= 0)
       return;
    if (s->disc)
@@ -176,16 +199,21 @@ void cartart_label(uint32_t *tile, int console, const uint32_t *art,
       disc_label(tile, s, art, aw, ah);
       return;
    }
-   /* the scale that covers the sticker; what is over is cut off, more from
-    * the bottom than from the top (a box's title is near its top) */
-   fill = fmaxf((float)s->lw / aw, (float)s->lh / ah);
-   ox = (aw - s->lw / fill) * 0.5f;
-   oy = (ah - s->lh / fill) * 0.3f;
+   opaque_box(art, aw, ah, &bx0, &by0, &bw, &bh);
+   /* A sticker of nearly the shell's shape covers it, a sliver of its border
+    * cut off.  One of another shape is shown whole, so that no lettering is
+    * lost, and its border colours are drawn out to the shell's edges. */
+   fx = (float)s->lw / bw;
+   fy = (float)s->lh / bh;
+   scale = fmaxf(fx, fy) <= fminf(fx, fy) * 1.2f ? fmaxf(fx, fy)
+                                                 : fminf(fx, fy);
+   ox = bx0 + (bw - s->lw / scale) * 0.5f;
+   oy = by0 + (bh - s->lh / scale) * 0.5f;
    r = (float)s->lr;
    for (y = 0; y < s->lh; y++)
       for (x = 0; x < s->lw; x++)
       {
-         float bx = ox + x / fill, by = oy + y / fill;
+         float ax = ox + x / scale, ay = oy + y / scale;
          /* how far the pixel's middle is from the rounded rectangle's core */
          float dx = fmaxf(fmaxf(r - (x + 0.5f), (x + 0.5f) - (s->lw - r)), 0.0f);
          float dy = fmaxf(fmaxf(r - (y + 0.5f), (y + 0.5f) - (s->lh - r)), 0.0f);
@@ -194,7 +222,10 @@ void cartart_label(uint32_t *tile, int console, const uint32_t *art,
          uint32_t c;
          if (cover <= 0)
             continue;
-         c = sample(art, aw, ah, bx, by, bx + 1 / fill, by + 1 / fill);
+         /* outside the picture: its nearest pixels */
+         ax = fminf(fmaxf(ax, (float)bx0), bx0 + bw - 1 / scale);
+         ay = fminf(fmaxf(ay, (float)by0), by0 + bh - 1 / scale);
+         c = sample(art, aw, ah, ax, ay, ax + 1 / scale, ay + 1 / scale);
          c = mix(0xff1e2130u, c | 0xff000000u, (c >> 24) / 255.0f);
          c = mix(c, 0xffffffffu, gloss((float)x / s->lw, (float)y / s->lh));
          *p = mix(*p, c, cover);

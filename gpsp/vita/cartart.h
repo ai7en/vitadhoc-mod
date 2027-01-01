@@ -3,10 +3,13 @@
  * it on the loader's thread.
  *
  * A game's tile is the first of
- *    <data>/carts/<name>.png|jpg      the player's own picture
- *    <data>/carts/ss/<name>.png|jpg   ScreenScraper's picture (ss_client.h)
- *    a shell of this app (assets/carts, tools/carts/make_shells.py) with
- *    the game's box art as its label */
+ *    <data>/carts/<name>.png|jpg         the player's own cartridge, whole
+ *    <data>/carts/label/<name>.png|jpg   the cartridge's sticker, put on a
+ *       shell of this app (assets/carts, tools/carts/make_shells.py):
+ *       ScreenScraper's (ss_client.h) or the player's own
+ *    <data>/carts/ss/<name>.png|jpg      ScreenScraper's picture of the whole
+ *       cartridge, for a game it has no sticker of
+ *    the bare shell with the game's name.  Box art is never put on one. */
 #ifndef GBADHOC_CARTART_H
 #define GBADHOC_CARTART_H
 
@@ -32,8 +35,8 @@ const cart_shell *cartart_shell(int console);
 int cartart_region(const char *name);
 /* ScreenScraper's region codes, best first for that region; NULL ends. */
 const char *const *cartart_ss_regions(int region);
-/* `tile` (CART_EDGE squared) holds the shell; put `art` (aw x ah) over its
- * whole sticker, cut to the sticker's shape (a disc: over its ring). */
+/* `tile` (CART_EDGE squared) holds the shell; put the sticker `art`
+ * (aw x ah) over its whole sticker, cut to its shape (a disc: its ring). */
 void cartart_label(uint32_t *tile, int console, const uint32_t *art,
                    int aw, int ah);
 /* The region tag: on a disc, or on the code strip of a sticker without art. */

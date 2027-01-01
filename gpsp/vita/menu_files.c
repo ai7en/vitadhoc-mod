@@ -299,7 +299,8 @@ static int mf_stat(const char *path, char *stamp)
  * are read again (at most every 5 s), and the opens are made as before. */
 #define PIX_N 32768u                     /* a power of two */
 static const char *const k_pix_dirs[] = { "boxart", "hero", "scenes", "titles",
-                                          "carts", "carts/ss",
+                                          "carts", "carts/label",
+                                          "carts/ss",
                                           SIDECAR_THUMB_DIR,
                                           SIDECAR_ART_CACHE "/boxart",
                                           SIDECAR_ART_CACHE "/hero" };
@@ -727,7 +728,7 @@ static int mf_image(const char *path, int raw, int shot, int tile,
    int rc = mf_whole(path, &file, &len);
    if (rc != ML_OK) return rc;
    rc = raw || shot ? mf_raw(file, len, shot, &pixels, &w, &h) :
-                     mf_decode(file, len, title, tile && g_mode == MF_WHOLE,
+                     mf_decode(file, len, title, tile && g_mode != MF_SQUARE,
                                &pixels, &w, &h);
    mf_free(file);
    if (rc == ML_OK) rc = mf_output(pixels, w, h, tile, title, out);
@@ -845,45 +846,64 @@ static int mf_shell(int console)
    mf_free(pixels);
    return rc;
 }
-/* cartart.h: the player's picture, else ScreenScraper's, else a shell with
- * the game's art on its label, else a bare shell. */
-static int mf_cart(const menu_load_job *job, menu_load_result *out)
+/* <root>/carts/<sub><stem>.png|jpg|jpeg through mf_image; ML_ABSENT when
+ * there is none, the worst failure of the ones there are otherwise. */
+static int mf_cart_file(const menu_load_job *job, const char *sub,
+                        menu_load_result *out)
 {
-   static const char *const dirs[] = { "carts", "carts/ss" };
    static const char *const ext[] = { "png", "jpg", "jpeg" };
    char path[ML_PATH];
-   unsigned d, i;
-   int rc, n;
+   unsigned i;
+   int rc, n, worst = ML_ABSENT;
+   for (i = 0; i < 3; i++)
+   {
+      n = snprintf(path, sizeof(path), "%s/carts/%s%s.%s", job->root, sub,
+                   job->stem, ext[i]);
+      if (n < 0 || (size_t)n >= sizeof(path)) return ML_ERROR;
+      rc = mf_image(path, 0, 0, 1, 0, out);
+      if (rc == ML_OK || rc == ML_CANCELLED) return rc;
+      if (rc != ML_ABSENT) worst = rc;
+   }
+   return worst;
+}
+/* cartart.h: the player's cartridge, else its sticker on a shell, else
+ * ScreenScraper's whole cartridge, else a bare shell. */
+static int mf_cart(const menu_load_job *job, menu_load_result *out)
+{
+   char path[ML_PATH];
+   int rc, n, shell, label, wanted = 0;
    g_mode_console = job->console;
    g_mode_region = cartart_region(job->stem);
    g_mode = MF_WHOLE;
-   for (d = 0; d < 2; d++)
-      for (i = 0; i < 3; i++)
-      {
-         n = snprintf(path, sizeof(path), "%s/%s/%s.%s", job->root, dirs[d],
-                      job->stem, ext[i]);
-         if (n < 0 || (size_t)n >= sizeof(path)) return ML_ERROR;
-         rc = mf_image(path, 0, 0, 1, 0, out);
-         if (rc == ML_OK || rc == ML_CANCELLED) return rc;
-      }
-   rc = mf_shell(job->console);
-   if (rc == ML_CANCELLED) return rc;
-   if (rc != ML_OK)
+   rc = mf_cart_file(job, "", out);
+   if (rc == ML_OK || rc == ML_CANCELLED) return rc;
+   shell = mf_shell(job->console);
+   if (shell == ML_CANCELLED) return shell;
+   label = ML_ABSENT;
+   if (shell == ML_OK)
+   {
+      g_mode = MF_LABEL;
+      label = mf_cart_file(job, "label/", out);
+      if (label == ML_OK || label == ML_CANCELLED) return label;
+   }
+   /* no sticker yet: ScreenScraper is asked unless it has said it has none */
+   n = snprintf(path, sizeof(path), "%s/carts/label/%s.none", job->root,
+                job->stem);
+   if (label == ML_ABSENT && n > 0 && (size_t)n < sizeof(path))
+   {
+      FILE *f = fopen(path, "rb");
+      wanted = f == NULL;
+      if (f) fclose(f);
+   }
+   g_mode = MF_WHOLE;
+   rc = mf_cart_file(job, "ss/", out);
+   if (rc == ML_OK) out->cart_wanted = wanted;
+   if (rc == ML_OK || rc == ML_CANCELLED) return rc;
+   if (shell != ML_OK)
    {
       g_mode = MF_SQUARE;           /* no shell: the square tile */
       return mf_art(job, ML_TILE, out);
    }
-   n = snprintf(path, sizeof(path), "%s/carts/ss/%s.none", job->root,
-                job->stem);
-   if (n > 0 && (size_t)n < sizeof(path))
-   {
-      FILE *f = fopen(path, "rb");
-      out->cart_wanted = f == NULL;
-      if (f) fclose(f);
-   }
-   g_mode = MF_LABEL;
-   rc = mf_art(job, ML_TILE, out);
-   if (rc == ML_OK || rc == ML_CANCELLED || rc == ML_ERROR) return rc;
    {
       uint32_t *p = (uint32_t *)malloc(sizeof(g_shell));
       if (!p) return ML_ERROR;
@@ -892,6 +912,7 @@ static int mf_cart(const menu_load_job *job, menu_load_result *out)
       g_used += sizeof(g_shell); g_output_bytes = sizeof(g_shell); mf_memory();
       out->pixels = p; out->w = out->h = CART_EDGE;
       out->cart_blank = 1;
+      out->cart_wanted = wanted;
    }
    return ML_OK;
 }

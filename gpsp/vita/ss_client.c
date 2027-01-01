@@ -67,6 +67,7 @@ static struct
    int  cart_only;                         /* ss_cart: no toasts            */
    int  refused;                           /* quota or login: stop asking   */
    char cart_file[1100];                   /* the cartridge picture written */
+   int  sticker;                           /* K_CART is the sticker alone   */
    char cart_stem[256];                    /* the list's name for the game  */
    int  answered;                          /* about the cartridge           */
 } S;
@@ -261,16 +262,25 @@ int ss_pick_media(const char *json, const char *type, char *url, size_t ucap,
                      fmt, fcap);
 }
 
-/* <root>/carts/ss/<stem>.none says the server has no cartridge picture, so
+/* A sticker's scan can be larger than the list decodes; ScreenScraper's media
+ * script scales it down when asked. */
+static void ss_limit_size(char *url, size_t cap)
+{
+   const size_t n = strlen(url);
+   if (strstr(url, "mediaJeu.php?") && n + 32 < cap)
+      snprintf(url + n, cap - n, "&maxwidth=600&maxheight=600");
+}
+
+/* <root>/carts/label/<stem>.none says the server has no cartridge sticker, so
  * the list does not ask again. */
 static void cart_note(int none)
 {
    char path[1100];
    snprintf(path, sizeof(path), "%s/carts", S.root);
    mkdir(path, 0777);
-   snprintf(path, sizeof(path), "%s/carts/ss", S.root);
+   snprintf(path, sizeof(path), "%s/carts/label", S.root);
    mkdir(path, 0777);
-   snprintf(path, sizeof(path), "%s/carts/ss/%s.none", S.root, S.cart_stem);
+   snprintf(path, sizeof(path), "%s/carts/label/%s.none", S.root, S.cart_stem);
    S.answered = 1;
    if (none)
    {
@@ -306,6 +316,7 @@ static void job_new(const char *root, const char *path, const char *name,
    S.result = 0;
    S.nhits = 0;
    S.cart_only = 0;
+   S.sticker = 0;
    S.refused = 0;
    S.cart_file[0] = '\0';
    S.answered = 0;
@@ -532,6 +543,11 @@ int ss_pick(int i)
 static const char *const DIR[K_N] = { "boxart", "titles", "videos",
                                       "carts/ss" };
 
+static const char *dir_of(int kind)
+{
+   return kind == K_CART && S.sticker ? "carts/label" : DIR[kind];
+}
+
 static int submit_info(void)
 {
    char nm[600], url[1400], dev[120], usr[200];
@@ -582,7 +598,7 @@ static void next_download(void)
          snprintf(dir, sizeof(dir), "%s/carts", S.root);
          mkdir(dir, 0777);
       }
-      snprintf(dir, sizeof(dir), "%s/%s", S.root, DIR[S.kind]);
+      snprintf(dir, sizeof(dir), "%s/%s", S.root, dir_of(S.kind));
       mkdir(dir, 0777);
       snprintf(path, sizeof(path), "%s/%s.%s", dir,
                S.kind == K_CART ? S.cart_stem : S.stem, S.fmt[S.kind]);
@@ -678,12 +694,21 @@ int ss_pump(char *msg, size_t cap, int *got)
                for (i = 0; i < 2 && T[k][i] && !S.url[k][0]; i++)
                   ss_pick_media(r.body, T[k][i], S.url[k], sizeof(S.url[k]),
                                 S.fmt[k], sizeof(S.fmt[k]));
-            /* the cartridge (or disc), in the region the file's name says */
-            if (!pick_media(r.body, "support-2D",
-                            cartart_ss_regions(cartart_region(S.cart_stem)),
-                            S.url[K_CART], sizeof(S.url[K_CART]),
-                            S.fmt[K_CART], sizeof(S.fmt[K_CART])))
-               cart_note(1);
+            /* the cartridge's (or disc's) sticker in the region the file's
+             * name says; a whole cartridge for a game with no sticker */
+            {
+               const char *const *reg =
+                  cartart_ss_regions(cartart_region(S.cart_stem));
+               S.sticker = pick_media(r.body, "support-texture", reg,
+                                      S.url[K_CART], sizeof(S.url[K_CART]),
+                                      S.fmt[K_CART], sizeof(S.fmt[K_CART]));
+               if (S.sticker)
+                  ss_limit_size(S.url[K_CART], sizeof(S.url[K_CART]));
+               else if (!pick_media(r.body, "support-2D", reg,
+                                    S.url[K_CART], sizeof(S.url[K_CART]),
+                                    S.fmt[K_CART], sizeof(S.fmt[K_CART])))
+                  cart_note(1);
+            }
             free(r.body);
             S.kind = -1;
             next_download();
@@ -731,9 +756,10 @@ int ss_pump(char *msg, size_t cap, int *got)
             S.got |= 1 << S.kind;
             if (S.kind == K_CART)
             {
-               snprintf(S.cart_file, sizeof(S.cart_file), "%s/carts/ss/%s.%s",
-                        S.root, S.cart_stem, S.fmt[K_CART]);
-               cart_note(0);
+               snprintf(S.cart_file, sizeof(S.cart_file), "%s/%s/%s.%s",
+                        S.root, dir_of(K_CART), S.cart_stem, S.fmt[K_CART]);
+               /* a whole cartridge: there was no sticker to ask for */
+               cart_note(!S.sticker);
             }
          }
          free(r.body);
