@@ -2,6 +2,7 @@
  * Copyright (c) 2026 VitAdhoc contributors */
 /* ra_http.c -- see ra_http.h. */
 #include "ra_http.h"
+#include <strings.h>
 
 #include <ctype.h>
 #include <stdio.h>
@@ -552,6 +553,158 @@ static void hash_file(void)
 
 /* ---- the thread ------------------------------------------------------------- */
 
+/* ---- https:// through the app's own TLS (nethttps/, Mbed TLS) --------------- */
+
+/* ScreenScraper's server refuses the handshake of the console's library
+ * (SCE_HTTPS_ERROR_HANDSHAKE, no certificate fault), so its requests go
+ * through np_https, which speaks TLS 1.2 and 1.3. */
+#if defined(__vita__) || defined(RA_HTTP_NP_HOST)
+#define RA_HTTP_NP 1
+#include "nethttps/np_https.h"
+#ifndef RA_HTTP_NP_HOST
+#define RA_HTTP_NP_HOST "screenscraper.fr"
+#endif
+
+/* RA_HTTP_NP_HOST itself or a name under it */
+static int np_wanted(const char *url)
+{
+   const char *h;
+   size_t n, want = strlen(RA_HTTP_NP_HOST);
+   if (strncmp(url, "https://", 8))
+      return 0;
+   h = url + 8;
+   n = strcspn(h, "/:?#");
+   if (n < want || strncasecmp(h + n - want, RA_HTTP_NP_HOST, want))
+      return 0;
+   return n == want || h[n - want - 1] == '.';
+}
+
+/* the reason, short enough for the log; nothing of the url (it has logins) */
+static void np_why(const NpHttpsResult *r, char *why, size_t cap)
+{
+   const char *issuer = r->error == NP_HTTPS_E_CERT
+                           ? strstr(r->cert_detail, "issuer") : NULL;
+   if (issuer)
+      snprintf(why, cap, "np CERT 0x%x %s", (unsigned)r->cert_flags, issuer);
+   else
+      snprintf(why, cap, "np %s at %s tls %d sys %d",
+               np_https_error_name(r->error), np_https_stage_name(r->stage),
+               r->tls_code, r->sys_code);
+}
+
+static void http_np(void)
+{
+   char url[NP_HTTPS_MAX_URL + 1], why[96];
+   NpHttpsRequest rq;
+   NpHttpsResult r;
+   NpHttpsError err = NP_HTTPS_OK;
+   NpHttpsHandle h = 0;
+   int hops, waits;
+
+   if (snprintf(url, sizeof(url), "%s", H.url) >= (int)sizeof(url))
+   {
+      fail(-1, "url too long");
+      return;
+   }
+   for (hops = 0; hops < 4; hops++)
+   {
+      memset(&rq, 0, sizeof(rq));
+      rq.url = url;
+      if (H.post)
+      {
+         rq.body = H.post;
+         rq.body_len = strlen(H.post);
+         rq.content_type = H.type ? H.type
+                                  : "application/x-www-form-urlencoded";
+      }
+      rq.connect_timeout_ms = 15000;
+      rq.io_timeout_ms = 20000;
+      rq.total_timeout_ms = H.dl ? NP_HTTPS_MAX_FILE_TIMEOUT_MS : 60000;
+      rq.max_response = RA_HTTP_MAX_BODY;
+      rq.keep_alive = 1;
+      rq.file_path = H.dl;
+      rq.max_file = RA_HTTP_MAX_FILE;
+      /* its few slots are shared with the update check and online play */
+      for (waits = 0; waits < 200 && !A_LOAD(H.quit); waits++)
+      {
+         h = np_https_start(&rq, &err);
+         if (h || err != NP_HTTPS_E_BUSY)
+            break;
+         plat_thread_sleep_us(50000);
+      }
+      if (!h)
+      {
+         snprintf(why, sizeof(why), "np start %s", np_https_error_name(err));
+         fail(RA_HTTP_RETRY, why);
+         return;
+      }
+      for (;;)
+      {
+         int done = np_https_poll(h, &r);
+         if (done == 1)
+            break;
+         if (done < 0 || A_LOAD(H.quit))
+         {
+            np_https_release(h);
+            fail(RA_HTTP_RETRY, "stopped");
+            return;
+         }
+         plat_thread_sleep_us(20000);
+      }
+      if (r.error != NP_HTTPS_E_REDIRECT || !r.location)
+         break;
+      /* followed on the same service only: the url carries the logins */
+      if (r.location[0] == '/' && r.location[1] != '/')
+      {
+         char base[NP_HTTPS_MAX_URL + 1];
+         snprintf(base, sizeof(base), "%.*s", (int)(8 + strcspn(url + 8, "/?#")),
+                  url);
+         if (snprintf(url, sizeof(url), "%s%s", base, r.location) >=
+             (int)sizeof(url))
+            break;
+      }
+      else if (!np_wanted(r.location) ||
+               snprintf(url, sizeof(url), "%s", r.location) >= (int)sizeof(url))
+         break;
+      np_https_release(h);
+      h = 0;
+   }
+   if (!h)
+   {
+      fail(-1, "too many redirects");
+      return;
+   }
+   /* an answer with another status is still the server's answer */
+   if (r.error == NP_HTTPS_OK || r.error == NP_HTTPS_E_HTTP_STATUS)
+   {
+      size_t cap = 0;
+      if (H.dl && r.error == NP_HTTPS_OK)
+      {
+         H.res.len = r.bytes_received;
+         H.res.status = r.http_status;
+         snprintf(H.res.note, sizeof(H.res.note), "file %u bytes",
+                  (unsigned)r.bytes_received);
+      }
+      else if (body_room(&cap, r.body_len))
+         fail(RA_HTTP_RETRY, "too big");
+      else
+      {
+         memcpy(H.res.body, r.body, r.body_len);
+         H.res.body[r.body_len] = '\0';
+         H.res.len = r.body_len;
+         H.res.status = r.http_status;
+         snprintf(H.res.note, sizeof(H.res.note), "np https");
+      }
+   }
+   else
+   {
+      np_why(&r, why, sizeof(why));
+      fail(RA_HTTP_RETRY, why);
+   }
+   np_https_release(h);
+}
+#endif
+
 static void serve(void)
 {
    H.res.body = NULL;
@@ -565,6 +718,10 @@ static void serve(void)
       fail(RA_HTTP_RETRY, "offline");
    else if (!strncmp(H.url, "http://", 7))
       http_plain();
+#ifdef RA_HTTP_NP
+   else if (np_wanted(H.url))
+      http_np();
+#endif
    else if (!strncmp(H.url, "https://", 8))
    {
 #ifdef __vita__

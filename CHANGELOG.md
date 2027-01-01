@@ -7,6 +7,7 @@
 - Home: a game's description sits in a window at the lower right, the name is no longer repeated
   beside the focused tile and no longer runs over it, and the console's name is alone on its pill.
 - Cartridge view: the sticker from ScreenScraper goes on the shell; box art is no longer used on cartridges.
+- **Fixed**: ScreenScraper answered "No connection" on the console: its requests now use the app's own TLS.
 - The ScreenScraper chooser (TRIANGLE) has rounded corners and is translated.
   Not yet confirmed on hardware.
 - **Settings have tabs and drop-down lists.** Each section (Display, Gameplay, This game, Controls, Library,
