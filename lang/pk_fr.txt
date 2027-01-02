@@ -63,7 +63,7 @@ link.the_link_is_fine	La liaison est bonne.
 link.the_link_was_cancelled	La liaison a été annulée.
 link.the_other_vita_ended_the_link	L'autre Vita a terminé la liaison.
 link.the_other_vita_plays_a_different	L'autre Vita joue à un autre jeu.
-link.the_other_vita_runs_a_different	L'autre Vita utilise une autre version de VitAdhoc.
+link.the_other_vita_runs_a_different	L'autre Vita utilise une autre version de Retro Adhoc.
 link.the_other_vita_s_game_did	Le jeu de l'autre Vita ne correspondait pas.
 link.the_two_games_fell_out_of	Les deux jeux se sont désynchronisés. La liaison s'est terminée sans rien sauvegarder.
 link.there_was_not_enough_memory_to	Mémoire insuffisante pour démarrer la liaison.
@@ -120,7 +120,7 @@ md.region	Région
 md.sega_cd_bios_missing	Jeu Sega CD : mets ton propre BIOS Sega CD (par exemple us_scd1_9210.bin, eu_mcd1_9210.bin ou jp_mcd1_9112.bin) dans ux0:data/RetroAdhoc/bios ou à côté du jeu
 md.sega_cd_bios_missing_notice	Un jeu Sega CD a besoin de son BIOS : mets-le dans ux0:data/RetroAdhoc/bios
 md.sega_cd_load_failed	%s. Sega CD : vérifie l'image disque (.cue avec ses fichiers .bin, .chd ou .iso). BIOS trouvé : %s.
-md.start_sega_games_from_vitadhoc	Lance les jeux Sega depuis VitAdhoc.
+md.start_sega_games_from_vitadhoc	Lance les jeux Sega depuis Retro Adhoc.
 md.that_code_is_already_in_the	Ce code est déjà dans la liste
 md.that_code_points_at_an_address	Ce code vise une adresse que ce jeu n'a pas
 md.that_is_not_a_cheat_code	Ce n'est pas un code. Utilise XXXX-XXXX (Game Genie) ou AAAAAA:VVVV (Pro Action Replay)
@@ -194,7 +194,7 @@ menu.enhanced_3x	Amélioré 3x
 menu.enhanced_4x	Amélioré 4x
 menu.every_button_stick_and_turbo_setting	Tous les réglages de boutons, sticks et turbo reviennent par défaut.
 menu.exit	Sortir
-menu.exit_help	Fermer VitAdhoc
+menu.exit_help	Fermer Retro Adhoc
 menu.fast_forward	Avance rapide
 menu.fast_forward_and_sound_while_it	Avance rapide et son pendant son activation.
 menu.ff_button	Bouton AR
@@ -250,7 +250,7 @@ menu.mmpx_2x	MMPX 2x
 menu.mmpx_at_twice_its_size_crisp	MMPX à deux fois la taille : pixel art net, léger pour la Vita.
 menu.modal.cheat_delete_body	Le code est retiré de la liste. Impossible d'annuler.
 menu.modal.cheat_delete_body_named	« %s » est retiré de la liste. Impossible d'annuler.
-menu.modal.exit_title	Fermer VitAdhoc ?
+menu.modal.exit_title	Fermer Retro Adhoc ?
 menu.modal.exit_title_named	%s ?
 menu.most_counters_are_1_byte_try	Les compteurs font souvent 1 octet. Essaie 2 octets pour argent et scores. « Toute adresse » regarde aussi des endroits impairs. Utilisé à la prochaine nouvelle recherche.
 menu.most_counters_are_1_byte_try_2	Les compteurs font souvent 1 octet. Essaie 2 octets pour argent et scores, 4 pour les grands nombres. Utilisé à la prochaine nouvelle recherche.
@@ -446,7 +446,7 @@ player.not_enough_memory	Mémoire insuffisante.
 player.pal_games_speed	Vitesse jeux PAL
 player.patch_failed_notice	Le patch n'a pas pu être appliqué : %s
 player.quick_response	Réponse rapide
-player.returning_to_vitadhoc	Retour à VitAdhoc...
+player.returning_to_vitadhoc	Retour à Retro Adhoc...
 player.rewind_length	Durée du retour
 player.save_failed_retry	Sauvegarde impossible : %s. L'ancienne est conservée ; nouvel essai.
 player.shows_what_you_press_one_frame	Montre tes appuis une image plus tôt : l'image suivante est calculée d'avance. Le jeu tourne pareil. Auto l'utilise tant que le jeu laisse du temps.
@@ -531,7 +531,7 @@ snes.look_eased_to_keep_full_speed	Rendu adouci pour garder la pleine vitesse
 snes.multitap	Multitap
 snes.pixel_perfect_only_the_console_s	Pixel parfait seulement : les pixels légèrement larges de la console (8:7), ou carrés.
 snes.pixel_shape	Forme des pixels
-snes.start_snes_games_from_vitadhoc	Lance les jeux SNES depuis VitAdhoc.
+snes.start_snes_games_from_vitadhoc	Lance les jeux SNES depuis Retro Adhoc.
 snes.that_code_points_at_address_0	Ce code vise l'adresse 0, qui ne peut pas être modifiée
 snes.that_is_not_a_cheat_code	Ce n'est pas un code. Utilise XXXX-XXXX (Game Genie), AAAAAAVV (Pro Action Replay) ou AAAAAA=VV
 snes.the_snes_core_could_not_start	Le cœur SNES n'a pas pu démarrer.

@@ -55,9 +55,9 @@
 #define UI_VITA_HOME_ASYNC 1
 
 #define HM_X        44
-#define HM_TEX      208          /* a tile's texture edge                    */
+#define HM_TEX      ML_TILE_EDGE /* a tile's texture edge                    */
 #define HM_TILES    16           /* tiles kept                               */
-#define HM_TITLE_Y  (g_pcfg.ui_carts ? 312 : 300)
+#define HM_TITLE_Y  312
 /* (a PSP button no pad of the Vita sends: a tap on the description) */
 #define BROWSER_READ_BUTTON (1u << 2)
 #define HM_BTN_Y    448
@@ -384,6 +384,8 @@ typedef struct
    uint64_t retry_us;
    unsigned art_epoch; /* hm_art_epoch when the picture was made           */
    unsigned char blank, wanted; /* cartridge tiles: menu_load_result        */
+   vs_img *halo;       /* its outline blurred (hm_halo_make), or NULL      */
+   uint32_t tone;      /* the picture's colour, for the glow               */
 } hm_tile;
 /* whether the tiles held were made as cartridges */
 static int g_hm_carts_made = -1;
@@ -445,6 +447,161 @@ static int hm_scratch(void)
    return g_hm_buf && g_hm_sq ? 0 : -1;
 }
 
+/* ---- the selected game's halo ------------------------------------------- */
+
+/* A tile's outline, blurred: HM_HALO_N texels, the tile in the middle with
+ * HM_HALO_P around it.  White with the coverage as alpha, so one picture is
+ * the soft shadow (tinted black) and the glow (tinted with the tile's own
+ * colour), and it follows a cartridge's outline as it does a square cover. */
+#define HM_HALO_N 64
+#define HM_HALO_P 12
+
+static vs_img *g_hm_halo_card;      /* a card with no picture: a rounded box */
+
+static void hm_halo_blur(unsigned char *a)
+{
+   static unsigned char b[HM_HALO_N * HM_HALO_N];
+   int pass, x, y, k;
+   for (pass = 0; pass < 6; pass++)
+   {
+      /* rows, then columns, in turn: three passes of each */
+      int step = pass & 1 ? HM_HALO_N : 1, line = pass & 1 ? 1 : HM_HALO_N;
+      memcpy(b, a, sizeof(b));
+      for (y = 0; y < HM_HALO_N; y++)
+         for (x = 0; x < HM_HALO_N; x++)
+         {
+            unsigned sum = 0;
+            for (k = -3; k <= 3; k++)
+               if (x + k >= 0 && x + k < HM_HALO_N)
+                  sum += b[y * line + (x + k) * step];
+            a[y * line + x * step] = (unsigned char)(sum / 7);
+         }
+   }
+}
+
+static vs_img *hm_halo_img(unsigned char *a, vs_img *im)
+{
+   static uint32_t px[HM_HALO_N * HM_HALO_N];
+   int i;
+   hm_halo_blur(a);
+   for (i = 0; i < HM_HALO_N * HM_HALO_N; i++)
+      px[i] = 0x00FFFFFFu | ((uint32_t)a[i] << 24);
+   if (!im)
+      im = vs_img_new(HM_HALO_N, HM_HALO_N);
+   if (im)
+      vs_img_set(im, px, HM_HALO_N);
+   return im;
+}
+
+/* From a tile's pixels (RGBA, w x h). */
+static void hm_halo_make(hm_tile *t, const uint32_t *pix, int w, int h)
+{
+   static unsigned char a[HM_HALO_N * HM_HALO_N];
+   const int in = HM_HALO_N - 2 * HM_HALO_P;
+   uint64_t sr = 0, sg = 0, sb = 0, sw = 0;
+   int x, y;
+   if (w < in || h < in)
+      return;
+   memset(a, 0, sizeof(a));
+   for (y = 0; y < in; y++)
+      for (x = 0; x < in; x++)
+      {
+         uint32_t c = pix[(y * h / in + h / (2 * in)) * w +
+                          x * w / in + w / (2 * in)];
+         unsigned r = c & 255, g = (c >> 8) & 255, b = (c >> 16) & 255;
+         unsigned al = c >> 24, hi, lo, weight;
+         hi = r > g ? (r > b ? r : b) : (g > b ? g : b);
+         lo = r < g ? (r < b ? r : b) : (g < b ? g : b);
+         a[(y + HM_HALO_P) * HM_HALO_N + x + HM_HALO_P] = (unsigned char)al;
+         /* coloured texels count for more than black, white and grey */
+         weight = al > 128 ? 8 + (hi - lo) : 0;
+         sr += (uint64_t)r * weight; sg += (uint64_t)g * weight;
+         sb += (uint64_t)b * weight; sw += weight;
+      }
+   if (sw)
+   {
+      unsigned r = (unsigned)(sr / sw), g = (unsigned)(sg / sw),
+               b = (unsigned)(sb / sw);
+      unsigned hi = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      if (hi < 1) hi = 1;
+      /* as bright as it goes, its hue kept */
+      r = r * 255 / hi; g = g * 255 / hi; b = b * 255 / hi;
+      t->tone = (b << 16) | (g << 8) | r;
+   }
+   else
+      t->tone = 0x00FFFFFFu;
+   if (t->halo && !vs_img_writable(t->halo))
+   {
+      vs_img_free(t->halo);
+      t->halo = NULL;
+   }
+   t->halo = hm_halo_img(a, t->halo);
+}
+
+static vs_img *hm_halo_card(void)
+{
+   static unsigned char a[HM_HALO_N * HM_HALO_N];
+   const int in = HM_HALO_N - 2 * HM_HALO_P;
+   int x, y;
+   if (g_hm_halo_card)
+      return g_hm_halo_card;
+   memset(a, 0, sizeof(a));
+   for (y = 0; y < in; y++)
+      for (x = 0; x < in; x++)
+         a[(y + HM_HALO_P) * HM_HALO_N + x + HM_HALO_P] = 255;
+   g_hm_halo_card = hm_halo_img(a, NULL);
+   return g_hm_halo_card;
+}
+
+static void hm_tile_drop(hm_tile *t)
+{
+   if (t->img)
+      vs_img_free(t->img);
+   if (t->halo)
+      vs_img_free(t->halo);
+   memset(t, 0, sizeof(*t));
+   t->rom = -1;
+}
+
+/* The selected game's mark, drawn under its tile (the frame: over it). */
+static void hm_select_under(const hm_tile *t, float x, float y, float fade)
+{
+   vs_img *halo = t->state == 1 && t->img && t->halo ? t->halo : NULL;
+   float k = t->s / (float)(HM_HALO_N - 2 * HM_HALO_P);
+   float m = HM_HALO_P * k, d = HM_HALO_N * k;
+   uint32_t a = (uint32_t)fade;
+   if (g_pcfg.ui_select == PCFG_SELECT_FRAME)
+   {
+      /* (the glow would fill the see-through corners of a cartridge) */
+      if (!g_pcfg.ui_carts)
+         vs_shadow(x - 6, y - 6, t->s + 12, t->s + 12, 22, 16,
+                   VS_HEX(0xFFFFFF, 54));
+      return;
+   }
+   if (g_pcfg.ui_select == PCFG_SELECT_OFF)
+      return;
+   if (!halo)
+      halo = hm_halo_card();
+   if (!halo)
+      return;
+   if (g_pcfg.ui_select == PCFG_SELECT_SHADOW)
+   {
+      /* lifted off the page: the shadow falls down and a little wide */
+      vs_img_draw(halo, x - m, y - m + 16, d, d, VS_HEX(0x000000, a), 1);
+      vs_img_draw(halo, x - m, y - m + 8, d, d,
+                  VS_HEX(0x000000, (a * 190) / 255), 1);
+   }
+   else
+   {
+      uint32_t tone = (t->state == 1 && t->halo ? t->tone
+                       : 0x00FFFFFFu) & 0x00FFFFFFu;
+      float g = d * 0.07f;
+      vs_img_draw(halo, x - m - g, y - m - g, d + 2 * g, d + 2 * g,
+                  tone | (a << 24), 1);
+      vs_img_draw(halo, x - m, y - m, d, d, tone | (a << 24), 1);
+   }
+}
+
 static hm_tile *hm_tile_find(int rom)
 {
    int i, oldest = 0;
@@ -463,6 +620,8 @@ static hm_tile *hm_tile_find(int rom)
    }
    if (g_hm_tile[oldest].img)
       hm_tile_pool_put(g_hm_tile[oldest].img);
+   if (g_hm_tile[oldest].halo)
+      vs_img_free(g_hm_tile[oldest].halo);
    memset(&g_hm_tile[oldest], 0, sizeof(g_hm_tile[oldest]));
    g_hm_tile[oldest].rom = rom;
    g_hm_tile[oldest].x = -1.0f;
@@ -497,7 +656,7 @@ static int hm_thumb_tile(hm_tile *t)
    free(th);
    hm_square(big, tw, tht, g_hm_sq, HM_TEX);
    free(big);
-   hm_round(g_hm_sq, HM_TEX, 26);
+   hm_round(g_hm_sq, HM_TEX, 29);
    t->img = vs_img_new(HM_TEX, HM_TEX);
    if (!t->img)
       return 0;
@@ -538,7 +697,7 @@ static void hm_tile_load(const char *rom_dir, hm_tile *t)
    }
    if (t->state == 1)
    {
-      hm_round(g_hm_sq, HM_TEX, 26);
+      hm_round(g_hm_sq, HM_TEX, 29);
       t->img = vs_img_new(HM_TEX, HM_TEX);
       if (t->img)
          vs_img_set(t->img, g_hm_sq, HM_TEX);
@@ -1745,12 +1904,8 @@ static void hm_row(const char *rom_dir, int cur, int n, float dy, int idle)
          int a = k < 0 ? 110 : 255;
          if (x > VS_W)
             break;
-         /* (the glow would fill the see-through corners of a cartridge) */
-         if (k == 0 && !g_pcfg.ui_carts)
-         {
-            vs_shadow(x - 6, y - 6, t->s + 12, t->s + 12, 22, 16,
-                      VS_HEX(0xFFFFFF, 54));
-         }
+         if (k == 0)
+            hm_select_under(t, x, y, g_hm_label_a);
          if (t->state == 1 && t->img)
          {
             /* a cartridge's picture carries its own shadow */
@@ -1769,7 +1924,7 @@ static void hm_row(const char *rom_dir, int cur, int n, float dy, int idle)
             vs_icon(VS_I_STAR, x + t->s - 16, y + 16, 16,
                     VS_ALPHA(hm_tint(g_pcfg.console, 255), 255));
          }
-         if (k == 0)
+         if (k == 0 && g_pcfg.ui_select == PCFG_SELECT_FRAME)
             vs_rrect_line(x - 6, y - 6, t->s + 12, t->s + 12, 22, 3,
                           HC_TEXT);
          /* the tile: a tap selects it, the focused one plays */
@@ -1950,7 +2105,7 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
     * stay where they were. */
    has_sub = names_subtitle(rom, sub, sizeof(sub));
    if (has_sub)
-      y -= g_pcfg.ui_carts ? 6 : 14;
+      y -= 6;
    hm_title(HM_X, y, right - HM_X, rom, title, VS_HEX(0xF5F7FC, la));
    UI_TCH_BTN(PSP_CTRL_CROSS, HM_X / 2, (int)(y / 2), 300, 34);
    if (has_sub)
@@ -2424,6 +2579,7 @@ static void hm_adopt_image(int rom, menu_load_result *r)
          }
          if (im)
          {
+            hm_halo_make(t, (const uint32_t *)r->pixels, (int)r->w, (int)r->h);
             t->state = 1;
             t->blank = r->job.cart && r->cart_blank;
             t->wanted = r->job.cart && r->cart_wanted;
@@ -2539,10 +2695,7 @@ static void hm_load_pump(const char *rom_dir, int cur, int n, int n_scan, int id
       /* the look changed in Settings: no tile of the other kind stays */
       for (int i = 0; i < HM_TILES; i++)
       {
-         if (g_hm_tile[i].img)
-            vs_img_free(g_hm_tile[i].img);
-         memset(&g_hm_tile[i], 0, sizeof(g_hm_tile[i]));
-         g_hm_tile[i].rom = -1;
+         hm_tile_drop(&g_hm_tile[i]);
       }
       g_hm_carts_made = g_pcfg.ui_carts;
       g_hm_art_all = g_hm_art_any = 1;
@@ -3125,10 +3278,7 @@ static void home_free(void)
    g_hm_load_active = 0; g_hm_load_left = g_hm_load_dirty = 0;
    for (i = 0; i < HM_TILES; i++)
    {
-      if (g_hm_tile[i].img)
-         vs_img_free(g_hm_tile[i].img);
-      memset(&g_hm_tile[i], 0, sizeof(g_hm_tile[i]));
-      g_hm_tile[i].rom = -1;
+      hm_tile_drop(&g_hm_tile[i]);
    }
    hm_tile_pool_clear();
    hm_still_spare_drop();

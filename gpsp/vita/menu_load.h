@@ -15,7 +15,7 @@
 #define ML_META_SLOTS 8
 #define ML_IMAGE_SLOTS 2
 #define ML_SLOTS (ML_META_SLOTS + ML_IMAGE_SLOTS)
-#define ML_TILE_EDGE 160
+#define ML_TILE_EDGE 232
 #define ML_IMAGE_MAX_W 960
 #define ML_IMAGE_MAX_H 544
 

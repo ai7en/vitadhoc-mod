@@ -38,7 +38,7 @@ app.the_zip_file_could_not_be	Не удалось открыть zip-файл.
 app.this_folder	этой папки
 app.too_large	слишком большой
 app.unpacking_game	Распаковка игры
-app.vitadhoc_is_out_get_it_with	Вышел Retro Adhoc %s: CBOC Vita Installer или GitHub
+app.vitadhoc_is_out_get_it_with	Вышел Retro Adhoc %s: скачайте с GitHub
 app.vitadhoc_is_up_to_date	У вас последняя версия Retro Adhoc
 app.was_not_found	Не найдено: %.180s
 browse.also_looked_in	Искали и в %s
@@ -1005,6 +1005,7 @@ settings.help.same_wi_fi_or_phone_hotspot	Общий Wi-Fi или точка д�
 settings.help.screens_with_no_more_to_show	Экраны, которым нечего добавить, растягиваются до краёв.
 settings.help.screens_with_no_more_to_show_2	Экраны, которым нечего добавить, плавно гаснут по бокам.
 settings.help.screens_with_no_more_to_show_3	Экраны, которым нечего добавить, остаются с чёрными полосами.
+settings.help.selection	Как главный экран отмечает выбранную игру.
 settings.help.set_by_image_quality_choosing_one	Задано «Качеством картинки». Выбор переключит его на «Авто».
 settings.help.shot_with_the_buttons_set_in	Снимок — кнопками из «Назначения кнопок».
 settings.help.shows_each_button_stick_and_touch	Показывает каждую кнопку, стик и сенсор при нажатии и их действие.
@@ -1106,6 +1107,7 @@ settings.screen_overlay	Рамка экрана
 settings.screen_size	Размер картинки
 settings.screenshot_button_combo	Кнопки скриншота
 settings.screenshot_folder	Папка скриншотов
+settings.selection	Выделение игры
 settings.session_overlay	Значок связи
 settings.sgb_border	Рамка SGB
 settings.shaders	Шейдеры
@@ -1152,6 +1154,7 @@ settings.value.game_title	Название игры
 settings.value.gb_gbc_only	лишь GB / GBC
 settings.value.gb_only	только GB
 settings.value.gba_link_cable_only	только кабель GBA
+settings.value.glow	Свечение
 settings.value.gpu_crt	CRT
 settings.value.gpu_crt_soft	CRT мягкий
 settings.value.gpu_lcd	LCD
@@ -1196,6 +1199,7 @@ settings.value.only_roms	только roms/
 settings.value.plain_sav	Обычный .sav
 settings.value.reversed	Обратное
 settings.value.scan_now	сканировать
+settings.value.selection_frame	Рамка
 settings.value.set	Задан
 settings.value.settings	Настройки
 settings.value.shelf	Полка
@@ -1204,6 +1208,7 @@ settings.value.sign_in	войти
 settings.value.signing_in	вход...
 settings.value.smooth_50_hz	Плавные 50 Гц
 settings.value.soft_edge	Мягкий край
+settings.value.soft_shadow	Мягкая тень
 settings.value.standard	Обычное
 settings.value.the_one_on	тот, что на %s
 settings.value.this_game	Эта игра

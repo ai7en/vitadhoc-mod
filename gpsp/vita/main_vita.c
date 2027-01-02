@@ -294,7 +294,7 @@ static struct
                                * smooth hand-over's drawing thread     */
    int      draw_prio;
    /* Last: the initializer below is positional, and "" is its default. */
-   char     shot_dir[200];    /* screenshots = ux0:pictures/VitAdhoc: where
+   char     shot_dir[200];    /* screenshots = ux0:pictures/RetroAdhoc: where
                                  * screenshots go (empty: screenshots/) */
    char     ra_host[128];     /* ra_host = http://host[:port]: another
                                * RetroAchievements server (the twin's

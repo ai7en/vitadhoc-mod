@@ -649,7 +649,7 @@ static int mf_square(const uint32_t *src, int sw, int sh, uint32_t *dst)
 }
 static void mf_round(uint32_t *px)
 {
-   int edge = ML_TILE_EDGE, r = 20, x, y, c;
+   int edge = ML_TILE_EDGE, r = 29, x, y, c;
    for (c = 0; c < 4; c++) for (y = 0; y < r; y++) for (x = 0; x < r; x++)
    {
       int sx, sy, hits = 0;
@@ -735,8 +735,22 @@ static int mf_image(const char *path, int raw, int shot, int tile,
    mf_free(pixels);
    return rc;
 }
+/* cache/covers/<stem>.own: the player chose this game's cover. */
+static int mf_own_cover(const menu_load_job *job)
+{
+   char p[ML_PATH];
+   FILE *f;
+   int n = snprintf(p, sizeof(p), "%s/cache/covers/%s.own", job->root,
+                    job->stem);
+   if (n < 0 || (size_t)n >= sizeof(p) || !(f = fopen(p, "rb")))
+      return 0;
+   fclose(f);
+   return 1;
+}
+
 static int mf_art(const menu_load_job *job, unsigned kind, menu_load_result *out)
 {
+   int thumb_late = 0;
    static const char *ext[] = { "v565", "png", "jpg", "jpeg", "bmp", "565", "vh565" };
    char path[ML_PATH];
    /* failure: a candidate may load later (I/O, memory); invalid: one can
@@ -775,10 +789,19 @@ static int mf_art(const menu_load_job *job, unsigned kind, menu_load_result *out
                       job->stem) < (int)sizeof(was) && !pix_absent(was))
             sidecar_move_file(was, path, &mig);
       }
-      rc = mf_image(path, 1, 0, 1, 0, out);
-      if (rc == ML_OK || rc == ML_CANCELLED) return rc;
-      if (rc == ML_ERROR) failure = 1;
-      if (rc == ML_INVALID) invalid = 1;
+      /* The thumbnail is ART_THUMB_W wide, smaller than a box-art tile: the
+       * picture itself is read first, and the thumbnail only when there is
+       * none.  The player's own cover is the exception: its thumbnail shows
+       * it whole, where the picture would be cropped to the middle. */
+      if (g_mode != MF_SQUARE || mf_own_cover(job))
+      {
+         rc = mf_image(path, 1, 0, 1, 0, out);
+         if (rc == ML_OK || rc == ML_CANCELLED) return rc;
+         if (rc == ML_ERROR) failure = 1;
+         if (rc == ML_INVALID) invalid = 1;
+      }
+      else
+         thumb_late = 1;
    }
    for (i = 0; i < (tile ? 7u : 6u); i++)
    {
@@ -799,6 +822,16 @@ static int mf_art(const menu_load_job *job, unsigned kind, menu_load_result *out
       if (n < 0 || (size_t)n >= sizeof(path)) return ML_ERROR;
       rc = mf_image(path, i == 0 || i >= 5, 0, tile, 0, out);
       if (rc == ML_OK && !tile) out->source = ML_SOURCE_HERO;
+      if (rc == ML_OK || rc == ML_CANCELLED) return rc;
+      if (rc == ML_ERROR) failure = 1;
+      if (rc == ML_INVALID) invalid = 1;
+   }
+   if (thumb_late)
+   {
+      n = snprintf(path, sizeof(path), "%s/" SIDECAR_THUMB_DIR "/%s.t2.565",
+                   job->root, job->stem);
+      if (n < 0 || (size_t)n >= sizeof(path)) return ML_ERROR;
+      rc = mf_image(path, 1, 0, 1, 0, out);
       if (rc == ML_OK || rc == ML_CANCELLED) return rc;
       if (rc == ML_ERROR) failure = 1;
       if (rc == ML_INVALID) invalid = 1;

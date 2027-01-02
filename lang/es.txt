@@ -1,5 +1,5 @@
 # context: snprintf in main_vita.c, update_say
-app.a_newer_vitadhoc_is_out	Hay una versión nueva de VitAdhoc
+app.a_newer_vitadhoc_is_out	Hay una versión nueva de Retro Adhoc
 # context: main_vita.c, patch_prepare
 app.a_path_too_long	una ruta demasiado larga
 # context: snprintf in main_vita.c, save_import
@@ -77,9 +77,9 @@ app.too_large	demasiado grande
 # context: ui_loading_update in main_vita.c, zip_unpack
 app.unpacking_game	Descomprimiendo juego
 # context: snprintf in update_check.c, upd_notice_text
-app.vitadhoc_is_out_get_it_with	Ya está VitAdhoc %s: consíguelo con CBOC Vita Installer o en GitHub
+app.vitadhoc_is_out_get_it_with	Ya está Retro Adhoc %s: consíguelo en GitHub
 # context: snprintf in main_vita.c, update_say
-app.vitadhoc_is_up_to_date	VitAdhoc está al día
+app.vitadhoc_is_up_to_date	Retro Adhoc está al día
 # context: snprintf in main_vita.c, rom_from_launch
 app.was_not_found	No se encontró %.180s.
 # context: snprintf in ui_vita_browser.h, vita_extra_note
@@ -927,7 +927,7 @@ menu.cheats_2	Trucos: %s
 # context: snprintf in ui_vita_menu.h, cc_says
 menu.cheats_are_off_while_linked	Los trucos están desactivados mientras hay conexión
 # context: snprintf in ui_vita_menu.h, cc_says
-menu.close_vitadhoc	Cerrar VitAdhoc
+menu.close_vitadhoc	Cerrar Retro Adhoc
 # context: ui_vita_menu.h
 menu.exit	Salir
 # context: ui_vita_menu.h
@@ -1043,7 +1043,7 @@ online.ask_your_friend_to_host_again	Pídele a tu amigo que cree la partida otra
 # context: ui_vita_online.h, online_host_page
 online.asking_for_a_code	Pidiendo un código...
 # context: ui_vita_online.h, ui_online_fail_text
-online.both_run_the_same_vitadhoc_but	Ambos usan el mismo VitAdhoc, pero la configuración de Game Boy Advance es distinta.
+online.both_run_the_same_vitadhoc_but	Ambos usan el mismo Retro Adhoc, pero la configuración de Game Boy Advance es distinta.
 # context: ui_vita_online.h, ui_online_fail_text
 online.check_this_vita_s_internet_connection	Revisa la conexión a internet de esta Vita e inténtalo de nuevo.
 # context: ui_vita_online.h, online_host_page
@@ -1107,7 +1107,7 @@ online.the_online_service_could_not_be	No se pudo contactar con el servicio en l
 # context: ui_vita_online.h, ui_online_fail_text
 online.the_online_service_must_be_updated	Hay que actualizar el servicio en línea. Por ahora usa Mismo Wi-Fi.
 # context: ui_vita_online.h, ui_online_fail_text
-online.this_version_of_vitadhoc_is_too	Esta versión de VitAdhoc es demasiado antigua para jugar en línea.
+online.this_version_of_vitadhoc_is_too	Esta versión de Retro Adhoc es demasiado antigua para jugar en línea.
 # context: ui_vita_online.h, ui_online_fail_text
 online.this_vita_s_date_is_wrong	La fecha de esta Vita es incorrecta.
 # context: ui_vita_online.h, ui_online_fail_text
@@ -1137,9 +1137,9 @@ online.your_friend	tu amigo
 # context: ui_vita_online.h, ui_online_fail_text
 online.your_friend_closed_the_room	Tu amigo cerró la sala.
 # context: snprintf in ui_vita_online.h, ui_online_fail_text
-online.your_friend_has_a_newer_vitadhoc	Tu amigo tiene un VitAdhoc más reciente (%s).
+online.your_friend_has_a_newer_vitadhoc	Tu amigo tiene un Retro Adhoc más reciente (%s).
 # context: snprintf in ui_vita_online.h, ui_online_fail_text
-online.your_friend_has_an_older_vitadhoc	Tu amigo tiene un VitAdhoc más antiguo (%s).
+online.your_friend_has_an_older_vitadhoc	Tu amigo tiene un Retro Adhoc más antiguo (%s).
 # context: vid_text_center in ui_vita_online.h, online_host_page
 online.your_friend_is_joining	Tu amigo se está uniendo...
 # context: ui_vita_online.h, ui_online_fail_text
@@ -1453,7 +1453,7 @@ play.restart_the_game_to_link	reinicia el juego para conectar
 # context: vw_row in ui_vita_play.h, screen_play_page
 play.rooms_on_this_wi_fi	salas en este Wi-Fi
 # context: JOIN_NO in ui_vita_play.h, join_decide
-play.runs_a_different_version_of_vitadhoc	%s usa otra versión de VitAdhoc.
+play.runs_a_different_version_of_vitadhoc	%s usa otra versión de Retro Adhoc.
 # context: vw_row in ui_vita_play.h, screen_local
 play.same_game_only	solo el mismo juego
 # context: ui_vita_play.h, screen_help
@@ -1543,7 +1543,7 @@ play.the_other_chooses_play_together_join	El otro elige Jugar juntos > Unirse a 
 # context: ui_vita_play.h, ui_link_fail_text
 play.the_other_player_s_game_did	El juego del otro jugador no llegó.
 # context: ui_vita_play.h, ui_link_fail_text
-play.the_other_vita_runs_a_different	La otra Vita usa otra versión de VitAdhoc.
+play.the_other_vita_runs_a_different	La otra Vita usa otra versión de Retro Adhoc.
 # context: ui_vita_play.h, ui_link_fail_text
 play.the_port_may_be_in_use	Puede que el puerto esté en uso. Inténtalo en un momento.
 # context: snprintf in ui_vita_play.h, screen_join
@@ -1989,6 +1989,7 @@ settings.help.screens_with_no_more_to_show	Las pantallas sin más que mostrar se
 settings.help.screens_with_no_more_to_show_2	Las pantallas sin más que mostrar se difuminan en los lados.
 # context: ui_psp.c, set_help
 settings.help.screens_with_no_more_to_show_3	Las pantallas sin más que mostrar mantienen bandas negras.
+settings.help.selection	Cómo marca la pantalla de inicio el juego elegido.
 # context: ui_psp.c, set_help
 settings.help.set_by_image_quality_choosing_one	Lo fija Calidad de imagen. Elegir uno lo pasa a Auto.
 # context: ui_psp.c, set_help
@@ -2100,10 +2101,10 @@ settings.help.x_add_a_folder_ux0_roms	{x}: añadir carpeta (ux0:ROMS/GBA), o ele
 # context: ui_psp.c, set_help
 settings.help.x_check_now_off_no_check	{x}: buscar ya. No: sin buscar salvo que lo pidas.
 # context: ui_psp.c, set_help
-settings.help.x_check_now_once_a_day	{x}: buscar ya. Una vez al día consulta si hay un VitAdhoc nuevo.
+settings.help.x_check_now_once_a_day	{x}: buscar ya. Una vez al día consulta si hay un Retro Adhoc nuevo.
 # context: ui_psp.c, set_help
 settings.help.x_download_and_install_the_new	X descarga e instala la nueva versión y la app se reinicia. Se conservan partidas y ajustes.
-settings.help.x_type_a_folder_ux0_pictures	{x}: escribe una carpeta (ux0:pictures/VitAdhoc). Vacío: screenshots/.
+settings.help.x_type_a_folder_ux0_pictures	{x}: escribe una carpeta (ux0:pictures/Retro Adhoc). Vacío: screenshots/.
 # context: help line of Overlay when it is on; overlays/ is a folder name
 settings.help.your_picture_from_overlays_over_the	Tu imagen de overlays/ sobre el juego (gba.png, gb.png, gbc.png o su nombre).
 # context: ui_psp.c, set_help
@@ -2189,6 +2190,7 @@ settings.screen_size	Tamaño de pantalla
 settings.screenshot_button_combo	Combinación de captura
 # context: ui_psp.c, ff_step_now
 settings.screenshot_folder	Carpeta de capturas
+settings.selection	Juego seleccionado
 # context: ui_psp.c, ff_step_now
 settings.session_overlay	Marco de sesión
 # context: ui_psp.c, ff_step_now
@@ -2277,6 +2279,7 @@ settings.value.gb_gbc_only	solo GB / GBC
 settings.value.gb_only	solo GB
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.gba_link_cable_only	solo Cable Link GBA
+settings.value.glow	Resplandor
 # context: added with Retro Adhoc
 settings.value.gpu_crt	CRT
 # context: set_rows in ui_psp.c
@@ -2363,6 +2366,7 @@ settings.value.plain_sav	.sav simple
 settings.value.reversed	Invertido
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.scan_now	buscar ahora
+settings.value.selection_frame	Marco
 # context: value of Level (motion controls): a level was set by hand
 settings.value.set	Fijado
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2378,6 +2382,7 @@ settings.value.signing_in	iniciando...
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.smooth_50_hz	50 Hz suave
 settings.value.soft_edge	Borde suave
+settings.value.soft_shadow	Sombra suave
 # context: Game Boy core value: the usual core (fast, link play, Camera)
 settings.value.standard	Estándar
 # context: snprintf in ui_psp.c, screen_settings_page
@@ -2642,7 +2647,7 @@ share.tri_console	{tri} consola
 # context: sh_notice in ui_share.inc, shj_connect_notice
 share.try_again_when_it_has_left	Inténtalo de nuevo cuando se haya ido.
 # context: snprintf in ui_share.inc, shj_connect_notice
-share.update_vitadhoc_on_both_vitas_theirs	Actualiza VitAdhoc en ambas Vitas (la suya: %.24s).
+share.update_vitadhoc_on_both_vitas_theirs	Actualiza Retro Adhoc en ambas Vitas (la suya: %.24s).
 # context: snprintf in ui_share.inc, sh_online_wait
 share.waiting_for_your_friend	Esperando a tu amigo...  %d:%02d
 # context: ui_share.inc, sh_net_error
@@ -2728,7 +2733,7 @@ snes.room_ms	Sala %d  -  %d ms
 # context: ui_vita_snes.h, s2_frame
 snes.rooms_on_this_wi_fi	salas en este Wi-Fi
 # context: snprintf in ui_vita_snes.h, s2_frame
-snes.runs_a_different_version_of_vitadhoc	%s usa otra versión de VitAdhoc.
+snes.runs_a_different_version_of_vitadhoc	%s usa otra versión de Retro Adhoc.
 # context: ui_vita_snes.h, s2_frame
 snes.same_wi_fi	Mismo Wi-Fi
 # context: snprintf in ui_vita_snes.h, s2_frame
@@ -3158,7 +3163,7 @@ ui.each_of_the_four_has_its	Cada uno de los cuatro tiene su botón, frecuencia y
 # context: snprintf in ui_psp.c, screen_controls
 ui.every_control_is_back_to_its	Todos los controles vuelven a sus valores originales
 # context: ui_psp.c, screen_menu
-ui.exit_vitadhoc	Salir de VitAdhoc
+ui.exit_vitadhoc	Salir de Retro Adhoc
 # context: ui_psp.c, ov_stamp
 ui.feb	feb
 # context: ui_text_open in ui_psp.c, ui_browser

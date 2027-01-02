@@ -63,7 +63,7 @@ link.the_link_is_fine	联机状态良好。
 link.the_link_was_cancelled	联机已取消。
 link.the_other_vita_ended_the_link	另一台 Vita 结束了联机。
 link.the_other_vita_plays_a_different	另一台 Vita 玩的是另一个游戏。
-link.the_other_vita_runs_a_different	另一台 Vita 运行的 VitAdhoc 版本不同。
+link.the_other_vita_runs_a_different	另一台 Vita 运行的 Retro Adhoc 版本不同。
 link.the_other_vita_s_game_did	另一台 Vita 的游戏不匹配。
 link.the_two_games_fell_out_of	两边的游戏不同步了。联机已结束，未保存任何内容。
 link.there_was_not_enough_memory_to	内存不足，无法开始联机。
@@ -120,7 +120,7 @@ md.region	地区
 md.sega_cd_bios_missing	Sega CD 游戏：请把你自己的 Sega CD BIOS（例如 us_scd1_9210.bin、eu_mcd1_9210.bin 或 jp_mcd1_9112.bin）放到 ux0:data/RetroAdhoc/bios 或游戏旁边
 md.sega_cd_bios_missing_notice	Sega CD 游戏需要 BIOS：请放到 ux0:data/RetroAdhoc/bios
 md.sega_cd_load_failed	%s。Sega CD：请检查光盘镜像（.cue 及其 .bin 文件、.chd 或 .iso）。找到的 BIOS：%s。
-md.start_sega_games_from_vitadhoc	请从 VitAdhoc 启动 Sega 游戏。
+md.start_sega_games_from_vitadhoc	请从 Retro Adhoc 启动 Sega 游戏。
 md.that_code_is_already_in_the	该代码已在列表中
 md.that_code_points_at_an_address	该代码指向的地址在此游戏中不存在
 md.that_is_not_a_cheat_code	这不是金手指代码。请使用 XXXX-XXXX（Game Genie）或 AAAAAA:VVVV（Pro Action Replay）
@@ -194,7 +194,7 @@ menu.enhanced_3x	增强 3x
 menu.enhanced_4x	增强 4x
 menu.every_button_stick_and_turbo_setting	所有按键、摇杆和连发设置都会恢复默认。
 menu.exit	退出
-menu.exit_help	关闭 VitAdhoc
+menu.exit_help	关闭 Retro Adhoc
 menu.fast_forward	快进
 menu.fast_forward_and_sound_while_it	快进运行时的声音。
 menu.ff_button	快进键
@@ -250,7 +250,7 @@ menu.mmpx_2x	MMPX 2x
 menu.mmpx_at_twice_its_size_crisp	MMPX 放大两倍：清晰的像素画，对 Vita 负担轻。
 menu.modal.cheat_delete_body	该金手指将从列表中移除，且无法撤销。
 menu.modal.cheat_delete_body_named	“%s”将从列表中移除，且无法撤销。
-menu.modal.exit_title	关闭 VitAdhoc？
+menu.modal.exit_title	关闭 Retro Adhoc？
 menu.modal.exit_title_named	%s？
 menu.most_counters_are_1_byte_try	多数计数器为 1 字节。金钱和分数可试 2 字节。“任意地址”也会查看奇数位置。下次新搜索时生效。
 menu.most_counters_are_1_byte_try_2	多数计数器为 1 字节。金钱和分数可试 2 字节，大数字可试 4 字节。下次新搜索时生效。
@@ -446,7 +446,7 @@ player.not_enough_memory	内存不足。
 player.pal_games_speed	PAL 游戏速度
 player.patch_failed_notice	无法应用补丁：%s
 player.quick_response	快速响应
-player.returning_to_vitadhoc	正在返回 VitAdhoc...
+player.returning_to_vitadhoc	正在返回 Retro Adhoc...
 player.rewind_length	倒带时长
 player.save_failed_retry	无法保存游戏：%s。旧存档已保留；正在重试。
 player.shows_what_you_press_one_frame	让你的按键提前一帧显示：提前计算并显示下一帧。游戏本身运行不变。“自动”在游戏留有余裕时使用。
@@ -531,7 +531,7 @@ snes.look_eased_to_keep_full_speed	放宽画质以保持全速
 snes.multitap	Multitap
 snes.pixel_perfect_only_the_console_s	仅限“像素完美”：主机略宽的像素 (8:7)，或方形像素。
 snes.pixel_shape	像素形状
-snes.start_snes_games_from_vitadhoc	请从 VitAdhoc 启动 SNES 游戏。
+snes.start_snes_games_from_vitadhoc	请从 Retro Adhoc 启动 SNES 游戏。
 snes.that_code_points_at_address_0	该代码指向地址 0，无法修改
 snes.that_is_not_a_cheat_code	这不是金手指代码。请使用 XXXX-XXXX（Game Genie）、AAAAAAVV（Pro Action Replay）或 AAAAAA=VV
 snes.the_snes_core_could_not_start	SNES 核心无法启动。

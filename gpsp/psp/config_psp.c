@@ -350,6 +350,9 @@ void pcfg_load_doc(const char *ini_path, fe_ini_doc *doc)
    g_pcfg.ui_homebg   = (int)fe_ini_get_int(cfg_path, "ui_homebg", 0);
    if (g_pcfg.ui_homebg < 0 || g_pcfg.ui_homebg >= PCFG_HOMEBG_COUNT)
       g_pcfg.ui_homebg = PCFG_HOMEBG_EDGE;
+   g_pcfg.ui_select   = (int)fe_ini_get_int(cfg_path, "ui_select", 0);
+   if (g_pcfg.ui_select < 0 || g_pcfg.ui_select >= PCFG_SELECT_COUNT)
+      g_pcfg.ui_select = PCFG_SELECT_SHADOW;
    g_pcfg.previews    = (int)fe_ini_get_int(cfg_path, "previews", 1) ? 1 : 0;
    g_pcfg.full_speed  = (int)fe_ini_get_int(cfg_path, "full_speed", 1) ? 1 : 0;
    g_pcfg.lib_sort    = (int)fe_ini_get_int(cfg_path, "lib_sort", 0);
@@ -856,6 +859,7 @@ void pcfg_save(void)
    fe_ini_set_int(cfg_path, "ui_home", g_pcfg.ui_home);
    fe_ini_set_int(cfg_path, "ui_carts", g_pcfg.ui_carts);
    fe_ini_set_int(cfg_path, "ui_homebg", g_pcfg.ui_homebg);
+   fe_ini_set_int(cfg_path, "ui_select", g_pcfg.ui_select);
    fe_ini_set_int(cfg_path, "previews", g_pcfg.previews);
    fe_ini_set_int(cfg_path, "full_speed", g_pcfg.full_speed);
    {

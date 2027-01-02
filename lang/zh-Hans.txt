@@ -1,4 +1,4 @@
-app.a_newer_vitadhoc_is_out	有新版 VitAdhoc 了
+app.a_newer_vitadhoc_is_out	有新版 Retro Adhoc 了
 app.a_path_too_long	路径过长
 app.a_save_was_found_but_could	找到了存档，但无法复制
 app.a_tap_opens_the_menu	轻触可打开菜单
@@ -37,8 +37,8 @@ app.the_zip_file_could_not_be	无法打开 zip 文件。
 app.this_folder	此文件夹
 app.too_large	文件过大
 app.unpacking_game	正在解压游戏
-app.vitadhoc_is_out_get_it_with	VitAdhoc %s 已发布：请用 CBOC Vita Installer 或从 GitHub 获取
-app.vitadhoc_is_up_to_date	VitAdhoc 已是最新版本
+app.vitadhoc_is_out_get_it_with	Retro Adhoc %s 已发布：请从 GitHub 获取
+app.vitadhoc_is_up_to_date	Retro Adhoc 已是最新版本
 app.was_not_found	未找到 %.180s。
 browse.also_looked_in	还查找了 %s
 browse.also_looked_in_and_more	还查找了 %s 等另外 %d 处
@@ -466,7 +466,7 @@ menu.back_to_the_game	返回游戏
 menu.cheats	金手指
 menu.cheats_2	金手指：%s
 menu.cheats_are_off_while_linked	联机时金手指已关闭
-menu.close_vitadhoc	关闭 VitAdhoc
+menu.close_vitadhoc	关闭 Retro Adhoc
 menu.exit	退出
 menu.game_list	游戏列表
 menu.hosting	创建房间中
@@ -524,7 +524,7 @@ online.ask_them_to_host_again	请对方重新创建。
 online.ask_them_to_update_to_then	请对方更新到 %s，然后重新创建。
 online.ask_your_friend_to_host_again	请好友重新创建。
 online.asking_for_a_code	正在获取代码...
-online.both_run_the_same_vitadhoc_but	双方的 VitAdhoc 相同，但 Game Boy Advance 的设置不同。
+online.both_run_the_same_vitadhoc_but	双方的 Retro Adhoc 相同，但 Game Boy Advance 的设置不同。
 online.check_this_vita_s_internet_connection	请检查这台 Vita 的网络连接后重试。
 online.checking_your_connection	正在检查你的连接...
 online.codes_last_10_minutes_ask_your	代码有效期 10 分钟。请向好友索取新的代码。
@@ -556,7 +556,7 @@ online.that_code_is_wrong_or_has	代码有误或已过期。
 online.the_link_checks_it_when_it	联机开始时会进行检查。
 online.the_online_service_could_not_be	无法连接在线服务。
 online.the_online_service_must_be_updated	在线服务需要更新。目前请使用“同一 Wi-Fi”。
-online.this_version_of_vitadhoc_is_too	此版本的 VitAdhoc 太旧，无法在线游戏。
+online.this_version_of_vitadhoc_is_too	此版本的 Retro Adhoc 太旧，无法在线游戏。
 online.this_vita_s_date_is_wrong	这台 Vita 的日期不正确。
 online.too_many_tries_from_this_network	此网络的尝试次数过多。
 online.try_again_or_both_use_same	请重试，或双方都使用“同一 Wi-Fi”。
@@ -571,8 +571,8 @@ online.you_have_this_game_it_starts	你有这个游戏。会先启动，再加�
 online.your_copy_of_is_a_different	你的 %s 与好友的不是同一个文件。
 online.your_friend	你的好友
 online.your_friend_closed_the_room	你的好友关闭了房间。
-online.your_friend_has_a_newer_vitadhoc	你的好友使用较新的 VitAdhoc (%s)。
-online.your_friend_has_an_older_vitadhoc	你的好友使用较旧的 VitAdhoc (%s)。
+online.your_friend_has_a_newer_vitadhoc	你的好友使用较新的 Retro Adhoc (%s)。
+online.your_friend_has_an_older_vitadhoc	你的好友使用较旧的 Retro Adhoc (%s)。
 online.your_friend_is_joining	你的好友正在加入...
 online.your_friend_is_playing_a_different	你的好友在玩另一个游戏。
 online.your_friend_s_screen_shows_five	好友的屏幕上会显示五个字母和数字，不含 I、L、O、0、1。
@@ -729,7 +729,7 @@ play.quit_to_the_game_list_open	退出到游戏列表，重新打开游戏并先
 play.recent	最近
 play.restart_the_game_to_link	请重启游戏后联机
 play.rooms_on_this_wi_fi	此 Wi-Fi 上的房间
-play.runs_a_different_version_of_vitadhoc	%s 运行的 VitAdhoc 版本不同。
+play.runs_a_different_version_of_vitadhoc	%s 运行的 Retro Adhoc 版本不同。
 play.same_game_only	仅限同一游戏
 play.same_network_or_a_phone_s	同一网络或手机热点。房间会自动出现在列表中。最简单的方式。
 play.same_wi_fi	同一 Wi-Fi
@@ -774,7 +774,7 @@ play.the_host_closed_the_room	房主关闭了房间。
 play.the_link_ended_and_nothing_was	联机已结束，未保存任何内容。请重新联机再试。
 play.the_other_chooses_play_together_join	另一人选择“一起玩”>“加入游戏”，并在列表中选择房间。
 play.the_other_player_s_game_did	另一位玩家的游戏没有送达。
-play.the_other_vita_runs_a_different	另一台 Vita 运行的 VitAdhoc 版本不同。
+play.the_other_vita_runs_a_different	另一台 Vita 运行的 Retro Adhoc 版本不同。
 play.the_port_may_be_in_use	端口可能已被占用。请稍后重试。
 play.the_radio_is_busy_with_another	无线电正被另一个联机占用。
 play.the_radio_is_in_ad_hoc	%s：无线电正用于 Ad hoc。
@@ -1007,6 +1007,7 @@ settings.help.same_wi_fi_or_phone_hotspot	同一 Wi-Fi 或手机热点：房间�
 settings.help.screens_with_no_more_to_show	没有更多内容可显示的画面会拉伸到边缘。
 settings.help.screens_with_no_more_to_show_2	没有更多内容可显示的画面在两侧柔和渐隐。
 settings.help.screens_with_no_more_to_show_3	没有更多内容可显示的画面保留黑边。
+settings.help.selection	主屏幕如何突出当前选中的游戏。
 settings.help.set_by_image_quality_choosing_one	由“画质”决定。选择其中一项会切换为自动。
 settings.help.shot_with_the_buttons_set_in	用“按键映射”中设置的按键截图。
 settings.help.shows_each_button_stick_and_touch	按下时显示每个按键、摇杆和触摸板，以及它们的功能。
@@ -1062,9 +1063,9 @@ settings.help.x_a_picture_of_your_own	{x}：为列表中所选的游戏设置你
 settings.help.x_a_plain_sav_beside_the_game	X：在游戏旁放一个普通 .sav（mGBA、SameBoy 等）。
 settings.help.x_add_a_folder_ux0_roms	{x}：添加文件夹（ux0:ROMS/GBA），或选一个来移除。
 settings.help.x_check_now_off_no_check	{x}：立即检查。关：除非你要求，否则不检查。
-settings.help.x_check_now_once_a_day	{x}：立即检查。每天会询问一次 GitHub 是否有新版 VitAdhoc。
+settings.help.x_check_now_once_a_day	{x}：立即检查。每天会询问一次 GitHub 是否有新版 Retro Adhoc。
 settings.help.x_download_and_install_the_new	按 X 下载并安装新版本，然后应用会重新启动。存档和设置会保留。
-settings.help.x_type_a_folder_ux0_pictures	{x}：输入文件夹（ux0:pictures/VitAdhoc）。留空：screenshots/。
+settings.help.x_type_a_folder_ux0_pictures	{x}：输入文件夹（ux0:pictures/Retro Adhoc）。留空：screenshots/。
 settings.help.your_picture_from_overlays_over_the	将 overlays/ 中你的图片叠在游戏上（gba.png、gb.png、gbc.png 或游戏名）。
 settings.help.your_retroachievements_org_account	你的 retroachievements.org 账号。
 settings.help.zapper_touch_the_screen_to_aim	Zapper：触摸屏幕瞄准并射击。下次启动游戏时生效。
@@ -1108,6 +1109,7 @@ settings.screen_overlay	屏幕叠层
 settings.screen_size	屏幕大小
 settings.screenshot_button_combo	截图组合键
 settings.screenshot_folder	截图文件夹
+settings.selection	选中的游戏
 settings.session_overlay	联机叠层
 settings.sgb_border	SGB 边框
 settings.shaders	Shaders
@@ -1154,6 +1156,7 @@ settings.value.game_title	游戏标题
 settings.value.gb_gbc_only	仅 GB / GBC
 settings.value.gb_only	仅 GB
 settings.value.gba_link_cable_only	仅 GBA 连接线
+settings.value.glow	光晕
 settings.value.gpu_crt	CRT
 # context: set_rows in ui_psp.c
 settings.value.gpu_crt_soft	CRT 柔和
@@ -1201,6 +1204,7 @@ settings.value.only_roms	仅 roms/
 settings.value.plain_sav	普通 .sav
 settings.value.reversed	反向
 settings.value.scan_now	立即扫描
+settings.value.selection_frame	边框
 settings.value.set	已设定
 settings.value.settings	设置
 settings.value.shelf	书架
@@ -1209,6 +1213,7 @@ settings.value.sign_in	登录
 settings.value.signing_in	正在登录...
 settings.value.smooth_50_hz	平滑 50 Hz
 settings.value.soft_edge	柔和边缘
+settings.value.soft_shadow	柔和阴影
 settings.value.standard	标准
 settings.value.the_one_on	%s 上的那个
 settings.value.this_game	此游戏
@@ -1341,7 +1346,7 @@ share.took_state_one	%d 个即时存档
 share.tri_change_console	{tri} 更换主机
 share.tri_console	{tri} 主机
 share.try_again_when_it_has_left	等它离开后再试。
-share.update_vitadhoc_on_both_vitas_theirs	请在两台 Vita 上更新 VitAdhoc（对方：%.24s）。
+share.update_vitadhoc_on_both_vitas_theirs	请在两台 Vita 上更新 Retro Adhoc（对方：%.24s）。
 share.waiting_for_your_friend	正在等待你的好友...  %d:%02d
 share.wi_fi_is_off	Wi-Fi 已关闭。
 share.x_get	{x} 获取
@@ -1384,7 +1389,7 @@ snes.room	房间 %d
 snes.room_2	房间 %d  -  %s
 snes.room_ms	房间 %d  -  %d 毫秒
 snes.rooms_on_this_wi_fi	此 Wi-Fi 上的房间
-snes.runs_a_different_version_of_vitadhoc	%s 运行的 VitAdhoc 版本不同。
+snes.runs_a_different_version_of_vitadhoc	%s 运行的 Retro Adhoc 版本不同。
 snes.same_wi_fi	同一 Wi-Fi
 snes.searching	搜索中
 snes.that_player	那位玩家
@@ -1604,7 +1609,7 @@ ui.delete_slot	删除存档位 %d？
 ui.delete_slot_x_delete_o_keep	删除存档位 %d？      {x} 删除     {o} 保留
 ui.each_of_the_four_has_its	四个连发键各有自己的按键、频率和模式。
 ui.every_control_is_back_to_its	所有操作已恢复默认
-ui.exit_vitadhoc	退出 VitAdhoc
+ui.exit_vitadhoc	退出 Retro Adhoc
 ui.feb	2月
 ui.find_a_game	查找游戏
 ui.finding_games_found	正在查找游戏... 已找到 %d 个

@@ -1,4 +1,4 @@
-app.a_newer_vitadhoc_is_out	Une version plus récente de VitAdhoc est disponible
+app.a_newer_vitadhoc_is_out	Une version plus récente de Retro Adhoc est disponible
 app.a_path_too_long	un chemin trop long
 app.a_save_was_found_but_could	Une sauvegarde a été trouvée mais n'a pas pu être copiée
 app.a_tap_opens_the_menu	Un toucher ouvre le menu
@@ -37,8 +37,8 @@ app.the_zip_file_could_not_be	Le fichier zip n'a pas pu être ouvert.
 app.this_folder	ce dossier
 app.too_large	trop gros
 app.unpacking_game	Décompression du jeu
-app.vitadhoc_is_out_get_it_with	VitAdhoc %s est disponible : récupère-le avec CBOC Vita Installer ou sur GitHub
-app.vitadhoc_is_up_to_date	VitAdhoc est à jour
+app.vitadhoc_is_out_get_it_with	Retro Adhoc %s est disponible : récupère-le sur GitHub
+app.vitadhoc_is_up_to_date	Retro Adhoc est à jour
 app.was_not_found	%.180s est introuvable.
 browse.also_looked_in	Cherché aussi dans %s
 browse.also_looked_in_and_more	Cherché aussi dans %s et %d autres
@@ -466,7 +466,7 @@ menu.back_to_the_game	Retour au jeu
 menu.cheats	Codes de triche
 menu.cheats_2	Codes de triche : %s
 menu.cheats_are_off_while_linked	Les codes sont désactivés en liaison
-menu.close_vitadhoc	Fermer VitAdhoc
+menu.close_vitadhoc	Fermer Retro Adhoc
 menu.exit	Sortir
 menu.game_list	Liste des jeux
 menu.hosting	Hébergement
@@ -524,7 +524,7 @@ online.ask_them_to_host_again	Demande-lui d'héberger à nouveau.
 online.ask_them_to_update_to_then	Demande-lui de passer à %s, puis d'héberger à nouveau.
 online.ask_your_friend_to_host_again	Demande à ton ami d'héberger à nouveau.
 online.asking_for_a_code	Demande d'un code...
-online.both_run_the_same_vitadhoc_but	Vous avez la même version de VitAdhoc, mais la configuration Game Boy Advance diffère.
+online.both_run_the_same_vitadhoc_but	Vous avez la même version de Retro Adhoc, mais la configuration Game Boy Advance diffère.
 online.check_this_vita_s_internet_connection	Vérifie la connexion internet de cette Vita et réessaie.
 online.checking_your_connection	Vérification de ta connexion...
 online.codes_last_10_minutes_ask_your	Les codes durent 10 minutes. Demande-en un nouveau à ton ami.
@@ -556,7 +556,7 @@ online.that_code_is_wrong_or_has	Ce code est faux ou a expiré.
 online.the_link_checks_it_when_it	La liaison le vérifie au démarrage.
 online.the_online_service_could_not_be	Le service en ligne est injoignable.
 online.the_online_service_must_be_updated	Le service en ligne doit être mis à jour. Utilise Même Wi-Fi en attendant.
-online.this_version_of_vitadhoc_is_too	Cette version de VitAdhoc est trop ancienne pour le jeu en ligne.
+online.this_version_of_vitadhoc_is_too	Cette version de Retro Adhoc est trop ancienne pour le jeu en ligne.
 online.this_vita_s_date_is_wrong	La date de cette Vita est fausse.
 online.too_many_tries_from_this_network	Trop d'essais depuis ce réseau.
 online.try_again_or_both_use_same	Réessaie, ou utilisez tous les deux Même Wi-Fi.
@@ -571,8 +571,8 @@ online.you_have_this_game_it_starts	Tu as ce jeu. Il démarre, puis rejoint.
 online.your_copy_of_is_a_different	Ta copie de %s est un autre fichier que celle de ton ami.
 online.your_friend	ton ami
 online.your_friend_closed_the_room	Ton ami a fermé le salon.
-online.your_friend_has_a_newer_vitadhoc	Ton ami a un VitAdhoc plus récent (%s).
-online.your_friend_has_an_older_vitadhoc	Ton ami a un VitAdhoc plus ancien (%s).
+online.your_friend_has_a_newer_vitadhoc	Ton ami a un Retro Adhoc plus récent (%s).
+online.your_friend_has_an_older_vitadhoc	Ton ami a un Retro Adhoc plus ancien (%s).
 online.your_friend_is_joining	Ton ami arrive...
 online.your_friend_is_playing_a_different	Ton ami joue à un autre jeu.
 online.your_friend_s_screen_shows_five	L'écran de ton ami affiche cinq lettres et chiffres. Il n'y a ni I, L, O, 0 ni 1.
@@ -729,7 +729,7 @@ play.quit_to_the_game_list_open	Retourne à la liste des jeux, rouvre le jeu et 
 play.recent	RÉCENTS
 play.restart_the_game_to_link	relance le jeu pour relier
 play.rooms_on_this_wi_fi	salons sur ce Wi-Fi
-play.runs_a_different_version_of_vitadhoc	%s utilise une autre version de VitAdhoc.
+play.runs_a_different_version_of_vitadhoc	%s utilise une autre version de Retro Adhoc.
 play.same_game_only	même jeu seulement
 play.same_network_or_a_phone_s	Même réseau ou point d'accès d'un téléphone. Les salons apparaissent seuls dans la liste. Le plus simple.
 play.same_wi_fi	Même Wi-Fi
@@ -774,7 +774,7 @@ play.the_host_closed_the_room	L'hôte a fermé le salon.
 play.the_link_ended_and_nothing_was	La liaison s'est terminée sans rien sauvegarder. Relie à nouveau pour réessayer.
 play.the_other_chooses_play_together_join	L'autre choisit Jouer ensemble > Rejoindre une partie et sélectionne le salon dans la liste.
 play.the_other_player_s_game_did	Le jeu de l'autre joueur n'est pas arrivé.
-play.the_other_vita_runs_a_different	L'autre Vita utilise une autre version de VitAdhoc.
+play.the_other_vita_runs_a_different	L'autre Vita utilise une autre version de Retro Adhoc.
 play.the_port_may_be_in_use	Le port est peut-être utilisé. Réessaie dans un instant.
 play.the_radio_is_busy_with_another	La radio est occupée par une autre liaison.
 play.the_radio_is_in_ad_hoc	%s : la radio est en usage ad hoc.
@@ -1007,6 +1007,7 @@ settings.help.same_wi_fi_or_phone_hotspot	Même Wi-Fi ou point d'accès : les sa
 settings.help.screens_with_no_more_to_show	Les écrans sans rien de plus à montrer sont étirés jusqu'aux bords.
 settings.help.screens_with_no_more_to_show_2	Les écrans sans rien de plus à montrer s'estompent sur les côtés.
 settings.help.screens_with_no_more_to_show_3	Les écrans sans rien de plus à montrer gardent des bandes noires.
+settings.help.selection	Comment l’accueil met en valeur le jeu choisi.
 settings.help.set_by_image_quality_choosing_one	Défini par Qualité d'image. En choisir un passe en Auto.
 settings.help.shot_with_the_buttons_set_in	Capture avec les boutons définis dans Assignation boutons.
 settings.help.shows_each_button_stick_and_touch	Montre chaque bouton, stick et zone tactile à l'appui, et sa fonction.
@@ -1064,7 +1065,7 @@ settings.help.x_add_a_folder_ux0_roms	{x} : ajoute un dossier (ux0:ROMS/GBA), ou
 settings.help.x_check_now_off_no_check	{x} : chercher maintenant. Non : pas de recherche sauf demande.
 settings.help.x_check_now_once_a_day	{x} : chercher. Une fois par jour, vérifie sur GitHub si une nouvelle version existe.
 settings.help.x_download_and_install_the_new	X télécharge et installe la nouvelle version, puis l'app redémarre. Sauvegardes et réglages conservés.
-settings.help.x_type_a_folder_ux0_pictures	{x} : un dossier (ux0:pictures/VitAdhoc). Vide : screenshots/.
+settings.help.x_type_a_folder_ux0_pictures	{x} : un dossier (ux0:pictures/Retro Adhoc). Vide : screenshots/.
 settings.help.your_picture_from_overlays_over_the	Ton image de overlays/ sur le jeu (gba.png, gb.png, gbc.png ou son nom).
 settings.help.your_retroachievements_org_account	Ton compte retroachievements.org.
 settings.help.zapper_touch_the_screen_to_aim	Zapper : touche l'écran pour viser et tirer. Au prochain lancement.
@@ -1108,6 +1109,7 @@ settings.screen_overlay	Cadre d'écran
 settings.screen_size	Taille de l'écran
 settings.screenshot_button_combo	Combo de capture
 settings.screenshot_folder	Dossier des captures
+settings.selection	Jeu sélectionné
 settings.session_overlay	Infos de session
 settings.sgb_border	Bordure SGB
 settings.shaders	Shaders
@@ -1154,6 +1156,7 @@ settings.value.game_title	Titre du jeu
 settings.value.gb_gbc_only	GB / GBC seul.
 settings.value.gb_only	GB seulement
 settings.value.gba_link_cable_only	Câble GBA seul.
+settings.value.glow	Halo
 settings.value.gpu_crt	CRT
 # context: set_rows in ui_psp.c
 settings.value.gpu_crt_soft	CRT doux
@@ -1201,6 +1204,7 @@ settings.value.only_roms	roms/ seul.
 settings.value.plain_sav	.sav simple
 settings.value.reversed	Inversé
 settings.value.scan_now	analyser
+settings.value.selection_frame	Cadre
 settings.value.set	Réglé
 settings.value.settings	Paramètres
 settings.value.shelf	Étagère
@@ -1209,6 +1213,7 @@ settings.value.sign_in	se connecter
 settings.value.signing_in	connexion...
 settings.value.smooth_50_hz	50 Hz lissé
 settings.value.soft_edge	Bord fondu
+settings.value.soft_shadow	Ombre douce
 settings.value.standard	Standard
 settings.value.the_one_on	celui de %s
 settings.value.this_game	Ce jeu
@@ -1341,7 +1346,7 @@ share.took_state_one	%d état
 share.tri_change_console	{tri} changer de console
 share.tri_console	{tri} console
 share.try_again_when_it_has_left	Réessaie quand il sera parti.
-share.update_vitadhoc_on_both_vitas_theirs	Mets VitAdhoc à jour sur les deux Vita (la sienne : %.24s).
+share.update_vitadhoc_on_both_vitas_theirs	Mets Retro Adhoc à jour sur les deux Vita (la sienne : %.24s).
 share.waiting_for_your_friend	En attente de ton ami...  %d:%02d
 share.wi_fi_is_off	Le Wi-Fi est désactivé.
 share.x_get	{x} prendre
@@ -1384,7 +1389,7 @@ snes.room	Salon %d
 snes.room_2	Salon %d  -  %s
 snes.room_ms	Salon %d  -  %d ms
 snes.rooms_on_this_wi_fi	salons sur ce Wi-Fi
-snes.runs_a_different_version_of_vitadhoc	%s utilise une autre version de VitAdhoc.
+snes.runs_a_different_version_of_vitadhoc	%s utilise une autre version de Retro Adhoc.
 snes.same_wi_fi	Même Wi-Fi
 snes.searching	RECHERCHE
 snes.that_player	Ce joueur
@@ -1604,7 +1609,7 @@ ui.delete_slot	Supprimer l'emplacement %d ?
 ui.delete_slot_x_delete_o_keep	Supprimer l'emplacement %d ?      {x} supprimer     {o} garder
 ui.each_of_the_four_has_its	Chacun des quatre a son bouton, sa cadence et son mode.
 ui.every_control_is_back_to_its	Toutes les commandes sont revenues par défaut
-ui.exit_vitadhoc	Quitter VitAdhoc
+ui.exit_vitadhoc	Quitter Retro Adhoc
 ui.feb	Fév
 ui.find_a_game	Chercher un jeu
 ui.finding_games_found	Recherche de jeux... %d trouvés

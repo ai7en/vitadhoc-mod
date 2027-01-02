@@ -77,7 +77,7 @@ app.too_large	too large
 # context: ui_loading_update in main_vita.c, zip_unpack
 app.unpacking_game	Unpacking game
 # context: snprintf in update_check.c, upd_notice_text
-app.vitadhoc_is_out_get_it_with	Retro Adhoc %s is out: get it with the CBOC Vita Installer or from GitHub
+app.vitadhoc_is_out_get_it_with	Retro Adhoc %s is out: get it from GitHub
 # context: snprintf in main_vita.c, update_say
 app.vitadhoc_is_up_to_date	Retro Adhoc is up to date
 # context: snprintf in main_vita.c, rom_from_launch
@@ -1996,6 +1996,7 @@ settings.help.screens_with_no_more_to_show	Screens with no more to show are stre
 settings.help.screens_with_no_more_to_show_2	Screens with no more to show fade out softly at the sides.
 # context: ui_psp.c, set_help
 settings.help.screens_with_no_more_to_show_3	Screens with no more to show keep black bars.
+settings.help.selection	How the home screen marks the game you are on.
 # context: ui_psp.c, set_help
 settings.help.set_by_image_quality_choosing_one	Set by Image quality. Choosing one switches it to Auto.
 # context: ui_psp.c, set_help
@@ -2196,6 +2197,7 @@ settings.screen_size	Screen size
 settings.screenshot_button_combo	Screenshot button combo
 # context: ui_psp.c, ff_step_now
 settings.screenshot_folder	Screenshot folder
+settings.selection	Selected game
 # context: ui_psp.c, ff_step_now
 settings.session_overlay	Session overlay
 # context: ui_psp.c, ff_step_now
@@ -2286,6 +2288,7 @@ settings.value.gb_gbc_only	GB / GBC only
 settings.value.gb_only	GB only
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.gba_link_cable_only	GBA Link Cable only
+settings.value.glow	Glow
 # context: set_item in ui_psp.c
 settings.value.gpu_crt	CRT
 # context: set_rows in ui_psp.c
@@ -2373,6 +2376,7 @@ settings.value.plain_sav	Plain .sav
 settings.value.reversed	Reversed
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.scan_now	scan now
+settings.value.selection_frame	Frame
 # context: value of Level (motion controls): a level was set by hand
 settings.value.set	Set
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2388,6 +2392,7 @@ settings.value.signing_in	signing in...
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.smooth_50_hz	Smooth 50 Hz
 settings.value.soft_edge	Soft edge
+settings.value.soft_shadow	Soft shadow
 # context: Game Boy core value: the usual core (fast, link play, Camera)
 settings.value.standard	Standard
 # context: snprintf in ui_psp.c, screen_settings_page

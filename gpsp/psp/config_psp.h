@@ -175,6 +175,8 @@ typedef struct
    int  ui_carts;
    /* what Home draws behind the games: PCFG_HOMEBG_ */
    int  ui_homebg;
+   /* how Home marks the selected game: PCFG_SELECT_ */
+   int  ui_select;
    /* The home screen's previews (vita/clip_vita.h): 1 = the last ten
     * seconds of a game are kept when it is left, and play when the row
     * rests on it (default); 0 = nothing is recorded, the still shows. */
@@ -767,6 +769,8 @@ int pcfg_ghost_modes(int console);
  * right edge, over the whole screen, out of focus, or none. */
 enum { PCFG_HOMEBG_EDGE, PCFG_HOMEBG_FULL, PCFG_HOMEBG_BLUR, PCFG_HOMEBG_OFF,
        PCFG_HOMEBG_COUNT };
+enum { PCFG_SELECT_SHADOW, PCFG_SELECT_GLOW, PCFG_SELECT_FRAME,
+       PCFG_SELECT_OFF, PCFG_SELECT_COUNT };
 
 /* The first four values are what old config files hold; 4X and MMPX are
  * 1.4's hand-set choices (Auto never overrides them): xBRZ at four times,

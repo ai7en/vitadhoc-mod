@@ -1,4 +1,4 @@
-app.a_newer_vitadhoc_is_out	新しいVitAdhocがあります
+app.a_newer_vitadhoc_is_out	新しいRetro Adhocがあります
 app.a_path_too_long	パスが長すぎます
 app.a_save_was_found_but_could	セーブデータは見つかりましたが、コピーできませんでした
 app.a_tap_opens_the_menu	タップでメニューを開く
@@ -37,8 +37,8 @@ app.the_zip_file_could_not_be	zipファイルを開けませんでした。
 app.this_folder	このフォルダー
 app.too_large	大きすぎます
 app.unpacking_game	ゲームを展開中
-app.vitadhoc_is_out_get_it_with	VitAdhoc %sが公開されました。CBOC Vita InstallerまたはGitHubで入手できます
-app.vitadhoc_is_up_to_date	VitAdhocは最新です
+app.vitadhoc_is_out_get_it_with	Retro Adhoc %sが公開されました。GitHubで入手できます
+app.vitadhoc_is_up_to_date	Retro Adhocは最新です
 app.was_not_found	%.180sが見つかりませんでした。
 browse.also_looked_in	%sも探しました
 browse.also_looked_in_and_more	%sほか%d件も探しました
@@ -466,7 +466,7 @@ menu.back_to_the_game	ゲームに戻る
 menu.cheats	チート
 menu.cheats_2	チート: %s
 menu.cheats_are_off_while_linked	通信中はチートは使えません
-menu.close_vitadhoc	VitAdhocを閉じる
+menu.close_vitadhoc	Retro Adhocを閉じる
 menu.exit	終了
 menu.game_list	ゲーム一覧
 menu.hosting	ホスト中
@@ -524,7 +524,7 @@ online.ask_them_to_host_again	もう一度ホストしてもらってくださ�
 online.ask_them_to_update_to_then	%sに更新してから、もう一度ホストしてもらってください。
 online.ask_your_friend_to_host_again	フレンドにもう一度ホストしてもらってください。
 online.asking_for_a_code	コードを取得中...
-online.both_run_the_same_vitadhoc_but	VitAdhocは同じですが、Game Boy Advanceの設定が異なります。
+online.both_run_the_same_vitadhoc_but	Retro Adhocは同じですが、Game Boy Advanceの設定が異なります。
 online.check_this_vita_s_internet_connection	このVitaのインターネット接続を確認して、もう一度お試しください。
 online.checking_your_connection	接続を確認中...
 online.codes_last_10_minutes_ask_your	コードの有効期限は10分です。フレンドに新しいコードをもらってください。
@@ -556,7 +556,7 @@ online.that_code_is_wrong_or_has	コードが間違っているか、期限切�
 online.the_link_checks_it_when_it	通信の開始時に確認されます。
 online.the_online_service_could_not_be	オンラインサービスに接続できませんでした。
 online.the_online_service_must_be_updated	オンラインサービスの更新が必要です。今は「同じWi-Fi」を使ってください。
-online.this_version_of_vitadhoc_is_too	このバージョンのVitAdhocはオンラインプレイには古すぎます。
+online.this_version_of_vitadhoc_is_too	このバージョンのRetro Adhocはオンラインプレイには古すぎます。
 online.this_vita_s_date_is_wrong	このVitaの日付が正しくありません。
 online.too_many_tries_from_this_network	このネットワークからの試行回数が多すぎます。
 online.try_again_or_both_use_same	もう一度試すか、2人とも「同じWi-Fi」を使ってください。
@@ -571,8 +571,8 @@ online.you_have_this_game_it_starts	このゲームを持っています。起�
 online.your_copy_of_is_a_different	お持ちの%sはフレンドのものと別のファイルです。
 online.your_friend	フレンド
 online.your_friend_closed_the_room	フレンドがルームを閉じました。
-online.your_friend_has_a_newer_vitadhoc	フレンドのVitAdhocの方が新しいです (%s)。
-online.your_friend_has_an_older_vitadhoc	フレンドのVitAdhocの方が古いです (%s)。
+online.your_friend_has_a_newer_vitadhoc	フレンドのRetro Adhocの方が新しいです (%s)。
+online.your_friend_has_an_older_vitadhoc	フレンドのRetro Adhocの方が古いです (%s)。
 online.your_friend_is_joining	フレンドが参加中です...
 online.your_friend_is_playing_a_different	フレンドは別のゲームを遊んでいます。
 online.your_friend_s_screen_shows_five	フレンドの画面に英数字5文字が出ます。I、L、O、0、1は使われません。
@@ -729,7 +729,7 @@ play.quit_to_the_game_list_open	ゲーム一覧に戻り、ゲームを開き直
 play.recent	最近
 play.restart_the_game_to_link	ゲームを再起動して通信
 play.rooms_on_this_wi_fi	このWi-Fiのルーム
-play.runs_a_different_version_of_vitadhoc	%sは別のバージョンのVitAdhocです。
+play.runs_a_different_version_of_vitadhoc	%sは別のバージョンのRetro Adhocです。
 play.same_game_only	同じゲームのみ
 play.same_network_or_a_phone_s	同じネットワークかスマートフォンのホットスポット。ルームは自動で一覧に出ます。いちばん簡単です。
 play.same_wi_fi	同じWi-Fi
@@ -774,7 +774,7 @@ play.the_host_closed_the_room	ホストがルームを閉じました。
 play.the_link_ended_and_nothing_was	通信が終了し、何も保存されませんでした。もう一度通信してください。
 play.the_other_chooses_play_together_join	もう1人が「一緒に遊ぶ」>「ゲームに参加」を選び、一覧からルームを選びます。
 play.the_other_player_s_game_did	相手のゲームが届きませんでした。
-play.the_other_vita_runs_a_different	相手のVitaは別のバージョンのVitAdhocです。
+play.the_other_vita_runs_a_different	相手のVitaは別のバージョンのRetro Adhocです。
 play.the_port_may_be_in_use	ポートが使用中かもしれません。しばらくしてからもう一度お試しください。
 play.the_radio_is_busy_with_another	無線が別の通信で使われています。
 play.the_radio_is_in_ad_hoc	%s: 無線がアドホックで使われています。
@@ -1007,6 +1007,7 @@ settings.help.same_wi_fi_or_phone_hotspot	同じWi-Fiかスマホのホットス
 settings.help.screens_with_no_more_to_show	表示するものがない画面は端まで引き伸ばします。
 settings.help.screens_with_no_more_to_show_2	表示するものがない画面は両端をフェードアウトします。
 settings.help.screens_with_no_more_to_show_3	表示するものがない画面は黒帯のままにします。
+settings.help.selection	ホーム画面で選択中のゲームを目立たせる方法。
 settings.help.set_by_image_quality_choosing_one	画質で決まります。ここで選ぶと自動に切り替わります。
 settings.help.shot_with_the_buttons_set_in	ボタン割り当てで設定したボタンで撮影します。
 settings.help.shows_each_button_stick_and_touch	ボタン、スティック、タッチの入力状態と役割を表示します。
@@ -1064,7 +1065,7 @@ settings.help.x_add_a_folder_ux0_roms	{x}: フォルダー (ux0:ROMS/GBA) を追
 settings.help.x_check_now_off_no_check	{x}: 今すぐ確認。オフ: 頼まない限り確認しません。
 settings.help.x_check_now_once_a_day	{x}: 今すぐ確認。1日1回GitHubで新版を確認します。
 settings.help.x_download_and_install_the_new	Xで新しいバージョンをダウンロードしてインストールし、アプリが再起動します。セーブと設定は残ります。
-settings.help.x_type_a_folder_ux0_pictures	{x}: 保存先 (例 ux0:pictures/VitAdhoc)。空欄: screenshots/
+settings.help.x_type_a_folder_ux0_pictures	{x}: 保存先 (例 ux0:pictures/Retro Adhoc)。空欄: screenshots/
 settings.help.your_picture_from_overlays_over_the	overlays/の画像をゲームに重ねます (gba.png、gb.png、gbc.png、またはゲーム名)。
 settings.help.your_retroachievements_org_account	retroachievements.orgのアカウント。
 settings.help.zapper_touch_the_screen_to_aim	Zapper: 画面をタッチして狙い、撃ちます。次回の起動から。
@@ -1108,6 +1109,7 @@ settings.screen_overlay	画面オーバーレイ
 settings.screen_size	画面サイズ
 settings.screenshot_button_combo	スクリーンショットのボタン
 settings.screenshot_folder	スクリーンショットの保存先
+settings.selection	選択中のゲーム
 settings.session_overlay	通信中の表示
 settings.sgb_border	SGBの枠
 settings.shaders	Shaders
@@ -1154,6 +1156,7 @@ settings.value.game_title	ゲームタイトル
 settings.value.gb_gbc_only	GB / GBCのみ
 settings.value.gb_only	GBのみ
 settings.value.gba_link_cable_only	GBA通信ケーブルのみ
+settings.value.glow	光彩
 settings.value.gpu_crt	CRT
 # context: set_rows in ui_psp.c
 settings.value.gpu_crt_soft	CRT ソフト
@@ -1201,6 +1204,7 @@ settings.value.only_roms	roms/のみ
 settings.value.plain_sav	普通の.sav
 settings.value.reversed	反転
 settings.value.scan_now	今すぐスキャン
+settings.value.selection_frame	枠
 settings.value.set	設定済み
 settings.value.settings	設定
 settings.value.shelf	シェルフ
@@ -1209,6 +1213,7 @@ settings.value.sign_in	サインイン
 settings.value.signing_in	サインイン中...
 settings.value.smooth_50_hz	なめらか50 Hz
 settings.value.soft_edge	ぼかし端
+settings.value.soft_shadow	やわらかい影
 settings.value.standard	標準
 settings.value.the_one_on	%sのもの
 settings.value.this_game	このゲーム
@@ -1341,7 +1346,7 @@ share.took_state_one	ステート%d件
 share.tri_change_console	{tri} 機種を変更
 share.tri_console	{tri} 機種
 share.try_again_when_it_has_left	退出後にもう一度お試しください。
-share.update_vitadhoc_on_both_vitas_theirs	2台ともVitAdhocを更新してください (相手: %.24s)。
+share.update_vitadhoc_on_both_vitas_theirs	2台ともRetro Adhocを更新してください (相手: %.24s)。
 share.waiting_for_your_friend	フレンドを待っています...  %d:%02d
 share.wi_fi_is_off	Wi-Fiがオフです。
 share.x_get	{x} 取得
@@ -1384,7 +1389,7 @@ snes.room	ルーム%d
 snes.room_2	ルーム%d  -  %s
 snes.room_ms	ルーム%d  -  %d ms
 snes.rooms_on_this_wi_fi	このWi-Fiのルーム
-snes.runs_a_different_version_of_vitadhoc	%sは別のバージョンのVitAdhocです。
+snes.runs_a_different_version_of_vitadhoc	%sは別のバージョンのRetro Adhocです。
 snes.same_wi_fi	同じWi-Fi
 snes.searching	検索中
 snes.that_player	そのプレイヤー
@@ -1604,7 +1609,7 @@ ui.delete_slot	スロット%dを削除しますか?
 ui.delete_slot_x_delete_o_keep	スロット%dを削除しますか?      {x} 削除     {o} 残す
 ui.each_of_the_four_has_its	4つそれぞれに専用のボタン、速度、モードがあります。
 ui.every_control_is_back_to_its	すべての操作を初期値に戻しました
-ui.exit_vitadhoc	VitAdhocを終了
+ui.exit_vitadhoc	Retro Adhocを終了
 ui.feb	2月
 ui.find_a_game	ゲームを検索
 ui.finding_games_found	ゲームを検索中... %d個見つかりました

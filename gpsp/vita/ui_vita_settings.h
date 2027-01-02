@@ -191,6 +191,7 @@ static int set_opt_count(int id)
    case SET_LANGUAGE: n = I18N_PSEUDO; break;
    case SET_SHELL:    n = 4; break;
    case SET_HOMEBG:   n = PCFG_HOMEBG_COUNT; break;
+   case SET_SELECT:   n = PCFG_SELECT_COUNT; break;
    case SET_FFMULT:   n = (int)(sizeof(ff_steps) / sizeof(ff_steps[0])); break;
    case SET_REWIND:   n = PCFG_REWIND_STEPS; break;
    case SET_QUICK:    n = 3; break;
@@ -266,6 +267,7 @@ static int set_opt_get(int id)
       return g_pcfg.ui_home ? (g_pcfg.ui_carts ? 1 : 0)
                             : g_pcfg.ui_shell ? 3 : 2;
    case SET_HOMEBG:   return g_pcfg.ui_homebg;
+   case SET_SELECT:   return g_pcfg.ui_select;
    case SET_FFMULT:   return ff_step_now();
    case SET_REWIND:
       for (k = 0; k < PCFG_REWIND_STEPS; k++)
@@ -332,6 +334,7 @@ static void set_opt_put(int id, int k)
       g_pcfg.ui_shell = k == 3;
       break;
    case SET_HOMEBG:   g_pcfg.ui_homebg = k; break;
+   case SET_SELECT:   g_pcfg.ui_select = k; break;
    case SET_FFMULT:
       pcfg_ff_set_mode(ff_steps[k].mode);
       g_pcfg.ff_audio = ff_steps[k].sound;

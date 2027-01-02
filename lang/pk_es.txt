@@ -129,7 +129,7 @@ link.the_other_vita_ended_the_link	La otra Vita terminó la conexión.
 # context: on-screen text
 link.the_other_vita_plays_a_different	La otra Vita juega a otro juego.
 # context: on-screen text
-link.the_other_vita_runs_a_different	La otra Vita usa otra versión de VitAdhoc.
+link.the_other_vita_runs_a_different	La otra Vita usa otra versión de Retro Adhoc.
 # context: on-screen text
 link.the_other_vita_s_game_did	El juego de la otra Vita no coincidía.
 # context: on-screen text
@@ -243,7 +243,7 @@ md.sega_cd_bios_missing_notice	Un juego de Sega CD necesita su BIOS: ponla en ux
 # context: error screen; the first %s is the core's own message (English), the second the BIOS regions found
 md.sega_cd_load_failed	%s. Sega CD: revisa la imagen de disco (.cue con sus .bin, .chd o .iso). BIOS encontrada: %s.
 # context: on-screen text
-md.start_sega_games_from_vitadhoc	Inicia los juegos de Sega desde VitAdhoc.
+md.start_sega_games_from_vitadhoc	Inicia los juegos de Sega desde Retro Adhoc.
 # context: on-screen text
 md.that_code_is_already_in_the	Ese código ya está en la lista
 # context: on-screen text
@@ -391,7 +391,7 @@ menu.every_button_stick_and_turbo_setting	Todos los botones, palancas y ajustes 
 # context: card label on the control centre and button of the exit question
 menu.exit	Salir
 # context: help line of the Exit card on the control centre
-menu.exit_help	Cerrar VitAdhoc
+menu.exit_help	Cerrar Retro Adhoc
 # context: row label
 menu.fast_forward	Avance rápido
 # context: help line under a row
@@ -503,7 +503,7 @@ menu.modal.cheat_delete_body	El truco se quita de la lista. No se puede deshacer
 # context: question box body; %s is the cheat name
 menu.modal.cheat_delete_body_named	"%s" se quita de la lista. No se puede deshacer.
 # context: question box title
-menu.modal.exit_title	¿Cerrar VitAdhoc?
+menu.modal.exit_title	¿Cerrar Retro Adhoc?
 # context: question box title built from a host text
 menu.modal.exit_title_named	¿%s?
 # context: help line under a row
@@ -895,7 +895,7 @@ player.patch_failed_notice	No se pudo aplicar el parche: %s
 # context: on-screen text
 player.quick_response	Respuesta rápida
 # context: on-screen text
-player.returning_to_vitadhoc	Volviendo a VitAdhoc...
+player.returning_to_vitadhoc	Volviendo a Retro Adhoc...
 # context: help line under a row
 player.rewind_length	Duración del rebobinado
 # context: toast; %s is the reason
@@ -1065,7 +1065,7 @@ snes.pixel_perfect_only_the_console_s	Solo Píxel perfecto: los píxeles algo an
 # context: on-screen text
 snes.pixel_shape	Forma del píxel
 # context: on-screen text
-snes.start_snes_games_from_vitadhoc	Inicia los juegos de SNES desde VitAdhoc.
+snes.start_snes_games_from_vitadhoc	Inicia los juegos de SNES desde Retro Adhoc.
 # context: on-screen text
 snes.that_code_points_at_address_0	Ese código apunta a la dirección 0, que no se puede cambiar
 # context: on-screen text

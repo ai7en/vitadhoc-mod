@@ -2584,6 +2584,7 @@ enum { SET_HDR_WL, SET_NAME, SET_CONN, SET_ROOM, SET_LINKMODE, SET_DELAY,
         * row below Theme moved. */
        SET_LANGUAGE, SET_TEXTSIZE, SET_CONTRAST,
        SET_HOMEBG,   /* (above Theme, like them: no row below Theme moves) */
+       SET_SELECT,   /* how Home marks the selected game, above Theme too */
        SET_THEME, SET_SHELL, SET_PREVIEW, SET_COVERS, SET_REFRESH,
        SET_SHOTDIR,
        SET_HDR_GAME, SET_FFMULT, SET_FFMODE, SET_REWIND, SET_FPS,
@@ -2752,6 +2753,7 @@ static const struct { unsigned char header; const char *label; } set_rows[SET_CO
    { 0, TR_KEY("settings.text_size") },
    { 0, TR_KEY("settings.high_contrast") },
    { 0, TR_KEY("settings.home_background") },
+   { 0, TR_KEY("settings.selection") },
 #endif
    { 0, TR_KEY("settings.theme") },
 #ifdef VITA
@@ -3728,6 +3730,10 @@ static void settings_adjust(int id, int dir)
       g_pcfg.ui_homebg = (g_pcfg.ui_homebg + PCFG_HOMEBG_COUNT +
                           (dir < 0 ? -1 : 1)) % PCFG_HOMEBG_COUNT;
       break;
+   case SET_SELECT:
+      g_pcfg.ui_select = (g_pcfg.ui_select + PCFG_SELECT_COUNT +
+                          (dir < 0 ? -1 : 1)) % PCFG_SELECT_COUNT;
+      break;
    case SET_PREVIEW:
       g_pcfg.previews = !g_pcfg.previews;
       break;
@@ -4524,6 +4530,7 @@ static const char *set_help(int id)
    case SET_SHELL:    return tr("settings.help.tiles_over_your_game_a_list")
 ;
    case SET_HOMEBG:   return tr("settings.help.home_background");
+   case SET_SELECT:   return tr("settings.help.selection");
    case SET_PREVIEW:  return tr("settings.help.rest_on_a_game_in_the")
 ;
    case SET_COVERS:   return tr("settings.help.retry_missing_box_art_and_title");
@@ -4927,7 +4934,7 @@ static void set_draw_row(int i, int y)
    {
       char d[16];
       if (g_pcfg.link_delay)
-         snprintf(d, sizeof(d), g_pcfg.link_delay == 1 ? tr("settings.value.frame")
+         snprintf(d, sizeof(d), g_pcfg.link_delay == 1 ? tr("settings.value.selection_frame")
                   : tr("settings.value.frames"), g_pcfg.link_delay);
       else
          snprintf(d, sizeof(d), tr("settings.value.auto"));
@@ -5282,6 +5289,13 @@ case SET_ABSWAP:
           : g_pcfg.ui_homebg == PCFG_HOMEBG_BLUR ? tr("settings.value.blurred")
           : g_pcfg.ui_homebg == PCFG_HOMEBG_OFF ? tr("settings.value.off")
           : tr("settings.value.soft_edge"));
+      break;
+   case SET_SELECT:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.ui_select == PCFG_SELECT_GLOW ? tr("settings.value.glow")
+          : g_pcfg.ui_select == PCFG_SELECT_FRAME ? tr("settings.value.selection_frame")
+          : g_pcfg.ui_select == PCFG_SELECT_OFF ? tr("settings.value.off")
+          : tr("settings.value.soft_shadow"));
       break;
    case SET_PREVIEW:
       set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
@@ -5691,7 +5705,7 @@ static ui_action screen_settings_page(unsigned edges)
       {
          const char *d = ui_host_shot_dir();
          if (ui_text_open(TXT_SHOTDIR, tr("ui.screenshot_folder_empty_the_usual_one"),
-                          d && d[0] ? d : "ux0:pictures/VitAdhoc", 63) != 0)
+                          d && d[0] ? d : "ux0:pictures/RetroAdhoc", 63) != 0)
             osd_toast(tr("toast.the_keyboard_is_not_available"));
          edges &= ~PSP_CTRL_CROSS;
       }
