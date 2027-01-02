@@ -173,6 +173,8 @@ typedef struct
    int  ui_home;
    /* the home screen's tiles are cartridges (vita/cartart.h); with ui_home */
    int  ui_carts;
+   /* what Home draws behind the games: PCFG_HOMEBG_ */
+   int  ui_homebg;
    /* The home screen's previews (vita/clip_vita.h): 1 = the last ten
     * seconds of a game are kept when it is left, and play when the row
     * rests on it (default); 0 = nothing is recorded, the still shows. */
@@ -761,6 +763,11 @@ typedef struct
 extern int g_pcfg_legacy_grid;
 /* Which consoles have a slow LCD for LCD ghosting (GBA, GB, GBC, WS). */
 int pcfg_ghost_modes(int console);
+/* Home's background: the focused game's picture screen-high against the
+ * right edge, over the whole screen, out of focus, or none. */
+enum { PCFG_HOMEBG_EDGE, PCFG_HOMEBG_FULL, PCFG_HOMEBG_BLUR, PCFG_HOMEBG_OFF,
+       PCFG_HOMEBG_COUNT };
+
 /* The first four values are what old config files hold; 4X and MMPX are
  * 1.4's hand-set choices (Auto never overrides them): xBRZ at four times,
  * and MMPX at twice (vid_set_quality turns it into factor 2 + the MMPX flag). */

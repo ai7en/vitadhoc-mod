@@ -12,11 +12,14 @@
 #ifndef UI_VITA_MENU_H
 #define UI_VITA_MENU_H
 
+#include <math.h>
+
 #include "ui_vita_style.h"
 
 #define CC_CARD_W   104
 #define CC_CARD_H   124
 #define CC_GAP      8
+#define CC_ROW_W    (VS_W - 48)
 #define CC_SHEET_H  262
 
 static const struct { int icon; const char *label; } CC_CARD[M_COUNT] = {
@@ -130,49 +133,83 @@ static void cc_draw(int session_active, int fade_k)
    vs_text(VS_BODY, 52 + vs_text_w(VS_LABEL, tr(CC_CARD[g_cursor].label)) + 16,
            y0 + 26, line, HC_TEXT2);
 
-   x = (VS_W - (M_COUNT * CC_CARD_W + (M_COUNT - 1) * CC_GAP)) * 0.5f;
-   for (i = 0; i < M_COUNT; i++)
+   /* Each card is as wide as its label asks; what is left of the row goes to
+    * the narrower ones. */
    {
-      int on = i == g_cursor;
-      int enabled = !(i == M_SAVESTATES && session_active);
-      float y = y0 + 78 - (on ? 6.0f : 0.0f);
-      uint32_t ink = on ? HC_INK : enabled ? HC_TEXT : HC_TEXT3;
-      if (on)
+      char lines[M_COUNT][2][48];
+      float need[M_COUNT], cw[M_COUNT], total = 0, floor_w;
+      for (i = 0; i < M_COUNT; i++)
       {
-         vs_shadow(x, y, CC_CARD_W, CC_CARD_H, 20, 16,
-                   VS_HEX(0xFFFFFF, 50));
-         vs_rrect(x, y, CC_CARD_W, CC_CARD_H, 20, HC_TEXT);
-      }
-      else
-         vs_rrect(x, y, CC_CARD_W, CC_CARD_H, 20, HC_GLASS);
-      {
-         uint32_t lc = on ? HC_INK : enabled ? HC_TEXT2 : HC_TEXT3;
          const char *lb = tr(CC_CARD[i].label), *sp = strchr(lb, ' ');
-         if (vs_text_w(VS_CAPTION, lb) > CC_CARD_W - 12 && sp)
+         float two;
+         lines[i][1][0] = '\0';
+         if (sp && vs_text_w(VS_CAPTION, lb) > CC_CARD_W - 12)
          {
             /* two lines, split at the space */
-            char a[24];
-            size_t n = (size_t)(sp - lb) < sizeof(a) - 1 ? (size_t)(sp - lb)
-                                                         : sizeof(a) - 1;
-            memcpy(a, lb, n);
-            a[n] = '\0';
-            vs_icon(CC_CARD[i].icon, x + CC_CARD_W * 0.5f, y + 36, 36, ink);
-            vs_text_c(VS_CAPTION, x + CC_CARD_W * 0.5f, y + 64, a, lc);
-            vs_text_c(VS_CAPTION, x + CC_CARD_W * 0.5f, y + 88, sp + 1, lc);
+            snprintf(lines[i][0], sizeof(lines[i][0]), "%.*s", (int)(sp - lb),
+                     lb);
+            snprintf(lines[i][1], sizeof(lines[i][1]), "%s", sp + 1);
+         }
+         else
+            snprintf(lines[i][0], sizeof(lines[i][0]), "%s", lb);
+         need[i] = vs_text_w(VS_CAPTION, lines[i][0]);
+         two = vs_text_w(VS_CAPTION, lines[i][1]);
+         need[i] = (need[i] > two ? need[i] : two) + 14;
+      }
+      for (floor_w = CC_CARD_W; ; floor_w -= 2)
+      {
+         total = (M_COUNT - 1) * CC_GAP;
+         for (i = 0; i < M_COUNT; i++)
+            total += cw[i] = need[i] > floor_w ? need[i] : floor_w;
+         if (total <= CC_ROW_W || floor_w <= 64)
+            break;
+      }
+      if (total > CC_ROW_W)
+      {
+         /* (a language whose words do not fit even so: cut them) */
+         float k = (float)(CC_ROW_W - (M_COUNT - 1) * CC_GAP) /
+                   (total - (M_COUNT - 1) * CC_GAP);
+         for (i = 0; i < M_COUNT; i++)
+            cw[i] = floorf(cw[i] * k);
+         total = CC_ROW_W;
+      }
+
+      x = floorf((VS_W - total) * 0.5f);
+      for (i = 0; i < M_COUNT; i++)
+      {
+         int on = i == g_cursor;
+         int enabled = !(i == M_SAVESTATES && session_active);
+         float y = y0 + 78 - (on ? 6.0f : 0.0f), w = cw[i];
+         uint32_t ink = on ? HC_INK : enabled ? HC_TEXT : HC_TEXT3;
+         uint32_t lc = on ? HC_INK : enabled ? HC_TEXT2 : HC_TEXT3;
+         if (on)
+         {
+            vs_shadow(x, y, w, CC_CARD_H, 20, 16, VS_HEX(0xFFFFFF, 50));
+            vs_rrect(x, y, w, CC_CARD_H, 20, HC_TEXT);
+         }
+         else
+            vs_rrect(x, y, w, CC_CARD_H, 20, HC_GLASS);
+         vs_text_fit(VS_CAPTION, lines[i][0], w - 8);
+         if (lines[i][1][0])
+         {
+            vs_text_fit(VS_CAPTION, lines[i][1], w - 8);
+            vs_icon(CC_CARD[i].icon, x + w * 0.5f, y + 36, 36, ink);
+            vs_text_c(VS_CAPTION, x + w * 0.5f, y + 64, lines[i][0], lc);
+            vs_text_c(VS_CAPTION, x + w * 0.5f, y + 88, lines[i][1], lc);
          }
          else
          {
-            vs_icon(CC_CARD[i].icon, x + CC_CARD_W * 0.5f, y + 42, 38, ink);
-            vs_text_c(VS_CAPTION, x + CC_CARD_W * 0.5f, y + 78, lb, lc);
+            vs_icon(CC_CARD[i].icon, x + w * 0.5f, y + 42, 38, ink);
+            vs_text_c(VS_CAPTION, x + w * 0.5f, y + 78, lines[i][0], lc);
          }
+         /* a dot where something is going on */
+         if ((i == M_WIRELESS && (g_link.state || session_active)) ||
+             (i == M_SAVESTATES && g_ov_used && enabled))
+            vs_circle(x + w - 14, y + 14, 5,
+                      on ? HC_INK : hm_tint(g_pcfg.console, 255));
+         VS_TCH_ROW(i, x, y, w, CC_CARD_H);
+         x += w + CC_GAP;
       }
-      /* a dot where something is going on */
-      if ((i == M_WIRELESS && (g_link.state || session_active)) ||
-          (i == M_SAVESTATES && g_ov_used && enabled))
-         vs_circle(x + CC_CARD_W - 18, y + 18, 5,
-                   on ? HC_INK : hm_tint(g_pcfg.console, 255));
-      VS_TCH_ROW(i, x, y, CC_CARD_W, CC_CARD_H);
-      x += CC_CARD_W + CC_GAP;
    }
 
    if (!g_menu_ask && !g_menu_note[0])

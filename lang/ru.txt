@@ -286,11 +286,11 @@ home.days_ago	%ld дн. назад
 home.december	декабре
 home.delete	Удалить
 home.delete_the_state_in_slot	Удалить состояние в слоте %d?
+home.description	Описание
 home.empty	Пусто
 home.every_game_has_been_played	Все игры %s уже запускались
 home.february	феврале
 home.find	Найти
-home.from_wikipedia	Из Википедии
 home.games	Игры
 home.games_match_in_all_games	Найдено во «Всех играх»: %d
 home.hours	%u ч
@@ -834,6 +834,17 @@ ra.no_achievements_to_show	Достижений для показа нет.
 ra.of_achievements	Достижения: %u из %u%s
 ra.pts	%u / %u   %u / %u очк.
 ra.rank_of	Место %u из %u
+reader.auto_off	Автоперевод: выкл
+reader.auto_on	Автоперевод: вкл
+reader.close	Закрыть
+reader.limit	Дневной лимит перевода исчерпан
+reader.loading	Загружаю полное описание...
+reader.machine	Машинный перевод: MyMemory
+reader.no_translation	Не удалось перевести
+reader.none	Описание не найдено
+reader.original	Оригинал
+reader.translate	Перевести
+reader.translating	Перевожу...
 search.1_byte	1 байт
 search.2_bytes	2 байта
 search.2_bytes_any_address	2 байта, любой адрес
@@ -956,6 +967,7 @@ settings.help.hold_the_right_stick_left_to	Держите правый стик 
 settings.help.hold_the_right_stick_left_to_2	Держите правый стик влево для перемотки.
 settings.help.hold_the_vita_as_level_should	Держите Vita так, как должно быть ровно, и нажмите X.
 settings.help.hold_to_go_back_in_time	Держите %s, чтобы вернуться назад.
+settings.help.home_background	Как картинка или видео игры лежит за главным экраном.
 settings.help.how_fast_it_runs_2x_and	Скорость. При 2x и 3x звук ускорен или обычной высоты.
 settings.help.how_its_pixels_are_drawn	Как рисуются пиксели.
 settings.help.how_large_the_game_is_drawn	Размер картинки игры. 3x — точный и самый чёткий.
@@ -1055,6 +1067,7 @@ settings.help.your_picture_from_overlays_over_the	Ваша картинка из
 settings.help.your_retroachievements_org_account	Ваш аккаунт на retroachievements.org.
 settings.help.zapper_touch_the_screen_to_aim	Zapper: касайтесь экрана, чтобы целиться и стрелять. Со след. запуска.
 settings.high_contrast	Высокий контраст
+settings.home_background	Фон главного экрана
 settings.image_quality	Качество картинки
 settings.interface	ИНТЕРФЕЙС
 settings.join_a_share	Войти в раздачу
@@ -1115,6 +1128,7 @@ settings.value.as_held_at_the_start	как при старте
 settings.value.as_the_vita	 (как на Vita)
 settings.value.auto	Авто
 settings.value.automatic	Авто
+settings.value.blurred	Размытый
 settings.value.by_name	по названию
 settings.value.cartridges	Картриджи
 settings.value.checking_of_have_covers	Проверка %d из %d - с обложкой: %d
@@ -1132,6 +1146,7 @@ settings.value.follows_the_clock	по часам
 settings.value.for_retroarch	для RetroArch
 settings.value.frame	%d кадр
 settings.value.frames	Кадров: %d
+settings.value.full_screen	Во весь экран
 settings.value.full_sun	 (ярко)
 settings.value.game_title	Название игры
 settings.value.gb_gbc_only	лишь GB / GBC
@@ -1188,6 +1203,7 @@ settings.value.shown	Виден
 settings.value.sign_in	войти
 settings.value.signing_in	вход...
 settings.value.smooth_50_hz	Плавные 50 Гц
+settings.value.soft_edge	Мягкий край
 settings.value.standard	Обычное
 settings.value.the_one_on	тот, что на %s
 settings.value.this_game	Эта игра

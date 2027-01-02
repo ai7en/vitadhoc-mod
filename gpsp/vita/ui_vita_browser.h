@@ -21,9 +21,10 @@
 #define UI_VITA_BROWSER_H
 
 /* Native-pixel geometry shared with Home's tile drawing below this header. */
-#define HM_ROW_Y    86
-#define HM_BIG      176
-#define HM_SMALL    124
+/* cartridges are drawn larger than the square box-art tiles */
+#define HM_ROW_Y    (g_pcfg.ui_carts ? 66 : 86)
+#define HM_BIG      (g_pcfg.ui_carts ? 232 : 176)
+#define HM_SMALL    (g_pcfg.ui_carts ? 156 : 124)
 #define HM_GAP      14
 
 static tch_scroll_t g_br_ts;

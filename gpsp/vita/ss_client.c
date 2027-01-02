@@ -70,6 +70,8 @@ static struct
    int  sticker;                           /* K_CART is the sticker alone   */
    char cart_stem[256];                    /* the list's name for the game  */
    int  answered;                          /* about the cartridge           */
+   int  desc_only;                         /* ss_desc                       */
+   char lang[8];                           /* the synopsis wanted           */
 } S;
 
 /* The user's own login lives in <root>/screenscraper.txt (two lines). */
@@ -208,6 +210,187 @@ static int jstr(const char *a, const char *b, const char *key, char *out,
    return 1;
 }
 
+static const char *skip_nested(const char *o);
+
+static size_t u8_put(char *out, size_t n, size_t cap, unsigned c)
+{
+   unsigned char b[4];
+   int k, i;
+   if (c < 0x80) b[0] = c, k = 1;
+   else if (c < 0x800) b[0] = 0xC0 | c >> 6, b[1] = 0x80 | (c & 63), k = 2;
+   else if (c < 0x10000)
+      b[0] = 0xE0 | c >> 12, b[1] = 0x80 | (c >> 6 & 63),
+      b[2] = 0x80 | (c & 63), k = 3;
+   else
+      b[0] = 0xF0 | c >> 18, b[1] = 0x80 | (c >> 12 & 63),
+      b[2] = 0x80 | (c >> 6 & 63), b[3] = 0x80 | (c & 63), k = 4;
+   if (n + (size_t)k + 1 > cap)
+      return n;
+   for (i = 0; i < k; i++)
+      out[n++] = (char)b[i];
+   return n;
+}
+
+static unsigned hex4(const char *p)
+{
+   unsigned v = 0;
+   int k;
+   for (k = 0; k < 4 && isxdigit((unsigned char)p[k]); k++)
+      v = v * 16 + (unsigned)(isdigit((unsigned char)p[k])
+           ? p[k] - '0' : (tolower((unsigned char)p[k]) - 'a' + 10));
+   return v;
+}
+
+/* &amp; &quot; &#039; and their like, in place */
+static void unentity(char *s)
+{
+   static const struct { const char *name; char c; } E[] = {
+      { "&amp;", '&' }, { "&quot;", '"' }, { "&apos;", '\'' },
+      { "&lt;", '<' }, { "&gt;", '>' }, { "&nbsp;", ' ' } };
+   char *r = s, *w = s;
+   while (*r)
+   {
+      int i, done = 0;
+      if (*r == '&')
+      {
+         for (i = 0; i < 6 && !done; i++)
+         {
+            size_t n = strlen(E[i].name);
+            if (!strncmp(r, E[i].name, n))
+               *w++ = E[i].c, r += n, done = 1;
+         }
+         if (!done && r[1] == '#')
+         {
+            char *end;
+            unsigned long c = r[2] == 'x' ? strtoul(r + 3, &end, 16)
+                                          : strtoul(r + 2, &end, 10);
+            /* (an entity is longer than its UTF-8: never past r) */
+            if (*end == ';' && c >= 32 && c < 0x110000)
+            {
+               w += u8_put(w, 0, 5, (unsigned)c);
+               r = end + 1;
+               done = 1;
+            }
+         }
+      }
+      if (!done)
+         *w++ = *r++;
+   }
+   *w = '\0';
+}
+
+int ss_json_text(const char *a, const char *b, const char *key, char *out,
+                 size_t cap)
+{
+   char pat[40];
+   const char *p = a;
+   size_t n = 0;
+   if (!cap)
+      return 0;
+   out[0] = '\0';
+   snprintf(pat, sizeof(pat), "\"%s\"", key);
+   for (;;)
+   {
+      p = strstr(p, pat);
+      if (!p || p >= b)
+         return 0;
+      p += strlen(pat);
+      while (p < b && isspace((unsigned char)*p))
+         p++;
+      if (p < b && *p == ':')
+         break;
+   }
+   for (p++; p < b && isspace((unsigned char)*p); p++)
+      ;
+   if (p >= b || *p != '"')
+      return 0;
+   for (p++; p < b && *p != '"' && n + 1 < cap; p++)
+   {
+      unsigned c;
+      if (*p != '\\' || p + 1 >= b)
+      {
+         out[n++] = *p;                       /* UTF-8 passes through */
+         continue;
+      }
+      p++;
+      if (*p == 'u' && p + 4 < b)
+      {
+         c = hex4(p + 1);
+         p += 4;
+         if (c >= 0xD800 && c < 0xDC00 && p + 6 < b && p[1] == '\\' &&
+             p[2] == 'u')
+         {
+            c = 0x10000 + ((c - 0xD800) << 10) + (hex4(p + 3) - 0xDC00);
+            p += 6;
+         }
+         n = u8_put(out, n, cap, c);
+      }
+      else if (*p == 'n')
+         out[n++] = '\n';
+      else if (*p == 'r')
+         ;
+      else
+         out[n++] = *p == 't' ? ' ' : *p;
+   }
+   /* a text cut by `cap` does not end in half a character */
+   {
+      size_t i = n;
+      while (i && ((unsigned char)out[i - 1] & 0xC0) == 0x80)
+         i--;
+      if (i && (unsigned char)out[i - 1] >= 0xC0)
+      {
+         unsigned char h = (unsigned char)out[i - 1];
+         size_t want = h >= 0xF0 ? 4 : h >= 0xE0 ? 3 : 2;
+         if (n - (i - 1) < want)
+            n = i - 1;
+      }
+   }
+   out[n] = '\0';
+   unentity(out);
+   return 1;
+}
+
+/* <root>/desc/<name>.txt from response.jeu.synopsis: the language wanted,
+ * else English, else the first there is. */
+static void save_desc(const char *json)
+{
+   const char *a = strstr(json, "\"synopsis\""), *end;
+   static char text[8192], best[8192];
+   char path[1100], lang[8], got[8] = "";
+   int rank, top = 99;
+   FILE *f;
+   if (!a || !(a = strchr(a, '[')) || !(end = skip_nested(a)))
+      return;
+   for (a++; a < end;)
+   {
+      const char *o = strchr(a, '{'), *e;
+      if (!o || o >= end || !(e = skip_nested(o)))
+         break;
+      a = e + 1;
+      if (!ss_json_text(o, e, "text", text, sizeof(text)) || !text[0])
+         continue;
+      if (!ss_json_text(o, e, "langue", lang, sizeof(lang)))
+         lang[0] = '\0';
+      rank = !strcmp(lang, S.lang) ? 0 : !strcmp(lang, "en") ? 1 : 2;
+      if (rank < top)
+      {
+         top = rank;
+         snprintf(best, sizeof(best), "%s", text);
+         snprintf(got, sizeof(got), "%s", lang);
+      }
+   }
+   if (top == 99)
+      return;
+   snprintf(path, sizeof(path), "%s/desc", S.root);
+   mkdir(path, 0777);
+   snprintf(path, sizeof(path), "%s/desc/%s.txt", S.root, S.cart_stem);
+   f = fopen(path, "w");
+   if (!f)
+      return;
+   fprintf(f, "%s\n%s\n", got, best);
+   fclose(f);
+}
+
 static int pick_media(const char *json, const char *type,
                       const char *const *REG, char *url, size_t ucap,
                       char *fmt, size_t fcap)
@@ -316,6 +499,7 @@ static void job_new(const char *root, const char *path, const char *name,
    S.result = 0;
    S.nhits = 0;
    S.cart_only = 0;
+   S.desc_only = 0;
    S.sticker = 0;
    S.refused = 0;
    S.cart_file[0] = '\0';
@@ -377,13 +561,26 @@ void ss_cart_name(const char *stem)
 
 int ss_answered(void) { return S.answered; }
 
-int ss_quiet(void) { return S.cart_only; }
+int ss_desc(const char *root, const char *path, const char *name, int console)
+{
+   if (begin(root, path, name, console, 0) != 0)
+      return -1;
+   S.desc_only = 1;
+   return 0;
+}
+
+void ss_desc_lang(const char *lang)
+{
+   snprintf(S.lang, sizeof(S.lang), "%s", lang ? lang : "en");
+}
+
+int ss_quiet(void) { return S.cart_only || S.desc_only; }
 int ss_refused(void) { return S.refused; }
 const char *ss_cart_file(void) { return S.cart_file; }
 
 void ss_drop_quiet(void)
 {
-   if (S.state == ST_IDLE || !S.cart_only)
+   if (S.state == ST_IDLE || !ss_quiet())
       return;
    ra_http_discard();
    free(S.json);
@@ -684,7 +881,14 @@ int ss_pump(char *msg, size_t cap, int *got)
       }
       else if (S.state == ST_INFO)
       {
-         if (r.status == 200 && r.body && strstr(r.body, "\"medias\""))
+         if (r.status == 200 && r.body)
+            save_desc(r.body);
+         if (S.desc_only && r.status == 200 && r.body)
+         {
+            free(r.body);
+            finish(SS_DONE, "Done");
+         }
+         else if (r.status == 200 && r.body && strstr(r.body, "\"medias\""))
          {
             static const char *const T[K_CART][2] = {
                { "box-2D", NULL }, { "sstitle", NULL },

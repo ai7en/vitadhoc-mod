@@ -571,6 +571,7 @@ home.december	December
 home.delete	Delete
 # context: snprintf in ui_vita_home.h, shell_home
 home.delete_the_state_in_slot	Delete the state in slot %d?
+home.description	Description
 # context: ui_vita_home.h, hm_cards
 home.empty	Empty
 # context: snprintf in ui_vita_home.h, home_empty
@@ -579,8 +580,6 @@ home.every_game_has_been_played	Every %s game has been played
 home.february	February
 # context: ui_vita_home.h, hm_home_hints
 home.find	Find
-# context: hm_chip in ui_vita_home.h, hm_focus
-home.from_wikipedia	From Wikipedia
 # context: ui_vita_home.h, hm_topbar
 home.games	Games
 # context: snprintf in ui_vita_home.h, home_empty
@@ -1667,6 +1666,17 @@ ra.of_achievements	%u of %u achievements%s
 ra.pts	%u / %u   %u / %u pts
 # context: snprintf in ra_vita.c, on_event
 ra.rank_of	Rank %u of %u
+reader.auto_off	Auto-translate: off
+reader.auto_on	Auto-translate: on
+reader.close	Close
+reader.limit	Daily translation limit reached
+reader.loading	Loading the full description...
+reader.machine	Machine translation: MyMemory
+reader.no_translation	Could not translate
+reader.none	No description found
+reader.original	Original
+reader.translate	Translate
+reader.translating	Translating...
 # context: cheat search, pk_csearch.h (the main app reads it through tr)
 search.1_byte	1 byte
 # context: cheat search, pk_csearch.h (the main app reads it through tr)
@@ -1911,6 +1921,7 @@ settings.help.hold_the_right_stick_left_to_2	Hold the right stick left to rewind
 settings.help.hold_the_vita_as_level_should	Hold the Vita as level should be, then press X.
 # context: snprintf in ui_psp.c, set_help
 settings.help.hold_to_go_back_in_time	Hold %s to go back in time.
+settings.help.home_background	How the game's picture or video lies behind the home screen.
 # context: ui_psp.c, set_help
 settings.help.how_fast_it_runs_2x_and	How fast it runs. 2x and 3x can play the sound sped up, or at normal pitch.
 # context: ui_psp.c, set_help
@@ -2108,6 +2119,7 @@ settings.help.your_retroachievements_org_account	Your retroachievements.org acco
 settings.help.zapper_touch_the_screen_to_aim	Zapper: touch the screen to aim and fire. Next time the game starts.
 # context: ui_psp.c, ff_step_now
 settings.high_contrast	High contrast
+settings.home_background	Home background
 # context: ui_psp.c, ff_step_now
 settings.image_quality	Image quality
 # context: ui_psp.c, ff_step_now
@@ -2228,6 +2240,7 @@ settings.value.as_the_vita	 (as the Vita)
 settings.value.auto	Auto
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.automatic	Automatic
+settings.value.blurred	Blurred
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.by_name	by name
 # context: value of Game list look: the home screen with cartridges for tiles
@@ -2262,6 +2275,7 @@ settings.value.for_retroarch	for RetroArch
 settings.value.frame	%d frame
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.frames	%d frames
+settings.value.full_screen	Full screen
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.full_sun	 (full sun)
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2373,6 +2387,7 @@ settings.value.sign_in	sign in
 settings.value.signing_in	signing in...
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.smooth_50_hz	Smooth 50 Hz
+settings.value.soft_edge	Soft edge
 # context: Game Boy core value: the usual core (fast, link play, Camera)
 settings.value.standard	Standard
 # context: snprintf in ui_psp.c, screen_settings_page

@@ -2583,6 +2583,7 @@ enum { SET_HDR_WL, SET_NAME, SET_CONN, SET_ROOM, SET_LINKMODE, SET_DELAY,
         * the list's Settings opens: both are on the page as it opens, and no
         * row below Theme moved. */
        SET_LANGUAGE, SET_TEXTSIZE, SET_CONTRAST,
+       SET_HOMEBG,   /* (above Theme, like them: no row below Theme moves) */
        SET_THEME, SET_SHELL, SET_PREVIEW, SET_COVERS, SET_REFRESH,
        SET_SHOTDIR,
        SET_HDR_GAME, SET_FFMULT, SET_FFMODE, SET_REWIND, SET_FPS,
@@ -2750,6 +2751,7 @@ static const struct { unsigned char header; const char *label; } set_rows[SET_CO
    { 0, TR_KEY("settings.language") },        /* 2.0: the menus' language (vita/i18n.h) */
    { 0, TR_KEY("settings.text_size") },
    { 0, TR_KEY("settings.high_contrast") },
+   { 0, TR_KEY("settings.home_background") },
 #endif
    { 0, TR_KEY("settings.theme") },
 #ifdef VITA
@@ -3722,6 +3724,10 @@ static void settings_adjust(int id, int dir)
 #endif
       break;
 #ifdef VITA
+   case SET_HOMEBG:
+      g_pcfg.ui_homebg = (g_pcfg.ui_homebg + PCFG_HOMEBG_COUNT +
+                          (dir < 0 ? -1 : 1)) % PCFG_HOMEBG_COUNT;
+      break;
    case SET_PREVIEW:
       g_pcfg.previews = !g_pcfg.previews;
       break;
@@ -4517,6 +4523,7 @@ static const char *set_help(int id)
 #ifdef VITA
    case SET_SHELL:    return tr("settings.help.tiles_over_your_game_a_list")
 ;
+   case SET_HOMEBG:   return tr("settings.help.home_background");
    case SET_PREVIEW:  return tr("settings.help.rest_on_a_game_in_the")
 ;
    case SET_COVERS:   return tr("settings.help.retry_missing_box_art_and_title");
@@ -5269,6 +5276,13 @@ case SET_ABSWAP:
           g_pcfg.ui_shell ? tr("settings.value.marquee") : tr("settings.value.shelf"));
       break;
 #ifdef VITA
+   case SET_HOMEBG:
+      set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
+          g_pcfg.ui_homebg == PCFG_HOMEBG_FULL ? tr("settings.value.full_screen")
+          : g_pcfg.ui_homebg == PCFG_HOMEBG_BLUR ? tr("settings.value.blurred")
+          : g_pcfg.ui_homebg == PCFG_HOMEBG_OFF ? tr("settings.value.off")
+          : tr("settings.value.soft_edge"));
+      break;
    case SET_PREVIEW:
       set_item(y, g_cursor == i, 1, tr(set_rows[i].label),
           g_pcfg.previews ? tr("settings.value.on") : tr("settings.value.off"));
@@ -15278,6 +15292,7 @@ static void browser_switch_apply(const char *rom_dir, int *n_scan, int *n,
 #include "ui_vita_lists.h"
 #include "ui_vita_browser.h"
 #include "ui_vita_home.h"
+#include "ui_vita_reader.h"
 #include "ui_vita_cover.h"
 
 /* Detect external art changes (artfetch downloads/resyncs, custom cover picks,
@@ -15757,6 +15772,7 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
             }
             else if (r == SS_DONE || r == SS_FAILED)
             {
+               g_hm_desc_for = -1;
                fe_evt("ss_scrape result=%d got=%d msg=%s %s", r, got, m,
                       ss_detail());
                last[0] = '\0';
@@ -16543,6 +16559,21 @@ int ui_browser(const char *rom_dir, char *out, size_t out_sz,
 #endif
 #ifdef VITA
       /* Cover: a picture of your own for the game (Home's button). */
+      if ((edges & BROWSER_READ_BUTTON) && n > 0 && g_ui_home &&
+          !g_browser_state_open)
+      {
+         md_pause();
+         home_modal_enter();
+         ui_reader_run(rom_dir, rom);
+         home_modal_leave(0);
+         md_resume();
+         edges = 0;
+         idle = 0;
+         tch_reset();
+         tch_scroll_stop(&g_br_ts);
+         continue;
+      }
+      edges &= ~BROWSER_READ_BUTTON;
       if ((edges & BROWSER_COVER_BUTTON) && n > 0 && !g_browser_state_open)
       {
          ui_cover_enter(rom_dir, rom, n_scan);

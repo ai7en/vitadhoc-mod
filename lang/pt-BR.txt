@@ -285,11 +285,11 @@ home.days_ago	há %ld dias
 home.december	dezembro
 home.delete	Apagar
 home.delete_the_state_in_slot	Apagar o estado do slot %d?
+home.description	Descrição
 home.empty	Vazio
 home.every_game_has_been_played	Todos os jogos de %s já foram jogados
 home.february	fevereiro
 home.find	Buscar
-home.from_wikipedia	Da Wikipédia
 home.games	Jogos
 home.games_match_in_all_games	%d jogos encontrados em Todos os jogos
 home.hours	%u h
@@ -833,6 +833,17 @@ ra.no_achievements_to_show	Nenhuma conquista para mostrar.
 ra.of_achievements	%u de %u conquistas%s
 ra.pts	%u / %u   %u / %u pts
 ra.rank_of	Posição %u de %u
+reader.auto_off	Tradução auto: não
+reader.auto_on	Tradução auto: sim
+reader.close	Fechar
+reader.limit	Limite diário de tradução atingido
+reader.loading	Carregando a descrição...
+reader.machine	Tradução automática: MyMemory
+reader.no_translation	Não foi possível traduzir
+reader.none	Nenhuma descrição encontrada
+reader.original	Original
+reader.translate	Traduzir
+reader.translating	Traduzindo...
 search.1_byte	1 byte
 search.2_bytes	2 bytes
 search.2_bytes_any_address	2 bytes, qualquer endereço
@@ -958,6 +969,7 @@ settings.help.hold_the_right_stick_left_to	Segure o analógico direito para a es
 settings.help.hold_the_right_stick_left_to_2	Segure o analógico direito para a esquerda para voltar.
 settings.help.hold_the_vita_as_level_should	Segure o Vita nivelado e pressione X.
 settings.help.hold_to_go_back_in_time	Segure %s para voltar no tempo.
+settings.help.home_background	Como a imagem ou o vídeo do jogo aparece atrás da tela inicial.
 settings.help.how_fast_it_runs_2x_and	Velocidade de execução. 2x e 3x podem acelerar o som, ou manter o tom normal.
 settings.help.how_its_pixels_are_drawn	Como os pixels são desenhados.
 settings.help.how_large_the_game_is_drawn	Tamanho do jogo na tela. 3x é exato e o mais nítido.
@@ -1057,6 +1069,7 @@ settings.help.your_picture_from_overlays_over_the	Sua imagem de overlays/ sobre 
 settings.help.your_retroachievements_org_account	Sua conta do retroachievements.org.
 settings.help.zapper_touch_the_screen_to_aim	Zapper: toque na tela para mirar e atirar. Na próxima vez que o jogo iniciar.
 settings.high_contrast	Alto contraste
+settings.home_background	Fundo da tela inicial
 settings.image_quality	Qualidade de imagem
 settings.interface	INTERFACE
 settings.join_a_share	Entrar em um share
@@ -1117,6 +1130,7 @@ settings.value.as_held_at_the_start	como no início
 settings.value.as_the_vita	 (como o Vita)
 settings.value.auto	Auto
 settings.value.automatic	Automático
+settings.value.blurred	Desfocado
 settings.value.by_name	por nome
 settings.value.cartridges	Cartuchos
 settings.value.checking_of_have_covers	Verificando %d de %d - %d com capa
@@ -1134,6 +1148,7 @@ settings.value.follows_the_clock	segue o relógio
 settings.value.for_retroarch	para RetroArch
 settings.value.frame	%d quadro
 settings.value.frames	%d quadros
+settings.value.full_screen	Tela cheia
 settings.value.full_sun	 (sol pleno)
 settings.value.game_title	Título do jogo
 settings.value.gb_gbc_only	Só GB / GBC
@@ -1193,6 +1208,7 @@ settings.value.shown	Visível
 settings.value.sign_in	entrar
 settings.value.signing_in	entrando...
 settings.value.smooth_50_hz	50 Hz suave
+settings.value.soft_edge	Borda suave
 settings.value.standard	Padrão
 settings.value.the_one_on	a de %s
 settings.value.this_game	Este jogo

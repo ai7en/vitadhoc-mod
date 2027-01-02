@@ -3,6 +3,12 @@
 ## Retro Adhoc (on VitAdhoc 2.0.4)
 
 - **Russian** interface language (Settings > Interface > Language, or the console's own setting).
+- Home: cartridges are larger, a long name scrolls, and a tap on the description opens the whole text
+  (ScreenScraper's, kept in `desc/`). **Translate** sends it to the free MyMemory service
+  (translated.net) and keeps the translation on the card; **Auto-translate** is off until switched on.
+- **Home background** (Settings > Interface): the game's picture screen-high at the right with a soft
+  edge (new default), over the whole screen, blurred, or off.
+- The in-game menu's cards widen to fit their labels.
 - **Shaders** tab in Settings: your own GPU shaders from `ux0:data/RetroAdhoc/shaders` as one list.
 - Home: a game's description sits in a window at the lower right, the name is no longer repeated
   beside the focused tile and no longer runs over it, and the console's name is alone on its pill.

@@ -285,11 +285,11 @@ home.days_ago	%ld giorni fa
 home.december	dicembre
 home.delete	Elimina
 home.delete_the_state_in_slot	Eliminare lo stato nello slot %d?
+home.description	Descrizione
 home.empty	Vuoto
 home.every_game_has_been_played	Tutti i giochi %s sono stati giocati
 home.february	febbraio
 home.find	Cerca
-home.from_wikipedia	Da Wikipedia
 home.games	Giochi
 home.games_match_in_all_games	%d giochi corrispondono in Tutti i giochi
 home.hours	%u h
@@ -833,6 +833,17 @@ ra.no_achievements_to_show	Nessun obiettivo da mostrare.
 ra.of_achievements	%u obiettivi su %u%s
 ra.pts	%u / %u   %u / %u pt
 ra.rank_of	Posizione %u su %u
+reader.auto_off	Traduzione auto: no
+reader.auto_on	Traduzione auto: sì
+reader.close	Chiudi
+reader.limit	Limite giornaliero di traduzione raggiunto
+reader.loading	Carico la descrizione...
+reader.machine	Traduzione automatica: MyMemory
+reader.no_translation	Traduzione non riuscita
+reader.none	Nessuna descrizione trovata
+reader.original	Originale
+reader.translate	Traduci
+reader.translating	Traduzione...
 search.1_byte	1 byte
 search.2_bytes	2 byte
 search.2_bytes_any_address	2 byte, qualsiasi indirizzo
@@ -958,6 +969,7 @@ settings.help.hold_the_right_stick_left_to	Tieni lo stick destro a sinistra per 
 settings.help.hold_the_right_stick_left_to_2	Tieni lo stick destro a sinistra per riavvolgere.
 settings.help.hold_the_vita_as_level_should	Tieni la Vita in piano, poi premi X.
 settings.help.hold_to_go_back_in_time	Tieni %s per tornare indietro nel tempo.
+settings.help.home_background	Come l'immagine o il video del gioco sta dietro la home.
 settings.help.how_fast_it_runs_2x_and	La velocità di esecuzione. 2x e 3x possono accelerare l'audio, o tenerlo al tono normale.
 settings.help.how_its_pixels_are_drawn	Come vengono disegnati i pixel.
 settings.help.how_large_the_game_is_drawn	Quanto è grande il gioco. 3x è esatto e il più nitido.
@@ -1057,6 +1069,7 @@ settings.help.your_picture_from_overlays_over_the	La tua immagine da overlays/ s
 settings.help.your_retroachievements_org_account	Il tuo account retroachievements.org.
 settings.help.zapper_touch_the_screen_to_aim	Zapper: tocca lo schermo per mirare e sparare. Dal prossimo avvio del gioco.
 settings.high_contrast	Contrasto alto
+settings.home_background	Sfondo della home
 settings.image_quality	Qualità immagine
 settings.interface	INTERFACCIA
 settings.join_a_share	Unisciti a una condivisione
@@ -1117,6 +1130,7 @@ settings.value.as_held_at_the_start	come all'avvio
 settings.value.as_the_vita	 (come la Vita)
 settings.value.auto	Auto
 settings.value.automatic	Automatica
+settings.value.blurred	Sfocato
 settings.value.by_name	per nome
 settings.value.cartridges	Cartucce
 settings.value.checking_of_have_covers	Controllo %d di %d - %d con copertina
@@ -1134,6 +1148,7 @@ settings.value.follows_the_clock	segue l'orologio
 settings.value.for_retroarch	per RetroArch
 settings.value.frame	%d frame
 settings.value.frames	%d frame
+settings.value.full_screen	Schermo intero
 settings.value.full_sun	 (sole pieno)
 settings.value.game_title	Titolo gioco
 settings.value.gb_gbc_only	Solo GB / GBC
@@ -1193,6 +1208,7 @@ settings.value.shown	Visibile
 settings.value.sign_in	accedi
 settings.value.signing_in	accesso in corso...
 settings.value.smooth_50_hz	50 Hz fluido
+settings.value.soft_edge	Bordo sfumato
 settings.value.standard	Standard
 settings.value.the_one_on	quella su %s
 settings.value.this_game	Questo gioco

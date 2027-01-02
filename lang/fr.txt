@@ -285,11 +285,11 @@ home.days_ago	il y a %ld jours
 home.december	décembre
 home.delete	Supprimer
 home.delete_the_state_in_slot	Supprimer l'état de l'emplacement %d ?
+home.description	Description
 home.empty	Vide
 home.every_game_has_been_played	Tous les jeux %s ont été joués
 home.february	février
 home.find	Chercher
-home.from_wikipedia	Source : Wikipédia
 home.games	Jeux
 home.games_match_in_all_games	%d jeux correspondent dans Tous les jeux
 home.hours	%u h
@@ -833,6 +833,17 @@ ra.no_achievements_to_show	Aucun succès à afficher.
 ra.of_achievements	%u succès sur %u%s
 ra.pts	%u / %u   %u / %u pts
 ra.rank_of	Rang %u sur %u
+reader.auto_off	Traduction auto : non
+reader.auto_on	Traduction auto : oui
+reader.close	Fermer
+reader.limit	Limite quotidienne de traduction atteinte
+reader.loading	Chargement de la description...
+reader.machine	Traduction automatique : MyMemory
+reader.no_translation	Traduction impossible
+reader.none	Aucune description trouvée
+reader.original	Original
+reader.translate	Traduire
+reader.translating	Traduction...
 search.1_byte	1 octet
 search.2_bytes	2 octets
 search.2_bytes_any_address	2 octets, toute adresse
@@ -958,6 +969,7 @@ settings.help.hold_the_right_stick_left_to	Maintiens le stick droit à gauche po
 settings.help.hold_the_right_stick_left_to_2	Maintiens le stick droit à gauche pour rembobiner.
 settings.help.hold_the_vita_as_level_should	Tiens la Vita bien à plat, puis appuie sur X.
 settings.help.hold_to_go_back_in_time	Maintiens %s pour remonter le temps.
+settings.help.home_background	Comment l'image ou la vidéo du jeu s'affiche derrière l'accueil.
 settings.help.how_fast_it_runs_2x_and	Vitesse d'exécution. 2x et 3x peuvent accélérer le son, ou le garder à hauteur normale.
 settings.help.how_its_pixels_are_drawn	Comment ses pixels sont dessinés.
 settings.help.how_large_the_game_is_drawn	Taille du jeu à l'écran. 3x est exact et le plus net.
@@ -1057,6 +1069,7 @@ settings.help.your_picture_from_overlays_over_the	Ton image de overlays/ sur le 
 settings.help.your_retroachievements_org_account	Ton compte retroachievements.org.
 settings.help.zapper_touch_the_screen_to_aim	Zapper : touche l'écran pour viser et tirer. Au prochain lancement.
 settings.high_contrast	Contraste élevé
+settings.home_background	Fond d'accueil
 settings.image_quality	Qualité d'image
 settings.interface	INTERFACE
 settings.join_a_share	Rejoindre un partage
@@ -1117,6 +1130,7 @@ settings.value.as_held_at_the_start	comme au démarrage
 settings.value.as_the_vita	 (comme la Vita)
 settings.value.auto	Auto
 settings.value.automatic	Automatique
+settings.value.blurred	Flou
 settings.value.by_name	par nom
 settings.value.cartridges	Cartouches
 settings.value.checking_of_have_covers	Vérif. %d sur %d - %d jaquettes
@@ -1134,6 +1148,7 @@ settings.value.follows_the_clock	suit l'horloge
 settings.value.for_retroarch	pour RetroArch
 settings.value.frame	%d image
 settings.value.frames	%d images
+settings.value.full_screen	Plein écran
 settings.value.full_sun	 (plein sol.)
 settings.value.game_title	Titre du jeu
 settings.value.gb_gbc_only	GB / GBC seul.
@@ -1193,6 +1208,7 @@ settings.value.shown	Affiché
 settings.value.sign_in	se connecter
 settings.value.signing_in	connexion...
 settings.value.smooth_50_hz	50 Hz lissé
+settings.value.soft_edge	Bord fondu
 settings.value.standard	Standard
 settings.value.the_one_on	celui de %s
 settings.value.this_game	Ce jeu

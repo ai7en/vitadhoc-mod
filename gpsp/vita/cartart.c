@@ -141,7 +141,8 @@ static float gloss(float u, float v)
 static void disc_label(uint32_t *tile, const cart_shell *s,
                        const uint32_t *art, int aw, int ah)
 {
-   const float mid = CART_EDGE * 0.5f, outer = 80.0f, inner = 19.0f;
+   const float mid = CART_EDGE * 0.5f, k = CART_EDGE / 176.0f;
+   const float outer = 80.0f * k, inner = 19.0f * k;
    const float side = (float)(aw < ah ? aw : ah);
    const float ox = (aw - side) * 0.5f, oy = (ah - side) * 0.5f;
    const float step = side / (float)s->w;

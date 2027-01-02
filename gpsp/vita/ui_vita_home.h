@@ -40,6 +40,8 @@
 #ifndef UI_VITA_HOME_H
 #define UI_VITA_HOME_H
 
+#include <math.h>
+
 #include "ui_vita_style.h"
 #include "clip_vita.h"
 #include "gamedb.h"
@@ -55,7 +57,9 @@
 #define HM_X        44
 #define HM_TEX      208          /* a tile's texture edge                    */
 #define HM_TILES    16           /* tiles kept                               */
-#define HM_TITLE_Y  300
+#define HM_TITLE_Y  (g_pcfg.ui_carts ? 312 : 300)
+/* (a PSP button no pad of the Vita sends: a tap on the description) */
+#define BROWSER_READ_BUTTON (1u << 2)
 #define HM_BTN_Y    448
 #define HM_BOX_X    552          /* the window with a game's lines, at the  */
 #define HM_BOX_Y    276          /* lower right, between the row of tiles   */
@@ -615,6 +619,76 @@ static struct
    unsigned art_epoch;
 } g_hm_pic = { -1, 0, NULL, 0, 0, 0.0f, NULL, 0, 0, 0.0f, -1 };
 
+/* A few dozen texels of the focused game's picture, smoothed: drawn over the
+ * whole screen it is the picture out of focus (the backgrounds of
+ * hm_backdrop). */
+#define HM_BLUR_W 48
+#define HM_BLUR_H 28
+static vs_img *g_hm_blur;
+static int g_hm_blur_rom = -1;
+
+static void hm_blur_make(int rom, const void *pix, int w, int h, int is565)
+{
+   static uint32_t a[HM_BLUR_W * HM_BLUR_H], b[HM_BLUR_W * HM_BLUR_H];
+   int x, y, i, j, pass;
+   if (w < 1 || h < 1)
+      return;
+   for (y = 0; y < HM_BLUR_H; y++)
+      for (x = 0; x < HM_BLUR_W; x++)
+      {
+         unsigned r = 0, g = 0, bl = 0;
+         for (j = 0; j < 4; j++)
+            for (i = 0; i < 4; i++)
+            {
+               size_t at = (size_t)((y * 4 + j) * h / (HM_BLUR_H * 4)) * w +
+                           (x * 4 + i) * w / (HM_BLUR_W * 4);
+               if (is565)
+               {
+                  unsigned v = ((const uint16_t *)pix)[at];
+                  r += (v >> 11) << 3;
+                  g += ((v >> 5) & 63) << 2;
+                  bl += (v & 31) << 3;
+               }
+               else
+               {
+                  uint32_t v = ((const uint32_t *)pix)[at];
+                  r += v & 255;
+                  g += (v >> 8) & 255;
+                  bl += (v >> 16) & 255;
+               }
+            }
+         a[y * HM_BLUR_W + x] = 0xFF000000u | (bl / 16) << 16 | (g / 16) << 8 |
+                                r / 16;
+      }
+   for (pass = 0; pass < 2; pass++)
+   {
+      for (y = 0; y < HM_BLUR_H; y++)
+         for (x = 0; x < HM_BLUR_W; x++)
+         {
+            unsigned r = 0, g = 0, bl = 0;
+            for (j = -1; j <= 1; j++)
+               for (i = -1; i <= 1; i++)
+               {
+                  int xx = x + i < 0 ? 0 : x + i >= HM_BLUR_W ? HM_BLUR_W - 1 : x + i;
+                  int yy = y + j < 0 ? 0 : y + j >= HM_BLUR_H ? HM_BLUR_H - 1 : y + j;
+                  uint32_t v = a[yy * HM_BLUR_W + xx];
+                  r += v & 255;
+                  g += (v >> 8) & 255;
+                  bl += (v >> 16) & 255;
+               }
+            b[y * HM_BLUR_W + x] = 0xFF000000u | (bl / 9) << 16 |
+                                   (g / 9) << 8 | r / 9;
+         }
+      memcpy(a, b, sizeof(a));
+   }
+   if (g_hm_blur)
+      vs_img_free(g_hm_blur);
+   g_hm_blur = vs_img_new(HM_BLUR_W, HM_BLUR_H);
+   g_hm_blur_rom = g_hm_blur ? rom : -1;
+   if (g_hm_blur)
+      vs_img_set(g_hm_blur, a, HM_BLUR_W);
+}
+
 /* 1-slot reusable still texture spare: avoids CDRAM sceKernelAllocMemBlock,
  * sceGxmMapMemory, and 2.1 MiB uncached memset on steady-state game switches
  * without raising peak CDRAM usage above two stills. */
@@ -691,6 +765,7 @@ static void hm_pic_load_decode(int rom)
          g_hm_pic.w = (int)w;
          g_hm_pic.h = (int)h;
          g_hm_pic.state = 1;
+         hm_blur_make(rom, g_hm_buf, (int)w, (int)h, 0);
       }
    }
 }
@@ -948,6 +1023,9 @@ static void hm_clip_tick(int rom, int idle)
          vs_img_set_565(g_hm_clip.tex[t], g_hm_clip.next.pixels,
                         (int)g_hm_clip.next.w);
          g_hm_uploaded = 1;
+         if (g_hm_clip.shown < 0 && g_hm_blur_rom != rom)
+            hm_blur_make(rom, g_hm_clip.next.pixels, (int)g_hm_clip.next.w,
+                         (int)g_hm_clip.next.h, 1);
          g_hm_clip.us_per_tick = g_hm_clip.next.us_per_tick;
          if (g_hm_clip.shown < 0)
             fe_evt("home_clip open rom=%d token=%u frames=%u w=%u h=%u", rom,
@@ -1009,80 +1087,136 @@ static void hm_clip_tick(int rom, int idle)
 /* A scene behind the page: four times its size (the 3x picture's own
  * crispness, a little larger), against the right edge, then veiled where
  * the text sits. */
-static void hm_scene_draw(vs_img *im, int w, int h, float a, float dy)
+/* The picture the whole screen high against the right edge; its left side
+ * comes in gradually, so there is no cut line. */
+static void hm_edge_draw(vs_img *im, int w, int h, float a, int linear)
 {
-   float k = w <= 160 ? 4.0f : 4.0f, dw = (float)w * k, dh = (float)h * k;
-   float x = VS_W - dw + 120.0f, y = (VS_H - dh) * 0.5f - 10.0f + dy * 0.35f;
-   if (!im || a <= 0.5f)
+   float dw = floorf((float)w * VS_H / (float)h + 0.5f), x = VS_W - dw;
+   float fade = dw / 3.0f < 260.0f ? floorf(dw / 3.0f) : 260.0f;
+   int i, n = 26;
+   if (x <= 0)
+   {
+      /* wider than the screen: its middle is what is cut, on the left */
+      vs_img_draw(im, x, 0, dw, VS_H, VS_HEX(0xFFFFFF, (int)a), linear);
       return;
-   vs_img_draw(im, x, y, dw, dh, VS_HEX(0xFFFFFF, (int)a), 0);
+   }
+   for (i = 0; i < n; i++)
+   {
+      float l = floorf(x + fade * i / n), r = floorf(x + fade * (i + 1) / n);
+      float t = (i + 0.5f) / n, k = t * t * (3.0f - 2.0f * t);
+      vs_img_draw_src(im, (l - x) * w / dw, 0, (r - l) * w / dw, (float)h,
+                      l, 0, r - l, VS_H, VS_HEX(0xFFFFFF, (int)(a * k)),
+                      linear);
+   }
+   {
+      float l = floorf(x + fade);
+      vs_img_draw_src(im, (l - x) * w / dw, 0, (VS_W - l) * w / dw, (float)h,
+                      l, 0, VS_W - l, VS_H, VS_HEX(0xFFFFFF, (int)a), linear);
+   }
+}
+
+/* The picture over the whole screen: as large as it takes, the rest cut. */
+static void hm_cover_draw(vs_img *im, int w, int h, float a, int linear)
+{
+   float kx = (float)VS_W / w, ky = (float)VS_H / h, k = kx > ky ? kx : ky;
+   float dw = w * k, dh = h * k;
+   vs_img_draw(im, (VS_W - dw) * 0.5f, (VS_H - dh) * 0.5f, dw, dh,
+               VS_HEX(0xFFFFFF, (int)a), linear);
+}
+
+static void hm_scene_draw(vs_img *im, int w, int h, float a, int linear)
+{
+   if (!im || a <= 0.5f || w < 1 || h < 1)
+      return;
+   if (g_pcfg.ui_homebg == PCFG_HOMEBG_FULL)
+      hm_cover_draw(im, w, h, a, linear);
+   else if (g_pcfg.ui_homebg == PCFG_HOMEBG_EDGE)
+      hm_edge_draw(im, w, h, a, linear);
 }
 
 static void hm_backdrop(int rom, float dy)
 {
-   int con = g_pcfg.console;
+   int con = g_pcfg.console, mode = g_pcfg.ui_homebg;
+   int clip = g_hm_clip.rom == rom && g_hm_clip.shown >= 0;
+   int still = g_hm_pic.rom == rom && g_hm_pic.state == 1;
+   int has = mode != PCFG_HOMEBG_OFF &&
+             ((g_hm_pic.rom == rom && g_hm_pic.state > 0) || clip);
    vs_rect(0, 0, VS_W, VS_H, HC_BG);
    /* the console's glow, always: under a picture it is barely there, with
     * none it is the page */
    vs_shadow(560, 60 + dy * 0.3f, 520, 420, 210, 180, hm_tint(con, 46));
-   if (!(g_hm_pic.rom == rom && g_hm_pic.state > 0))
+   if (!has)
    {
       vs_shadow(600, 110 + dy * 0.3f, 300, 300, 150, 150, hm_tint(con, 40));
       vs_icon(VS_I_CART, 760, 250 + dy * 0.3f, 300, VS_HEX(0xFFFFFF, 14));
    }
-   if (g_hm_pic.old && g_hm_pic.old_rom == rom && g_hm_pic.old_a > 0.5f)
+   /* out of focus, under the sharp picture or alone */
+   if (g_hm_blur && g_hm_blur_rom == rom &&
+       (mode == PCFG_HOMEBG_EDGE || mode == PCFG_HOMEBG_BLUR))
    {
-      if (g_hm_pic.old_state == 3)
-         vs_img_draw(g_hm_pic.old, 0, 0, VS_W, VS_H,
-                      VS_HEX(0xFFFFFF, (int)g_hm_pic.old_a), 1);
-      else
-         hm_scene_draw(g_hm_pic.old, g_hm_pic.old_w, g_hm_pic.old_h,
-                       g_hm_pic.old_a, dy);
+      float a = clip ? g_hm_clip.a : still ? g_hm_pic.a : 0.0f;
+      if (still && g_hm_pic.a > a)
+         a = g_hm_pic.a;
+      if (mode == PCFG_HOMEBG_EDGE)
+         a *= 0.75f;
+      if (a > 0.5f)
+         hm_cover_draw(g_hm_blur, HM_BLUR_W, HM_BLUR_H, a, 1);
    }
-   if (g_hm_pic.rom == rom && g_hm_pic.state == 1)
-      hm_scene_draw(g_hm_pic.img, g_hm_pic.w, g_hm_pic.h, g_hm_pic.a, dy);
-   else if (g_hm_pic.rom == rom && g_hm_pic.state == 3)
+   if (mode != PCFG_HOMEBG_OFF)
    {
-      int bh = VS_W * g_hm_pic.h / (g_hm_pic.w ? g_hm_pic.w : 1);
-      vs_img_draw(g_hm_pic.img, 0, (VS_H - bh) * 0.5f, VS_W, bh,
-                   VS_HEX(0xFFFFFF, (int)g_hm_pic.a), 1);
-   }
-   else if (g_hm_pic.rom == rom && g_hm_pic.state == 2 && g_hero &&
-            g_hero_idx == rom && g_hero_state > 0)
-   {
-      int bh = (int)((long)480 * g_hero_h / (g_hero_w ? g_hero_w : 1));
-      vid_image(0, (272 - bh) / 2, 480, bh, g_hero, g_hero_tex, g_hero_tex,
-                g_hero_w, g_hero_h, (int)g_hm_pic.a);
-   }
-   /* the preview, over the still it ends on */
-   if (g_hm_clip.rom == rom && g_hm_clip.shown >= 0)
-   {
-      if (g_hm_clip.vid)
+      if (g_hm_pic.old && g_hm_pic.old_rom == rom && g_hm_pic.old_a > 0.5f)
       {
-         /* a video: whole, 440 high, against the right edge */
-         float vh = 440.0f, vw = vh * (float)g_hm_clip.w / (float)(g_hm_clip.h ? g_hm_clip.h : 1);
-         if (g_hm_clip.a > 0.5f)
-            vs_img_draw(g_hm_clip.tex[g_hm_clip.shown], VS_W - vw - 24.0f,
-                        (VS_H - vh) * 0.5f - 10.0f + dy * 0.35f, vw, vh,
-                        VS_HEX(0xFFFFFF, (int)g_hm_clip.a), 1);
+         if (g_hm_pic.old_state == 3)
+            vs_img_draw(g_hm_pic.old, 0, 0, VS_W, VS_H,
+                        VS_HEX(0xFFFFFF, (int)g_hm_pic.old_a), 1);
+         else
+            hm_scene_draw(g_hm_pic.old, g_hm_pic.old_w, g_hm_pic.old_h,
+                          g_hm_pic.old_a, 0);
       }
-      else
+      /* (a preview in full covers its still: drawn once) */
+      if (still && !(clip && g_hm_clip.a >= 254.0f))
+         hm_scene_draw(g_hm_pic.img, g_hm_pic.w, g_hm_pic.h, g_hm_pic.a, 0);
+      else if (g_hm_pic.rom == rom && g_hm_pic.state == 3)
+      {
+         int bh = VS_W * g_hm_pic.h / (g_hm_pic.w ? g_hm_pic.w : 1);
+         vs_img_draw(g_hm_pic.img, 0, (VS_H - bh) * 0.5f, VS_W, bh,
+                     VS_HEX(0xFFFFFF, (int)g_hm_pic.a), 1);
+      }
+      else if (g_hm_pic.rom == rom && g_hm_pic.state == 2 && g_hero &&
+               g_hero_idx == rom && g_hero_state > 0)
+      {
+         int bh = (int)((long)480 * g_hero_h / (g_hero_w ? g_hero_w : 1));
+         vid_image(0, (272 - bh) / 2, 480, bh, g_hero, g_hero_tex, g_hero_tex,
+                   g_hero_w, g_hero_h, (int)g_hm_pic.a);
+      }
+      /* the preview, over the still it ends on */
+      if (clip)
          hm_scene_draw(g_hm_clip.tex[g_hm_clip.shown], (int)g_hm_clip.w,
-                       (int)g_hm_clip.h, g_hm_clip.a, dy);
+                       (int)g_hm_clip.h, g_hm_clip.a, g_hm_clip.vid);
    }
    /* veils: dark under the words on the left, under the row at the top and
-    * under the buttons at the bottom -- lifted a little on the right while
-    * a preview plays, so that it comes forward */
+    * under the buttons at the bottom */
+   if (has && mode == PCFG_HOMEBG_EDGE)
    {
-      float k = g_hm_clip.rom == rom && g_hm_clip.shown >= 0
-                ? g_hm_clip.a / 255.0f : 0.0f;
-      vs_grad_h(0, 0, VS_W, VS_H, VS_HEX(0x060914, 250),
-                VS_HEX(0x060914, (int)(40.0f - 34.0f * k)));
-      vs_grad_v(0, 0, VS_W, 250, VS_HEX(0x060914, (int)(236.0f - 40.0f * k)),
-                VS_HEX(0x060914, 0));
+      vs_grad_h(0, 0, 660, VS_H, VS_HEX(0x060914, 225), VS_HEX(0x060914, 0));
+      vs_grad_v(0, 0, VS_W, 210, VS_HEX(0x060914, 175), VS_HEX(0x060914, 0));
+      vs_grad_v(0, 340, VS_W, VS_H - 340, VS_HEX(0x060914, 0),
+                VS_HEX(0x060914, 232));
    }
-   vs_grad_v(0, 290, VS_W, VS_H - 290, VS_HEX(0x060914, 0),
-             VS_HEX(0x060914, 246));
+   else if (has && mode == PCFG_HOMEBG_BLUR)
+   {
+      vs_grad_h(0, 0, VS_W, VS_H, VS_HEX(0x060914, 190), VS_HEX(0x060914, 60));
+      vs_grad_v(0, 290, VS_W, VS_H - 290, VS_HEX(0x060914, 0),
+                VS_HEX(0x060914, 215));
+   }
+   else
+   {
+      vs_grad_h(0, 0, VS_W, VS_H, VS_HEX(0x060914, 250),
+                VS_HEX(0x060914, has ? 70 : 40));
+      vs_grad_v(0, 0, VS_W, 250, VS_HEX(0x060914, 226), VS_HEX(0x060914, 0));
+      vs_grad_v(0, 290, VS_W, VS_H - 290, VS_HEX(0x060914, 0),
+                VS_HEX(0x060914, 246));
+   }
 }
 
 /* where the detail's button row ends this frame */
@@ -1689,18 +1823,96 @@ static void hm_chip_flow(float *x, float *y, float right, const char *t,
    *x = hm_chip(*x, *y, t, fill, ink);
 }
 
-/* The window with what the game is, at the lower right: Wikipedia's lines
- * (CC BY-SA), said so at its head. */
+/* The description's first lines as the reader saved them (ui_vita_reader.h):
+ * the translation into the interface's language, else ScreenScraper's
+ * text.  Read once per game; g_hm_desc_for = -1 reads it again. */
+static int g_hm_desc_for = -1;
+static char g_hm_desc[400];
+
+static void hm_cart_stem(int rom, char *out, size_t cap);
+
+static const char *hm_desc_saved(int rom)
+{
+   extern char g_dir_base[];
+   char path[700], stem[256], tail[24];
+   int l = i18n_current(), pass;
+   if (g_hm_desc_for == rom)
+      return g_hm_desc;
+   g_hm_desc_for = rom;
+   g_hm_desc[0] = '\0';
+   hm_cart_stem(rom, stem, sizeof(stem));
+   if (l == I18N_PTBR) snprintf(tail, sizeof(tail), "pt-BR.tr");
+   else if (l == I18N_ZHS) snprintf(tail, sizeof(tail), "zh-CN.tr");
+   else snprintf(tail, sizeof(tail), "%s.tr", i18n_code[l]);
+   for (pass = 0; pass < 2 && !g_hm_desc[0]; pass++)
+   {
+      FILE *f;
+      size_t n = 0, i;
+      snprintf(path, sizeof(path), "%s/desc/%s.%s", g_dir_base, stem,
+               pass ? "txt" : tail);
+      f = fopen(path, "rb");
+      if (!f)
+         continue;
+      if (pass)                              /* the language's line */
+         while ((int)(i = (size_t)fgetc(f)) != EOF && (int)i != '\n')
+            ;
+      n = fread(g_hm_desc, 1, sizeof(g_hm_desc) - 1, f);
+      fclose(f);
+      /* (never half a character) */
+      if (n == sizeof(g_hm_desc) - 1)
+      {
+         while (n && ((unsigned char)g_hm_desc[n - 1] & 0xC0) == 0x80)
+            n--;
+         if (n && (unsigned char)g_hm_desc[n - 1] >= 0xC0)
+            n--;
+      }
+      g_hm_desc[n] = '\0';
+      for (i = 0; i < n; i++)
+         if (g_hm_desc[i] == '\n' || g_hm_desc[i] == '\r')
+            g_hm_desc[i] = ' ';
+   }
+   return g_hm_desc;
+}
+
+/* The window with what the game is, at the lower right; a tap opens the
+ * whole text. */
 static void hm_blurb_box(const char *blurb, float dy, int a)
 {
    float y = HM_BOX_Y + dy, lh = (float)vs_line_h(VS_CAPTION) + 2.0f;
-   int lines = (int)((HM_BOX_H - 24 - lh) / lh);
+   int lines = (int)((HM_BOX_H - 20) / lh);
    vs_rrect(HM_BOX_X, y, HM_BOX_W, HM_BOX_H, 18, VS_HEX(0x060914, 190));
    vs_rrect(HM_BOX_X, y, HM_BOX_W, HM_BOX_H, 18, HC_GLASS);
-   vs_text(VS_CAPTION, HM_BOX_X + 16, y + 10, tr("home.from_wikipedia"),
-           HC_TEXT3);
-   vs_text_wrap(VS_CAPTION, HM_BOX_X + 16, y + 14 + lh, HM_BOX_W - 32,
+   vs_text_wrap(VS_CAPTION, HM_BOX_X + 16, y + 10, HM_BOX_W - 32,
                 lines < 1 ? 1 : lines, 2, blurb, VS_HEX(0xC9CFE0, a));
+   UI_TCH_BTN(BROWSER_READ_BUTTON, HM_BOX_X / 2, (int)(y / 2), HM_BOX_W / 2,
+              HM_BOX_H / 2);
+}
+
+/* The focused game's name in `room` pixels: a longer one waits, runs to its
+ * end, waits again and starts over. */
+static void hm_title(float x, float y, float room, int rom, const char *title,
+                     uint32_t ink)
+{
+   static int for_rom = -1;
+   static unsigned since;
+   float over = vs_text_w(VS_TITLE, title) - room, run, k, cycle;
+   if (rom != for_rom)
+   {
+      for_rom = rom;
+      since = g_hm_frame;
+   }
+   if (over <= 0)
+   {
+      vs_text(VS_TITLE, x, y, title, ink);
+      return;
+   }
+   run = over / 0.8f;                          /* frames, at 48 px a second */
+   cycle = 90 + run + 90;
+   k = fmodf((float)(g_hm_frame - since), cycle);
+   k = k < 90 ? 0 : k < 90 + run ? (k - 90) * 0.8f : over;
+   vs_clip(x, y - 4, room, (float)vs_line_h(VS_TITLE) + 8);
+   vs_text(VS_TITLE, x - floorf(k), y, title, ink);
+   vs_clip_off();
 }
 
 static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
@@ -1710,11 +1922,16 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
    const char *blurb = idle >= IDLE_SELECTED ? hm_blurb(rom_dir, rom)
       : g_hm_blurb_for == rom ? g_hm_blurb : "";
    float x, y = HM_TITLE_Y + dy;
-   float right = blurb[0] ? HM_BOX_X - 16.0f : (float)(VS_W - HM_X);
+   float right;
    int la = (int)g_hm_label_a;
 
    const hm_meta *m = hm_metadata(rom);
-   unsigned long long meta_t = md_begin();
+   unsigned long long meta_t;
+   if (idle >= IDLE_SELECTED ? hm_desc_saved(rom)[0]
+                             : g_hm_desc_for == rom && g_hm_desc[0])
+      blurb = g_hm_desc;
+   right = blurb[0] ? HM_BOX_X - 16.0f : (float)(VS_W - HM_X);
+   meta_t = md_begin();
    if (m)
    {
       int s;
@@ -1728,19 +1945,18 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
    md_end(MD_META, meta_t);
 
    rom_display_name(&g_roms[rom], title, sizeof(title), 1);
-   vs_text_fit(VS_HERO, title, right - HM_X);
    /* Games of the list that share this name show their file name under it
     * (names_subtitle, GitHub #16); the title moves up so the chips below
     * stay where they were. */
    has_sub = names_subtitle(rom, sub, sizeof(sub));
    if (has_sub)
-      y -= 14;
-   vs_text(VS_HERO, HM_X, y, title, VS_HEX(0xF5F7FC, la));
+      y -= g_pcfg.ui_carts ? 6 : 14;
+   hm_title(HM_X, y, right - HM_X, rom, title, VS_HEX(0xF5F7FC, la));
    UI_TCH_BTN(PSP_CTRL_CROSS, HM_X / 2, (int)(y / 2), 300, 34);
    if (has_sub)
    {
       vs_text_fit(VS_CAPTION, sub, right - HM_X);
-      vs_text(VS_CAPTION, HM_X, y + 64, sub, VS_HEX(0xA7B0C6, la));
+      vs_text(VS_CAPTION, HM_X, y + 48, sub, VS_HEX(0xA7B0C6, la));
    }
    {
       static int last_rom = -1, last_mode = -1, last_sub = -1;
@@ -1757,7 +1973,7 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
 
    /* what is known about it */
    x = HM_X;
-   y += has_sub ? 90 : 76;
+   y += has_sub ? 74 : 60;
    meta_line(&g_roms[rom], buf, sizeof(buf));
    hm_chip_flow(&x, &y, right, buf, HC_GLASS, HC_TEXT2);
    if (m && m->value.battery != ML_UNKNOWN)
@@ -1796,6 +2012,22 @@ static void hm_focus(const char *rom_dir, int rom, float dy, int idle)
 
    if (blurb[0])
       hm_blurb_box(blurb, dy, la);
+   else if (ss_configured())
+   {
+      /* no lines of it: the reader can still ask for the description */
+      float from, top;
+      if (x > HM_X &&
+          x + vs_text_w(VS_CAPTION, tr("home.description")) + 26 > right)
+      {
+         x = HM_X;
+         y += 38;
+      }
+      from = x;
+      top = y;
+      hm_chip_flow(&x, &y, right, tr("home.description"), HC_GLASS, HC_TEXT);
+      UI_TCH_BTN(BROWSER_READ_BUTTON, (int)(from / 2), (int)(top / 2),
+                 (int)((x - from) / 2), 17);
+   }
 
    /* the buttons */
    y = HM_BTN_Y + dy;
@@ -2240,6 +2472,8 @@ static void hm_adopt_image(int rom, menu_load_result *r)
          g_hm_pic.w = (int)r->w; g_hm_pic.h = (int)r->h;
          g_hm_pic.state = r->source == ML_SOURCE_HERO ? 3 : 1;
          g_hm_pic.a = 0;
+         if (g_hm_pic.state == 1)
+            hm_blur_make(rom, r->pixels, (int)r->w, (int)r->h, 0);
       }
       return;
    }
@@ -2499,6 +2733,7 @@ static void hm_cart_fetch(const char *rom_dir, int rom)
 /* A quiet job ended (`r` = SS_DONE or SS_FAILED). */
 static void hm_cart_done(int r)
 {
+   g_hm_desc_for = -1;                    /* a description may have come */
    if (r == SS_DONE && ss_cart_file()[0])
    {
       menu_files_art_added(ss_cart_file());

@@ -285,11 +285,11 @@ home.days_ago	%ld日前
 home.december	12月
 home.delete	削除
 home.delete_the_state_in_slot	スロット%dのステートを削除しますか?
+home.description	説明
 home.empty	空
 home.every_game_has_been_played	%sのゲームはすべてプレイ済みです
 home.february	2月
 home.find	検索
-home.from_wikipedia	Wikipediaより
 home.games	ゲーム
 home.games_match_in_all_games	すべてのゲームで%d件一致
 home.hours	%u時間
@@ -833,6 +833,17 @@ ra.no_achievements_to_show	表示できる実績がありません。
 ra.of_achievements	実績 %u / %u%s
 ra.pts	%u / %u   %u / %u pts
 ra.rank_of	%u位 / %u人
+reader.auto_off	自動翻訳：オフ
+reader.auto_on	自動翻訳：オン
+reader.close	閉じる
+reader.limit	本日の翻訳上限に達しました
+reader.loading	説明を読み込み中...
+reader.machine	機械翻訳：MyMemory
+reader.no_translation	翻訳できませんでした
+reader.none	説明が見つかりません
+reader.original	原文
+reader.translate	翻訳
+reader.translating	翻訳中...
 search.1_byte	1バイト
 search.2_bytes	2バイト
 search.2_bytes_any_address	2バイト、すべてのアドレス
@@ -958,6 +969,7 @@ settings.help.hold_the_right_stick_left_to	右スティックを左に倒し続�
 settings.help.hold_the_right_stick_left_to_2	右スティックを左に倒し続けると巻き戻します。
 settings.help.hold_the_vita_as_level_should	水平にしたい向きでVitaを持ち、{x}を押してください。
 settings.help.hold_to_go_back_in_time	%sを押し続けると時間を戻せます。
+settings.help.home_background	ゲームの画像や動画をホーム画面の背景にどう表示するか。
 settings.help.how_fast_it_runs_2x_and	動作の速さ。2倍と3倍は音を速くするか通常の音程にできます。
 settings.help.how_its_pixels_are_drawn	画素の描き方。
 settings.help.how_large_the_game_is_drawn	ゲームを描く大きさ。3倍が正確で最もくっきりします。
@@ -1057,6 +1069,7 @@ settings.help.your_picture_from_overlays_over_the	overlays/の画像をゲーム
 settings.help.your_retroachievements_org_account	retroachievements.orgのアカウント。
 settings.help.zapper_touch_the_screen_to_aim	Zapper: 画面をタッチして狙い、撃ちます。次回の起動から。
 settings.high_contrast	ハイコントラスト
+settings.home_background	ホームの背景
 settings.image_quality	画質
 settings.interface	インターフェース
 settings.join_a_share	共有に参加
@@ -1117,6 +1130,7 @@ settings.value.as_held_at_the_start	開始時の向き
 settings.value.as_the_vita	 (Vita準拠)
 settings.value.auto	自動
 settings.value.automatic	自動
+settings.value.blurred	ぼかし
 settings.value.by_name	名前順
 settings.value.cartridges	カートリッジ
 settings.value.checking_of_have_covers	確認中 %d / %d - カバーあり%d
@@ -1134,6 +1148,7 @@ settings.value.follows_the_clock	時計に従う
 settings.value.for_retroarch	RetroArch用
 settings.value.frame	%dフレーム
 settings.value.frames	%dフレーム
+settings.value.full_screen	全画面
 settings.value.full_sun	 (快晴)
 settings.value.game_title	ゲームタイトル
 settings.value.gb_gbc_only	GB / GBCのみ
@@ -1193,6 +1208,7 @@ settings.value.shown	表示
 settings.value.sign_in	サインイン
 settings.value.signing_in	サインイン中...
 settings.value.smooth_50_hz	なめらか50 Hz
+settings.value.soft_edge	ぼかし端
 settings.value.standard	標準
 settings.value.the_one_on	%sのもの
 settings.value.this_game	このゲーム

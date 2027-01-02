@@ -567,6 +567,7 @@ home.december	diciembre
 home.delete	Eliminar
 # context: snprintf in ui_vita_home.h, shell_home
 home.delete_the_state_in_slot	¿Eliminar el estado de la ranura %d?
+home.description	Descripción
 # context: ui_vita_home.h, hm_cards
 home.empty	Vacía
 # context: snprintf in ui_vita_home.h, home_empty
@@ -575,8 +576,6 @@ home.every_game_has_been_played	Ya se jugó a todos los juegos de %s
 home.february	febrero
 # context: ui_vita_home.h, hm_home_hints
 home.find	Buscar
-# context: hm_chip in ui_vita_home.h, hm_focus
-home.from_wikipedia	De Wikipedia
 # context: ui_vita_home.h, hm_topbar
 home.games	Juegos
 # context: snprintf in ui_vita_home.h, home_empty
@@ -1661,6 +1660,17 @@ ra.of_achievements	%u de %u logros%s
 ra.pts	%u / %u   %u / %u pts
 # context: snprintf in ra_vita.c, on_event
 ra.rank_of	Puesto %u de %u
+reader.auto_off	Traducción automática: no
+reader.auto_on	Traducción automática: sí
+reader.close	Cerrar
+reader.limit	Límite diario de traducción alcanzado
+reader.loading	Cargando la descripción...
+reader.machine	Traducción automática: MyMemory
+reader.no_translation	No se pudo traducir
+reader.none	No se encontró descripción
+reader.original	Original
+reader.translate	Traducir
+reader.translating	Traduciendo...
 # context: cheat search, pk_csearch.h (the main app reads it through tr)
 search.1_byte	1 byte
 # context: cheat search, pk_csearch.h (the main app reads it through tr)
@@ -1905,6 +1915,7 @@ settings.help.hold_the_right_stick_left_to_2	Mantén la palanca derecha a la izq
 settings.help.hold_the_vita_as_level_should	Sujeta la Vita nivelada y pulsa X.
 # context: snprintf in ui_psp.c, set_help
 settings.help.hold_to_go_back_in_time	Mantén %s para retroceder en el tiempo.
+settings.help.home_background	Cómo se muestra la imagen o el vídeo del juego tras la pantalla de inicio.
 # context: ui_psp.c, set_help
 settings.help.how_fast_it_runs_2x_and	A qué velocidad corre. 2x y 3x aceleran el sonido o mantienen el tono.
 # context: ui_psp.c, set_help
@@ -2101,6 +2112,7 @@ settings.help.your_retroachievements_org_account	Tu cuenta de retroachievements.
 settings.help.zapper_touch_the_screen_to_aim	Zapper: toca la pantalla para apuntar y disparar. Al iniciar el juego.
 # context: ui_psp.c, ff_step_now
 settings.high_contrast	Alto contraste
+settings.home_background	Fondo de inicio
 # context: ui_psp.c, ff_step_now
 settings.image_quality	Calidad de imagen
 # context: ui_psp.c, ff_step_now
@@ -2220,6 +2232,7 @@ settings.value.as_the_vita	 (como Vita)
 settings.value.auto	Auto
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.automatic	Automático
+settings.value.blurred	Desenfocado
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.by_name	por nombre
 settings.value.cartridges	Cartuchos
@@ -2253,6 +2266,7 @@ settings.value.for_retroarch	para RetroArch
 settings.value.frame	%d fotograma
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.frames	%d fotogramas
+settings.value.full_screen	Pantalla completa
 # context: snprintf in ui_psp.c, screen_settings_page
 settings.value.full_sun	 (pleno sol)
 # context: set_item in ui_psp.c, screen_settings_page
@@ -2363,6 +2377,7 @@ settings.value.sign_in	iniciar sesión
 settings.value.signing_in	iniciando...
 # context: set_item in ui_psp.c, screen_settings_page
 settings.value.smooth_50_hz	50 Hz suave
+settings.value.soft_edge	Borde suave
 # context: Game Boy core value: the usual core (fast, link play, Camera)
 settings.value.standard	Estándar
 # context: snprintf in ui_psp.c, screen_settings_page

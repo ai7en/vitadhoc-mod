@@ -56,6 +56,17 @@ int  ss_busy(void);
 int  ss_cart(const char *root, const char *path, const char *name,
              int console);
 int  ss_quiet(void);
+/* The description alone (ScreenScraper's synopsis), for the reader: like
+ * ss_start, quiet.  Every answered job saves <root>/desc/<name>.txt: the
+ * language's code on the first line, then the text. */
+int  ss_desc(const char *root, const char *path, const char *name,
+             int console);
+/* The synopsis language to keep ("ru", "en", "pt"...); English otherwise. */
+void ss_desc_lang(const char *lang);
+/* The string value of "key" inside [a, b) of a JSON text, as UTF-8 with the
+ * HTML entities of ScreenScraper's texts undone.  1 = found. */
+int  ss_json_text(const char *a, const char *b, const char *key, char *out,
+                  size_t cap);
 /* The list's name for the game under way (what carts/ files it under);
  * by default the file name without its last extension. */
 void ss_cart_name(const char *stem);

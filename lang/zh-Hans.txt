@@ -285,11 +285,11 @@ home.days_ago	%ld 天前
 home.december	12月
 home.delete	删除
 home.delete_the_state_in_slot	删除存档位 %d 中的即时存档？
+home.description	简介
 home.empty	空
 home.every_game_has_been_played	所有 %s 游戏都玩过了
 home.february	2月
 home.find	查找
-home.from_wikipedia	来自维基百科
 home.games	游戏
 home.games_match_in_all_games	全部游戏中有 %d 个匹配
 home.hours	%u 小时
@@ -833,6 +833,17 @@ ra.no_achievements_to_show	没有可显示的成就。
 ra.of_achievements	%u / %u 个成就%s
 ra.pts	%u / %u   %u / %u 分
 ra.rank_of	排名 %u / %u
+reader.auto_off	自动翻译：关
+reader.auto_on	自动翻译：开
+reader.close	关闭
+reader.limit	已达到今日翻译上限
+reader.loading	正在加载简介...
+reader.machine	机器翻译：MyMemory
+reader.no_translation	无法翻译
+reader.none	未找到简介
+reader.original	原文
+reader.translate	翻译
+reader.translating	翻译中...
 search.1_byte	1 字节
 search.2_bytes	2 字节
 search.2_bytes_any_address	2 字节，任意地址
@@ -958,6 +969,7 @@ settings.help.hold_the_right_stick_left_to	将右摇杆向左拨动即可回到�
 settings.help.hold_the_right_stick_left_to_2	将右摇杆向左拨动即可倒带。
 settings.help.hold_the_vita_as_level_should	请将 Vita 放到你认为的水平位置，然后按 X。
 settings.help.hold_to_go_back_in_time	按住 %s 可回到过去。
+settings.help.home_background	游戏图片或视频在主屏幕背后的显示方式。
 settings.help.how_fast_it_runs_2x_and	运行速度。2x 和 3x 时声音可加速播放，或保持正常音调。
 settings.help.how_its_pixels_are_drawn	像素的绘制方式。
 settings.help.how_large_the_game_is_drawn	游戏画面的大小。3x 为精确整数倍，最清晰。
@@ -1057,6 +1069,7 @@ settings.help.your_picture_from_overlays_over_the	将 overlays/ 中你的图片�
 settings.help.your_retroachievements_org_account	你的 retroachievements.org 账号。
 settings.help.zapper_touch_the_screen_to_aim	Zapper：触摸屏幕瞄准并射击。下次启动游戏时生效。
 settings.high_contrast	高对比度
+settings.home_background	主屏幕背景
 settings.image_quality	画质
 settings.interface	界面
 settings.join_a_share	加入共享
@@ -1117,6 +1130,7 @@ settings.value.as_held_at_the_start	以开始时的姿势为准
 settings.value.as_the_vita	（与 Vita 相同）
 settings.value.auto	自动
 settings.value.automatic	自动
+settings.value.blurred	模糊
 settings.value.by_name	按名称
 settings.value.cartridges	卡带
 settings.value.checking_of_have_covers	正在检查 %d / %d - %d 个有封面
@@ -1134,6 +1148,7 @@ settings.value.follows_the_clock	跟随时钟
 settings.value.for_retroarch	供 RetroArch
 settings.value.frame	%d 帧
 settings.value.frames	%d 帧
+settings.value.full_screen	全屏
 settings.value.full_sun	（烈日）
 settings.value.game_title	游戏标题
 settings.value.gb_gbc_only	仅 GB / GBC
@@ -1193,6 +1208,7 @@ settings.value.shown	显示
 settings.value.sign_in	登录
 settings.value.signing_in	正在登录...
 settings.value.smooth_50_hz	平滑 50 Hz
+settings.value.soft_edge	柔和边缘
 settings.value.standard	标准
 settings.value.the_one_on	%s 上的那个
 settings.value.this_game	此游戏
