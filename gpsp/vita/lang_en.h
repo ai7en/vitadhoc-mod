@@ -39,7 +39,7 @@ static const struct { const char *key, *val; } i18n_en[] = {
    { "app.this_folder", "this folder" },
    { "app.too_large", "too large" },
    { "app.unpacking_game", "Unpacking game" },
-   { "app.vitadhoc_is_out_get_it_with", "Retro Adhoc %s is out: get it with the CBOC Vita Installer or from GitHub" },
+   { "app.vitadhoc_is_out_get_it_with", "Retro Adhoc %s is out: get it from GitHub" },
    { "app.vitadhoc_is_up_to_date", "Retro Adhoc is up to date" },
    { "app.was_not_found", "%.180s was not found." },
    { "browse.also_looked_in", "Also looked in %s" },
